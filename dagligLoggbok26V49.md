@@ -283,7 +283,7 @@ Utgångspunkten var arbetet från föregående dag, då jag skapade en separat A
 
 Bygget gick igenom utan kompileringsfel. Det förekom dock en varning om att en JavaScript-fil är större än 500 kB efter minifiering.
 
-**Git och versionshantering**
+**Steg 4 – Git och versionshantering**
 
 Under dagen har jag även dokumenterat och laddat upp mina ändringar till GitHub.
 
@@ -293,26 +293,47 @@ Under dagen har jag även dokumenterat och laddat upp mina ändringar till GitHu
 
 API-klientens tidigare ändringar finns redan i commit `66d905caf`.
 
+**Steg 5 – Felsökning av inloggning och API-kommunikation**
+
+Efter att frontend hade startat försökte jag testa kommunikationen med Java-backenden.
+
+Vid felsökningen upptäckte jag följande:
+
+- [x] Identifierat ett HTTP 409 Conflict-svar.
+- [x] Undersökt svaret från servern, som innehöll meddelandet `Request violates database constraints`.
+- [x] Upptäckt att även anropet `GET /api/users/me` returnerar HTTP 409.
+- [x] Undersökt att felet uppstår i samband med hämtningen av den inloggade användarens information genom `useCurrentUser.ts`.
+- [x] Identifierat att `useMembership.ts` också påverkas eftersom den använder användarinformationen.
+
+Jag har ännu inte hittat den bakomliggande orsaken till databasfelet.
+
+**Beslut inför nästa arbetsdag**
+
+Jag har valt att ta upp inloggningen och användarhanteringen med Johan Hellberg innan jag fortsätter felsökningen.
+
+Jag vill bland annat undersöka hur Auth0, Java-backenden och användaruppgifterna i databasen ska fungera tillsammans.
+
 **Återstående arbete**
 
-**Steg 4 – Hämta användarens sparade mixes**
+**Steg 6 – Hämta användarens sparade mixes**
 
 - [ ] Använda `api.mixes.getMixes()` för att hämta sparade mixes.
 - [ ] Undersöka hur listan med sparade mixes ska presenteras i MixerLab.
 - [ ] Säkerställa att användaren kan se sina tidigare sparade mixes.
 
-**Steg 5 – Återställa en sparad mix**
+**Steg 7 – Återställa en sparad mix**
 
 - [ ] Hämta information om den valda mixen.
 - [ ] Återställa EQ-inställningarna.
 - [ ] Återställa vald backtrack.
 - [ ] Ladda tillbaka de sparade tracks som tillhör mixen.
 
-**Steg 6 – Testa sparfunktionen mot Java-backenden**
+**Steg 8 – Testa sparfunktionen mot Java-backenden**
 
-- [ ] Logga in och testa att spara en mix.
+- [ ] Få autentiseringen och användarhanteringen att fungera.
+- [ ] Undersöka orsaken till HTTP 409 Conflict.
+- [ ] Testa att spara en mix med ett inloggat konto.
 - [ ] Kontrollera att mixen faktiskt sparas i databasen.
-- [ ] Kontrollera att autentiseringen fungerar vid API-anropet.
 - [ ] Kontrollera att sparade mixes kan hämtas efter att sidan har uppdaterats.
 
 Jag har ännu inte verifierat att sparfunktionen fungerar hela vägen mot databasen.
@@ -343,6 +364,7 @@ Jag har valt att vänta med konfliktlösningen tills vidare. Ingen konfliktlösn
 - `localStorage`.
 - Autentiserad HTTP-klient.
 - `.env.local` för lokal frontendkonfiguration.
+- PostgreSQL.
 
 ### 3. Problem och lösningar
 
@@ -376,7 +398,23 @@ När jag körde `npm run build` fick jag en varning om att en JavaScript-fil är
 
 **Resultat:** Bygget slutfördes ändå utan fel. Varningen gäller storleken på byggda filer och har inte hindrat frontend från att starta.
 
-**Problem 5 – Konflikt på GitHub**
+**Problem 5 – HTTP 409 Conflict vid API-anrop**
+
+När jag försökte testa kommunikationen med Java-backenden fick jag ett HTTP 409 Conflict-svar.
+
+Det första svaret innehöll:
+
+`{"message":"Request violates database constraints"}`
+
+Vid fortsatt felsökning upptäckte jag att även `GET /api/users/me` returnerade HTTP 409.
+
+Anropet kommer från `useCurrentUser.ts` och används bland annat av `useMembership.ts` för att hämta information om den inloggade användaren.
+
+Detta tyder på att problemet kan ligga i backendens användarhantering eller databasrelationer, men den exakta orsaken är ännu inte fastställd.
+
+**Lösning och nästa steg:** Jag har valt att inte göra några ändringar på måfå. I stället ska jag prata med Johan Hellberg nästa arbetsdag för att få hjälp att förstå hur Auth0, användarhanteringen och Java-backenden ska samverka.
+
+**Problem 6 – Konflikt på GitHub**
 
 Efter att jag pushat mina ändringar upptäckte jag en konflikt mellan min feature-branch och `dev`.
 
@@ -397,6 +435,8 @@ Dagens arbete har gett mer erfarenhet av:
 - Hur npm, ESLint och Prettier används för att kontrollera och formatera frontendkod.
 - Hur Vite bygger frontend för produktion.
 - Hur Git-commits och push används för att versionshantera och dela ändringar.
+- Hur HTTP 409 Conflict kan uppstå vid API-anrop.
+- Hur fel i användarhantering och databasbegränsningar kan påverka andra delar av frontend.
 - Hur konflikter kan uppstå när en feature-branch ska integreras med `dev`.
 
 ### 5. Reflektion
@@ -409,18 +449,24 @@ Jag har även återanvänt projektets befintliga modal-komponent för att låta 
 
 En del av arbetet gick åt till att lösa problem med npm, asynkron kod och saknade miljövariabler. Jag kunde till slut bygga och starta frontend utan kompileringsfel.
 
-Jag har även committat och pushat mina ändringar till GitHub. Däremot återstår att testa att sparfunktionen faktiskt fungerar mot databasen. Jag behöver också implementera hämtning och återställning av sparade mixes.
+Jag har även committat och pushat mina ändringar till GitHub.
+
+När jag försökte testa sparfunktionen upptäckte jag däremot problem med HTTP 409 Conflict. Vid fortsatt undersökning visade det sig att även hämtningen av den inloggade användarens information påverkas. Eftersom användarhanteringen även används av medlemskontrollen behöver detta undersökas innan jag kan verifiera hela sparfunktionen.
+
+Jag har därför bestämt mig för att prata med Johan om inloggningen på Chain Of Sounds nästa arbetsdag. Jag vill förstå hur Auth0 och Java-backendens användarhantering ska fungera tillsammans innan jag fortsätter felsökningen.
 
 Jag upptäckte dessutom en konflikt mellan min branch och `dev`, men har valt att vänta med att lösa den.
 
-**Arbetstid:** 09:30 och framåt.
+Dagens arbete har resulterat i att en första version av sparfunktionen är implementerad, produktionsbygget fungerar och ändringarna är uppladdade till GitHub. Däremot återstår att lösa autentiseringsproblemet, verifiera databassparandet och implementera hämtning och återställning av sparade mixes.
+
+**Arbetstid:** 09:30–15:30.
 
 - 09:30–09:35: Daily Scrum / Sprintmöte.
 - 09:35–12:00: Fortsatt frontendintegrering, arbete med formuläret och implementation av sparfunktionen.
-- 12:00–13:00: Lunch enligt planeringen.
-- 13:00 och framåt: Konfiguration av miljövariabler, kontroll av frontendbygget, Git-commit, push och genomgång av GitHub-konflikten.
+- 12:00–13:00: Lunch.
+- 13:00–15:30: Konfiguration av miljövariabler, kontroll av frontendbygget, Git-commit, push och felsökning av HTTP 409 Conflict samt planering inför mötet med Johan.
 
-**Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
+**Effektiv arbetstid:** 5 timmar, exklusive lunch.
 
 ### Sammanfattning av dagen
 
@@ -436,9 +482,13 @@ Under arbetet uppstod problem med saknade npm-beroenden, en asynkron funktion oc
 
 När implementationen var klar skapade jag commit `2fc10c0c9` och pushade ändringarna till min feature-branch på GitHub.
 
-Jag upptäckte därefter en konflikt mellan min branch och `dev`, men valde att vänta med att lösa den.
+När jag därefter försökte testa kommunikationen med Java-backenden upptäckte jag att API-anrop returnerade HTTP 409 Conflict. Vid fortsatt felsökning upptäckte jag att även anropet för att hämta den inloggade användarens information misslyckades.
 
-Dagens arbete har resulterat i att en första version av sparfunktionen är implementerad och uppladdad till GitHub. Nästa steg är att testa sparandet mot databasen och därefter implementera hämtning och återställning av sparade mixes.
+Jag har ännu inte hittat den bakomliggande orsaken och har därför bestämt mig för att prata med Johan om inloggningen och användarhanteringen nästa arbetsdag.
+
+Jag upptäckte även en konflikt mellan min branch och `dev`, men valde att vänta med att lösa den.
+
+Dagens arbete har resulterat i att en första version av sparfunktionen är implementerad och uppladdad till GitHub. Nästa steg är att reda ut autentiseringsproblemet, verifiera att sparandet fungerar mot databasen och därefter implementera hämtning och återställning av sparade mixes.
 
 Arbetet är fortfarande pågående.
 

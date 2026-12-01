@@ -224,3 +224,138 @@ Dagens kodändringar committades och pushades framgångsrikt till GitHub på bra
 Grunden för frontendens kommunikation med Java-backenden är nu skapad. Själva sparfunktionen, formuläret för mixnamn och hämtningen av sparade mixes återstår att implementera och testa.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** 1 december 2026  
+**Veckodag:** Tisdag  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–09:35 – Daily Scrum / Sprintmöte**
+
+Deltagare:
+
+- Johan Hellberg – projektledare.
+- Clara Westberg.
+- Ellinor Höijer – kurskamrat från IT-Högskolan.
+- Philip.
+
+Det blev ett kort videomöte där vi gick igenom vad vi arbetar med.
+
+Jag berättade att jag har påbörjat frontendintegreringen av MixerLab mot Java-backenden, men att jag ännu inte har någon fungerande version.
+
+**09:35 och framåt – Fortsatt frontendintegrering av MixerLab**
+
+Efter mötet fortsatte jag arbetet med att integrera frontendens MixerLab med Java-backenden.
+
+Utgångspunkten är arbetet från föregående dag, då jag skapade en separat API-klient för mixhanteringen och registrerade den i projektets övergripande `ApiClient`.
+
+**Planering för dagens fortsatta arbete**
+
+**Steg 1 – Förbereda formuläret för att spara mixes**
+
+- Lägga till state-variabler för att hantera dialogrutan och mixens namn.
+- Återanvända projektets befintliga `Modal.tsx`.
+- Skapa ett formulär där användaren kan ange ett namn på sin mix.
+- Hantera när dialogrutan öppnas och stängs.
+
+**Steg 2 – Koppla sparfunktionen till Java-backenden**
+
+- Ersätta den nuvarande lokala sparfunktionen med ett API-anrop.
+- Använda `api.mixes.createMix()` för att skicka mixen till Java-backenden.
+- Skicka med mixnamn, backtrack-ID, EQ-inställningar och valda track-ID:n.
+- Använda funktionen `mapEqValuesToMixEq()` för att konvertera EQ-inställningarna.
+- Hantera eventuella fel från API-anropet.
+- Visa ett meddelande när mixen har sparats.
+
+**Steg 3 – Hämta användarens sparade mixes**
+
+- Använda `api.mixes.getMixes()` för att hämta sparade mixes.
+- Undersöka hur listan med sparade mixes ska presenteras i MixerLab.
+- Säkerställa att användaren kan se sina tidigare sparade mixes.
+
+**Steg 4 – Återställa en sparad mix**
+
+- Hämta information om den valda mixen.
+- Återställa EQ-inställningarna.
+- Återställa vald backtrack.
+- Ladda tillbaka de sparade tracks som tillhör mixen.
+
+**Steg 5 – Kontrollera och testa implementationen**
+
+- Kontrollera att TypeScript-koden fungerar.
+- Kontrollera att frontend kan kommunicera med Java-backenden.
+- Kontrollera att autentiseringen fungerar.
+- Åtgärda eventuella fel som uppstår.
+
+Prioriteten är att få grundläggande sparfunktionalitet att fungera innan jag går vidare med resterande funktioner.
+
+### 2. Tekniker och verktyg
+
+- Java.
+- Spring Boot.
+- React.
+- TypeScript.
+- REST API.
+- Auth0.
+- Visual Studio Code.
+- IntelliJ IDEA.
+- Git och GitHub.
+- `localStorage`.
+- Autentiserad HTTP-klient.
+
+### 3. Problem och lösningar
+
+Vid arbetsdagens början är frontendintegreringen fortfarande pågående och någon fungerande helhetslösning har ännu inte verifierats.
+
+En viktig del av dagens arbete blir att koppla den nya Java API-klienten till den befintliga MixerLab-komponenten.
+
+En annan utmaning är att ersätta den nuvarande lösningen med `localStorage` utan att förstöra MixerLabs befintliga funktioner för EQ, backtracks och tracks.
+
+**Planerad lösning:** Arbeta stegvis och återanvända befintliga komponenter och funktioner. Börja med att implementera sparfunktionen och därefter gå vidare med hämtning och återställning av sparade mixes.
+
+### 4. Ny kunskap
+
+Dagens arbete förväntas ge mer erfarenhet av:
+
+- Integration mellan React och en Java-baserad REST API.
+- Hur frontend skickar DTO-anpassad information till backend.
+- Hur autentiserade API-anrop hanteras med Auth0.
+- Hur React state kan användas för att hantera formulär och dialogrutor.
+- Hur sparade objekt kan hämtas och återställas från en databas.
+- Hur frontend kan hantera fel och bekräftelser från backend.
+
+### 5. Reflektion
+
+Dagen inleddes med ett kort daily scrum-möte där jag berättade om arbetet med frontendintegreringen av MixerLab.
+
+Fokus för dagen är att gå från den förberedande API-strukturen till att faktiskt få frontend och Java-backenden att kommunicera med varandra.
+
+Jag vill arbeta stegvis och prioritera att få en fungerande sparfunktion innan jag börjar implementera alla övriga funktioner.
+
+Det är viktigt att testa varje del under arbetets gång så att eventuella problem med API-kommunikation, autentisering eller datamappning upptäcks tidigt.
+
+**Arbetstid:** 09:30 och framåt.
+
+- 09:30–09:35: Daily Scrum / Sprintmöte.
+- 09:35–12:00: Fortsatt frontendintegrering och arbete med formuläret för att spara mixes.
+- 12:00–13:00: Planerad lunch.
+- 13:00 och framåt: Koppla sparfunktionen till Java-backenden, implementera hämtning och återställning av mixes samt testa implementationen.
+
+**Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
+
+### Sammanfattning av dagen
+
+Dagen började med ett kort daily scrum-möte med Johan Hellberg, Clara Westberg och Ellinor Höijer. Jag berättade att jag har påbörjat frontendintegreringen av MixerLab, men att jag ännu inte har en fungerande version.
+
+Efter mötet fortsatte jag arbetet med frontendintegreringen.
+
+Dagens huvudsakliga mål är att koppla samman den nya Java API-klienten med MixerLab. Jag planerar att börja med ett formulär där användaren kan ange ett namn på sin mix och därefter koppla sparfunktionen till Java-backenden.
+
+När sparfunktionen fungerar är nästa mål att kunna hämta och återställa användarens sparade mixes.
+
+Arbetet är pågående och dagens slutresultat dokumenteras när arbetsdagen avslutas.
+
+--

@@ -250,47 +250,80 @@ Jag berättade att jag har påbörjat frontendintegreringen av MixerLab mot Java
 
 Efter mötet fortsatte jag arbetet med att integrera frontendens MixerLab med Java-backenden.
 
-Utgångspunkten är arbetet från föregående dag, då jag skapade en separat API-klient för mixhanteringen och registrerade den i projektets övergripande `ApiClient`.
+Utgångspunkten var arbetet från föregående dag, då jag skapade en separat API-klient för mixhanteringen och registrerade den i projektets övergripande `ApiClient`.
 
-**Planering för dagens fortsatta arbete**
+**Genomfört arbete under dagen**
 
 **Steg 1 – Förbereda formuläret för att spara mixes**
 
-- Lägga till state-variabler för att hantera dialogrutan och mixens namn.
-- Återanvända projektets befintliga `Modal.tsx`.
-- Skapa ett formulär där användaren kan ange ett namn på sin mix.
-- Hantera när dialogrutan öppnas och stängs.
+- [x] Lagt till state-variabler för att hantera dialogrutan och mixens namn.
+- [x] Återanvänt projektets befintliga `Modal.tsx`.
+- [x] Skapat ett formulär där användaren kan ange ett namn på sin mix.
+- [x] Implementerat funktioner för att öppna och stänga dialogrutan.
 
 **Steg 2 – Koppla sparfunktionen till Java-backenden**
 
-- Ersätta den nuvarande lokala sparfunktionen med ett API-anrop.
-- Använda `api.mixes.createMix()` för att skicka mixen till Java-backenden.
-- Skicka med mixnamn, backtrack-ID, EQ-inställningar och valda track-ID:n.
-- Använda funktionen `mapEqValuesToMixEq()` för att konvertera EQ-inställningarna.
-- Hantera eventuella fel från API-anropet.
-- Visa ett meddelande när mixen har sparats.
+- [x] Ersatt den tidigare lokala sparfunktionen med ett API-anrop.
+- [x] Använt `api.mixes.createMix()` för att skicka mixen till Java-backenden.
+- [x] Skickat med mixnamn, backtrack-ID, EQ-inställningar och valda track-ID:n.
+- [x] Använt `mapEqValuesToMixEq()` för att konvertera EQ-inställningarna till rätt format.
+- [x] Lagt till felhantering för API-anropet.
+- [x] Lagt till notifieringar för lyckad respektive misslyckad sparning.
+- [x] Lagt till engelska kommentarer som beskriver vad `handleSaveMix()` gör.
 
-**Steg 3 – Hämta användarens sparade mixes**
+**Steg 3 – Kontrollera och testa implementationen**
 
-- Använda `api.mixes.getMixes()` för att hämta sparade mixes.
-- Undersöka hur listan med sparade mixes ska presenteras i MixerLab.
-- Säkerställa att användaren kan se sina tidigare sparade mixes.
+- [x] Installerat projektets npm-paket med `npm install` eftersom ESLint saknades.
+- [x] Kört ESLint och kontrollerat resultatet. Inga fel återstod, men fem varningar fanns i andra befintliga filer.
+- [x] Formaterat API-filerna med Prettier.
+- [x] Åtgärdat ett fel där `await` användes i en funktion som saknade `async`.
+- [x] Kört `npm run build` med lyckat resultat.
+- [x] Konfigurerat frontendens lokala miljövariabler i `frontend/.env.local` så att Auth0, Java API och Mixer API kunde hittas.
+- [x] Startat frontend och bekräftat att sidan kunde öppnas.
 
-**Steg 4 – Återställa en sparad mix**
+Bygget gick igenom utan kompileringsfel. Det förekom dock en varning om att en JavaScript-fil är större än 500 kB efter minifiering.
 
-- Hämta information om den valda mixen.
-- Återställa EQ-inställningarna.
-- Återställa vald backtrack.
-- Ladda tillbaka de sparade tracks som tillhör mixen.
+**Git och versionshantering**
 
-**Steg 5 – Kontrollera och testa implementationen**
+Under dagen har jag även dokumenterat och laddat upp mina ändringar till GitHub.
 
-- Kontrollera att TypeScript-koden fungerar.
-- Kontrollera att frontend kan kommunicera med Java-backenden.
-- Kontrollera att autentiseringen fungerar.
-- Åtgärda eventuella fel som uppstår.
+- [x] Skapat commit `2fc10c0c9` med meddelandet `feat: add named mix saving to Java backend`.
+- [x] Pushat ändringarna till `feature/mixerlab-database-persistence-java`.
+- [x] Kontrollerat att pushen genomfördes framgångsrikt.
 
-Prioriteten är att få grundläggande sparfunktionalitet att fungera innan jag går vidare med resterande funktioner.
+API-klientens tidigare ändringar finns redan i commit `66d905caf`.
+
+**Återstående arbete**
+
+**Steg 4 – Hämta användarens sparade mixes**
+
+- [ ] Använda `api.mixes.getMixes()` för att hämta sparade mixes.
+- [ ] Undersöka hur listan med sparade mixes ska presenteras i MixerLab.
+- [ ] Säkerställa att användaren kan se sina tidigare sparade mixes.
+
+**Steg 5 – Återställa en sparad mix**
+
+- [ ] Hämta information om den valda mixen.
+- [ ] Återställa EQ-inställningarna.
+- [ ] Återställa vald backtrack.
+- [ ] Ladda tillbaka de sparade tracks som tillhör mixen.
+
+**Steg 6 – Testa sparfunktionen mot Java-backenden**
+
+- [ ] Logga in och testa att spara en mix.
+- [ ] Kontrollera att mixen faktiskt sparas i databasen.
+- [ ] Kontrollera att autentiseringen fungerar vid API-anropet.
+- [ ] Kontrollera att sparade mixes kan hämtas efter att sidan har uppdaterats.
+
+Jag har ännu inte verifierat att sparfunktionen fungerar hela vägen mot databasen.
+
+**GitHub-konflikt**
+
+Efter att ändringarna pushats upptäckte jag en konflikt på GitHub mellan min feature-branch och `dev`.
+
+Konflikten gäller importer i `MixerLab.tsx`, där både mina importer för Java API-klienten och den befintliga `Modal`-komponenten samt en ny `RecordingModal` från `dev` behöver behållas.
+
+Jag har valt att vänta med konfliktlösningen tills vidare. Ingen konfliktlösning har genomförts.
 
 ### 2. Tekniker och verktyg
 
@@ -303,59 +336,110 @@ Prioriteten är att få grundläggande sparfunktionalitet att fungera innan jag 
 - Visual Studio Code.
 - IntelliJ IDEA.
 - Git och GitHub.
+- npm.
+- ESLint.
+- Prettier.
+- Vite.
 - `localStorage`.
 - Autentiserad HTTP-klient.
+- `.env.local` för lokal frontendkonfiguration.
 
 ### 3. Problem och lösningar
 
-Vid arbetsdagens början är frontendintegreringen fortfarande pågående och någon fungerande helhetslösning har ännu inte verifierats.
+**Problem 1 – ESLint saknades**
 
-En viktig del av dagens arbete blir att koppla den nya Java API-klienten till den befintliga MixerLab-komponenten.
+När jag försökte köra `npm run lint` fick jag ett felmeddelande om att ESLint inte kunde hittas.
 
-En annan utmaning är att ersätta den nuvarande lösningen med `localStorage` utan att förstöra MixerLabs befintliga funktioner för EQ, backtracks och tracks.
+**Lösning:** Jag körde `npm install` för att installera projektets beroenden. Därefter kunde lint-kommandot köras. Resultatet visade inga fel, men fem varningar i andra befintliga filer.
 
-**Planerad lösning:** Arbeta stegvis och återanvända befintliga komponenter och funktioner. Börja med att implementera sparfunktionen och därefter gå vidare med hämtning och återställning av sparade mixes.
+**Problem 2 – Fel i den asynkrona sparfunktionen**
+
+Vid första försöket att bygga frontend misslyckades bygget eftersom `await` användes i `handleSaveMix()` utan att funktionen var deklarerad med `async`.
+
+**Lösning:** Jag ändrade funktionsdeklarationen till `const handleSaveMix = async () => {`. Därefter gick produktionsbygget igenom.
+
+**Problem 3 – Saknade miljövariabler**
+
+När jag försökte öppna frontend uppstod flera felmeddelanden om saknade miljövariabler:
+
+- `VITE_IDENTITY_DOMAIN`
+- `VITE_API_BASE_URL`
+- `VITE_MIXER_BASE_URL`
+
+Min befintliga `.env` i projektets rotmapp innehöll endast databasvariabler. Jag undersökte därför `.env.example` och `.env.template` för att hitta projektets konfiguration.
+
+**Lösning:** Jag skapade `frontend/.env.local` och lade till de miljövariabler som frontend behöver för Auth0, Java API och Mixer API. Efter detta kunde frontend startas och sidan öppnas.
+
+**Problem 4 – Varning vid produktionsbygget**
+
+När jag körde `npm run build` fick jag en varning om att en JavaScript-fil är större än 500 kB efter minifiering.
+
+**Resultat:** Bygget slutfördes ändå utan fel. Varningen gäller storleken på byggda filer och har inte hindrat frontend från att starta.
+
+**Problem 5 – Konflikt på GitHub**
+
+Efter att jag pushat mina ändringar upptäckte jag en konflikt mellan min feature-branch och `dev`.
+
+Konflikten gäller importer i `MixerLab.tsx`.
+
+**Beslut:** Jag har valt att vänta med att lösa konflikten. Den är därför fortfarande olöst.
 
 ### 4. Ny kunskap
 
-Dagens arbete förväntas ge mer erfarenhet av:
+Dagens arbete har gett mer erfarenhet av:
 
 - Integration mellan React och en Java-baserad REST API.
 - Hur frontend skickar DTO-anpassad information till backend.
-- Hur autentiserade API-anrop hanteras med Auth0.
+- Hur en asynkron funktion används för att invänta ett API-anrop med `async` och `await`.
 - Hur React state kan användas för att hantera formulär och dialogrutor.
-- Hur sparade objekt kan hämtas och återställas från en databas.
-- Hur frontend kan hantera fel och bekräftelser från backend.
+- Hur befintliga komponenter kan återanvändas i en ny funktion.
+- Hur Auth0 och miljövariabler används för att konfigurera autentiserade API-anrop.
+- Hur npm, ESLint och Prettier används för att kontrollera och formatera frontendkod.
+- Hur Vite bygger frontend för produktion.
+- Hur Git-commits och push används för att versionshantera och dela ändringar.
+- Hur konflikter kan uppstå när en feature-branch ska integreras med `dev`.
 
 ### 5. Reflektion
 
 Dagen inleddes med ett kort daily scrum-möte där jag berättade om arbetet med frontendintegreringen av MixerLab.
 
-Fokus för dagen är att gå från den förberedande API-strukturen till att faktiskt få frontend och Java-backenden att kommunicera med varandra.
+Under dagen har jag kommit vidare från den förberedande API-strukturen till att implementera en faktisk sparfunktion som skickar mixens information till Java-backenden.
 
-Jag vill arbeta stegvis och prioritera att få en fungerande sparfunktion innan jag börjar implementera alla övriga funktioner.
+Jag har även återanvänt projektets befintliga modal-komponent för att låta användaren ange ett namn på sin mix. Det gör att användaren kan namnge sina sparade mixes i stället för att bara spara en anonym mix.
 
-Det är viktigt att testa varje del under arbetets gång så att eventuella problem med API-kommunikation, autentisering eller datamappning upptäcks tidigt.
+En del av arbetet gick åt till att lösa problem med npm, asynkron kod och saknade miljövariabler. Jag kunde till slut bygga och starta frontend utan kompileringsfel.
+
+Jag har även committat och pushat mina ändringar till GitHub. Däremot återstår att testa att sparfunktionen faktiskt fungerar mot databasen. Jag behöver också implementera hämtning och återställning av sparade mixes.
+
+Jag upptäckte dessutom en konflikt mellan min branch och `dev`, men har valt att vänta med att lösa den.
 
 **Arbetstid:** 09:30 och framåt.
 
 - 09:30–09:35: Daily Scrum / Sprintmöte.
-- 09:35–12:00: Fortsatt frontendintegrering och arbete med formuläret för att spara mixes.
-- 12:00–13:00: Planerad lunch.
-- 13:00 och framåt: Koppla sparfunktionen till Java-backenden, implementera hämtning och återställning av mixes samt testa implementationen.
+- 09:35–12:00: Fortsatt frontendintegrering, arbete med formuläret och implementation av sparfunktionen.
+- 12:00–13:00: Lunch enligt planeringen.
+- 13:00 och framåt: Konfiguration av miljövariabler, kontroll av frontendbygget, Git-commit, push och genomgång av GitHub-konflikten.
 
 **Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
 
 ### Sammanfattning av dagen
 
-Dagen började med ett kort daily scrum-möte med Johan Hellberg, Clara Westberg och Ellinor Höijer. Jag berättade att jag har påbörjat frontendintegreringen av MixerLab, men att jag ännu inte har en fungerande version.
+Dagen började med ett kort daily scrum-möte med Johan Hellberg, Clara Westberg och Ellinor Höijer. Jag berättade att jag hade påbörjat frontendintegreringen av MixerLab, men ännu inte hade någon fungerande version.
 
-Efter mötet fortsatte jag arbetet med frontendintegreringen.
+Efter mötet fortsatte jag arbetet med att integrera frontendens MixerLab med Java-backenden.
 
-Dagens huvudsakliga mål är att koppla samman den nya Java API-klienten med MixerLab. Jag planerar att börja med ett formulär där användaren kan ange ett namn på sin mix och därefter koppla sparfunktionen till Java-backenden.
+Jag implementerade en dialogruta där användaren kan ange ett namn på sin mix och kopplade sparfunktionen till Java API-klienten genom `api.mixes.createMix()`. Informationen som skickas innehåller mixens namn, backtrack-ID, EQ-inställningar och valda track-ID:n.
 
-När sparfunktionen fungerar är nästa mål att kunna hämta och återställa användarens sparade mixes.
+Jag lade även till felhantering, notifieringar och engelska kommentarer i koden.
 
-Arbetet är pågående och dagens slutresultat dokumenteras när arbetsdagen avslutas.
+Under arbetet uppstod problem med saknade npm-beroenden, en asynkron funktion och miljövariabler. Dessa problem åtgärdades och jag kunde därefter köra ett lyckat produktionsbygge och öppna frontend.
+
+När implementationen var klar skapade jag commit `2fc10c0c9` och pushade ändringarna till min feature-branch på GitHub.
+
+Jag upptäckte därefter en konflikt mellan min branch och `dev`, men valde att vänta med att lösa den.
+
+Dagens arbete har resulterat i att en första version av sparfunktionen är implementerad och uppladdad till GitHub. Nästa steg är att testa sparandet mot databasen och därefter implementera hämtning och återställning av sparade mixes.
+
+Arbetet är fortfarande pågående.
 
 --

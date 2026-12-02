@@ -493,3 +493,87 @@ Dagens arbete har resulterat i att en första version av sparfunktionen är impl
 Arbetet är fortfarande pågående.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** 2 december 2026  
+**Veckodag:** Onsdag  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–09:40 – Daily Scrum / Sprintmöte**
+
+Deltagare:
+
+- Clara Westberg.
+- Sakarias Erikson.
+- Philip.
+
+Det blev ett kort videomöte där vi gick igenom arbetet.
+
+Johan Hellberg deltog inte i mötet idag. Därför fick jag inte möjlighet att ställa mina frågor till honom om inloggningen och autentiseringen på Chain Of Sounds.
+
+Jag planerar i stället att skicka ett meddelande till Johan för att beskriva problemen jag har stött på och få hjälp med hur vi ska gå vidare.
+
+**09:40 och framåt – Fortsatt arbete med MixerLab**
+
+Arbetet fortsätter med frontendintegreringen av MixerLab mot Java-backenden.
+
+Fokus är fortfarande att undersöka problemen med autentiseringen och HTTP 409 Conflict som uppstår vid anropet till `/api/users/me`.
+
+### 2. Tekniker och verktyg
+
+- Java.
+- Spring Boot.
+- React.
+- TypeScript.
+- REST API.
+- Auth0.
+- IntelliJ IDEA.
+- Visual Studio Code.
+- Git och GitHub.
+- PostgreSQL.
+
+### 3. Problem och lösningar
+
+**Problem – Inloggning och användarhantering**
+
+Jag har tidigare upptäckt att anropet `GET /api/users/me` returnerar HTTP 409 Conflict med felmeddelandet:
+
+`Request violates database constraints`.
+
+Jag hade planerat att diskutera problemet med Johan under dagens Scrum-möte, men eftersom han inte deltog kunde jag inte ställa mina frågor.
+
+**Planerad åtgärd:** Skicka ett meddelande till Johan och beskriva problemet för att få hjälp med felsökningen.
+
+### 4. Ny kunskap
+
+Kompletteras under arbetsdagen utifrån dagens arbete och eventuella lösningar.
+
+### 5. Reflektion
+
+Dagen inleddes med ett kort daily scrum-möte med Clara Westberg och Sakarias Erikson.
+
+Jag hade planerat att ta upp problemen med inloggningen och autentiseringen med Johan, men eftersom han inte deltog på mötet behöver jag kontakta honom separat.
+
+Fokus för dagens fortsatta arbete är att komma vidare med autentiseringen så att jag kan testa kommunikationen mellan frontend och Java-backenden.
+
+**Arbetstid:**
+
+- 09:30–09:40: Daily Scrum / Sprintmöte.
+- 09:40 och framåt: Fortsatt arbete med MixerLab och felsökning av autentiseringen.
+
+**Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
+
+### Sammanfattning av dagen
+
+Dagen började med ett kort daily scrum-möte med Clara Westberg och Sakarias Erikson.
+
+Johan deltog inte på mötet, vilket innebar att jag inte kunde diskutera mina frågor om inloggningen med honom. Jag planerar därför att skicka ett meddelande till honom.
+
+Det fortsatta arbetet fokuserar på att lösa problemen med autentiseringen och användarhanteringen så att jag kan gå vidare med att testa MixerLabs sparfunktion mot Java-backenden.
+
+Arbetet är pågående.
+
+--

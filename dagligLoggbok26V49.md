@@ -659,20 +659,21 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 **Genomfört arbete**
 
 - **09:30–09:40 – Daglig scrum:** Deltog i videomöte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
-- Tog upp frågan om vilken behörighet som krävs för att spara mixes i databasen.
-- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
-- Funktionerna för att spara, hämta och ändra mixes i databasen är tänkta att ingå i betalversionen.
+- Tog upp frågan om vilken behörighet jag behöver för att kunna testa databasintegrationen från frontend.
+- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen. Detta gör det möjligt för mig att testa funktionaliteten från frontend med en vanlig användarbehörighet.
+- Funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 - Johan meddelade att jag kan kontakta honom om jag har fler frågor.
 
 - **09:40–10:25 – Dokumentation:** Dokumenterade pågående arbete och uppdaterade tekniska anteckningar.
 
-**Arbete med uppdatering från dev**
+**Arbete med uppdatering från dev och felsökning**
 
 - Hämtade den senaste versionen av `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
 - Under mergningen uppstod en konflikt i `UserService`.
 - Jag valde att acceptera den inkommande ändringen från `dev`.
 - Vid en senare kontroll av den aktuella `UserService.java` upptäckte jag att filen fortfarande innehåller den äldre versionen och saknar flera metoder som används av andra delar av projektet.
-- Jag har jämfört den aktuella filen med den inkommande versionen för att identifiera vilka funktioner som behöver återställas.
+- Undersökte kompileringsfelen och jämförde den aktuella filen med den inkommande versionen för att identifiera vilka funktioner som saknas.
+- Arbetet med att återställa och kontrollera rätt version av `UserService` fortsatte under eftermiddagen.
 
 **Status för merge och kontroll**
 
@@ -680,16 +681,11 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 - [x] Mergat `dev` till feature-branchen.
 - [x] Löst konflikten i `UserService` genom att acceptera den inkommande ändringen.
 - [x] Identifierat att den aktuella `UserService` saknar flera metoder som krävs av övriga delar av projektet.
+- [x] Jämfört den aktuella filen med den inkommande versionen.
 - [ ] Återställa den kompletta versionen av `UserService`.
 - [ ] Återställa valideringen av användarens `subject`.
 - [ ] Anpassa testerna till den uppdaterade konstruktorn och MailerLite-integrationen.
 - [ ] Kontrollera att projektet bygger och att testerna fungerar efter ändringarna.
-
-**Fortsatt arbete**
-
-- **10:25–12:30:** Arbete pågick. Arbetsuppgifterna för denna tidsperiod behöver specificeras.
-- **12:30–13:30 – Lunch.**
-- **13:30 och framåt:** Fortsatt arbete med `UserService` och felsökning efter mergningen från `dev`.
 
 ### 2. Tekniker och verktyg
 
@@ -712,34 +708,35 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 
 ### 4. Ny kunskap
 
-- Fått förtydligande från projektledaren om behörigheterna i MixerLab.
-- En vanlig användare ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+- Fått förtydligande från projektledaren om vilken användarbehörighet som krävs för att testa databasintegrationen från frontend.
+- En vanlig användare ska kunna spara en mix i databasen.
+- Funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 - Fått mer förståelse för hur ändringar i en utvecklingsgren kan påverka befintlig funktionalitet efter en merge.
 - Arbetat med att jämföra olika versioner av `UserService` för att identifiera saknade metoder och beroenden.
 
 ### 5. Reflektion
 
-Dagens scrum gav ett viktigt förtydligande kring autentisering och behörigheter i MixerLab. Jag vet nu att en standardanvändare ska kunna spara mixes i databasen och att funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+Dagens scrum gav ett viktigt förtydligande kring behörigheterna. Jag vet nu att jag ska använda en vanlig användarbehörighet för att kunna testa databasintegrationen från frontend.
 
-Arbetet med mergningen från `dev` har också visat att det är viktigt att kontrollera att rätt version av en fil används efter att en konflikt har lösts. Jag har upptäckt att min nuvarande `UserService` saknar funktionalitet som andra delar av projektet förväntar sig. Jag behöver därför återställa och kontrollera dessa metoder innan jag går vidare med utvecklingen.
+En stor del av dagen har också gått åt till att undersöka problem som uppstod efter mergningen från `dev`. Jag har upptäckt att min aktuella `UserService` saknar funktionalitet som andra delar av projektet förväntar sig. Genom att jämföra filversionerna har jag kunnat identifiera vad som behöver återställas innan jag kan fortsätta med testerna av databasintegrationen.
 
 **Arbetstid**
 
 - 09:30–09:40 – Digital daglig scrum.
 - 09:40–10:25 – Dokumentation av pågående arbete.
-- 10:25–12:30 – Arbete, uppgifter ännu inte specificerade.
+- 10:25–12:30 – Felsökning och jämförelse av olika versioner av `UserService` efter mergningen från `dev`.
 - 12:30–13:30 – Lunch.
 - 13:30 och framåt – Fortsatt arbete med `UserService` och felsökning efter mergningen.
 
 **Effektiv arbetstid**
 
-- 09:30–12:30: 3 timmar, inklusive den ospecificerade arbetsperioden.
-- 13:30 och framåt: Pågående.
+- 09:30–12:30 – 3 timmar.
+- 13:30 och framåt – Pågående.
 - Total effektiv arbetstid uppdateras vid dagens slut.
 
 ### Sammanfattning av dagen
 
-Dagen inleddes med en digital scrum där jag fick svar från Johan om användarbehörigheten för MixerLabs databasintegration. En standard user ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+Dagen inleddes med en digital scrum där jag fick förtydligande från Johan om vilken behörighet jag behöver för att testa databasintegrationen från frontend. En vanlig användare ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 
 Jag har även dokumenterat pågående arbete och fortsatt undersöka problem som uppstod efter mergningen från `dev`. Vid kontroll av `UserService` upptäckte jag att den aktuella filen saknar flera metoder som krävs av andra delar av projektet. Jag har jämfört filerna och identifierat den mer kompletta versionen som grund för nästa steg.
 

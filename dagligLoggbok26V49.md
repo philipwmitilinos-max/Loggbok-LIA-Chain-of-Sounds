@@ -595,14 +595,14 @@ Arbetet är pågående.
 
 Följande arbetsuppgifter var planerade för dagen men kunde inte genomföras på grund av internetavbrottet:
 
-| Planerad aktivitet | Status |
-|---|---|
-| Skicka meddelande till Johan om inloggningen och Auth0 | Inte bekräftat genomfört |
-| Fortsätta felsöka `GET /api/users/me` som returnerar HTTP 409 | Inte färdigställt |
-| Undersöka Java-backendens användarhantering och databas | Inte verifierat |
-| Testa inloggning och API-kommunikation | Inte genomfört |
-| Testa att spara en namngiven mix via `POST /mixes` | Inte genomfört |
-| Undersöka hämtning av sparade mixes | Inte genomfört |
+| Planerad aktivitet                                            | Status                   |
+| ------------------------------------------------------------- | ------------------------ |
+| Skicka meddelande till Johan om inloggningen och Auth0        | Inte bekräftat genomfört |
+| Fortsätta felsöka `GET /api/users/me` som returnerar HTTP 409 | Inte färdigställt        |
+| Undersöka Java-backendens användarhantering och databas       | Inte verifierat          |
+| Testa inloggning och API-kommunikation                        | Inte genomfört           |
+| Testa att spara en namngiven mix via `POST /mixes`            | Inte genomfört           |
+| Undersöka hämtning av sparade mixes                           | Inte genomfört           |
 
 ### 2. Tekniker och verktyg
 
@@ -632,11 +632,13 @@ Dagen började med ett kort dagligt scrum-möte. Eftersom Johan inte deltog kund
 Efter mötet fortsatte jag med dokumentation av det pågående arbetet och arbetade vidare med MixerLab och felsökningen av autentiseringen. Tyvärr försvann internetuppkopplingen klockan 10:15, vilket gjorde att jag inte kunde fortsätta enligt min arbetsplan.
 
 **Arbetstid**
+
 - 09:30–09:40 – Digital daglig scrum.
 - 09:40–10:15 – Dokumentation och fortsatt arbete med MixerLab och autentisering.
 - Från 10:15 – Internetavbrott, inget ytterligare arbete kunde genomföras.
 
 **Effektiv arbetstid**
+
 - 45 minuter dokumenterat arbete.
 
 ### Sammanfattning av dagen
@@ -644,5 +646,77 @@ Efter mötet fortsatte jag med dokumentation av det pågående arbetet och arbet
 Dagen inleddes med en kort digital scrum tillsammans med Clara Westberg och Sakarias Erikson. Därefter dokumenterade jag mitt pågående arbete och fortsatte med MixerLab och felsökningen av autentiseringen.
 
 Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbeta. De återstående planerade uppgifterna flyttas därför fram till nästa arbetsdag.
+
+--
+
+# Daglig loggbok – LIA
+
+**Datum:** Torsdag 3 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**Genomfört arbete**
+
+- **09:30–09:40 – Daglig scrum:** Deltog i videomöte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
+- Tog upp frågan om vilken behörighet som krävs för att spara mixes i databasen.
+- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
+- Funktionen för att spara, hämta och ändra mixes i databasen är tänkt att ingå i betalversionen.
+- Johan meddelade att jag kan kontakta honom om jag har fler frågor.
+
+**Planerat arbete**
+
+| Tid         | Aktivitet                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| 09:40–10:15 | Dokumentera gårdagens och dagens arbete samt uppdatera tekniska anteckningar.                                |
+| 10:15–11:00 | Gå igenom den befintliga autentiseringen och undersöka hur användarens behörighet hanteras i Java-backend.   |
+| 11:00–12:00 | Undersöka hur standard user-behörigheten fungerar vid anrop till Mix API.                                    |
+| 12:00–13:00 | Lunch                                                                                                        |
+| 13:00–14:00 | Fortsätta felsöka HTTP 409-felet från `/api/users/me` och undersöka backendens loggar.                       |
+| 14:00–14:45 | Undersöka hur betalversionens behörighet kan kopplas till funktionerna för att spara, hämta och ändra mixes. |
+| 14:45–15:15 | Testa API-kommunikationen och undersöka möjligheten att spara en mix med rätt användarbehörighet.            |
+| 15:15–15:30 | Dokumentera resultat, problem och nästa steg.                                                                |
+
+### 2. Tekniker och verktyg
+
+- Java och Spring Boot.
+- Auth0 och användarautentisering.
+- PostgreSQL.
+- React och TypeScript.
+- MixerLab och Java API.
+- HTTP-anrop och API-endpoints.
+
+### 3. Problem och lösningar
+
+- Tidigare problem med autentiseringen och HTTP 409 från `/api/users/me` behöver undersökas vidare.
+- Johan har förtydligat att standard user är den behörighet som ska användas för att spara en mix.
+- Funktionerna för att spara, hämta och ändra mixes är tänkta att vara kopplade till betalversionen.
+- Nästa steg är att undersöka hur detta ska fungera tillsammans med den befintliga autentiseringen och behörighetskontrollen.
+
+### 4. Ny kunskap
+
+- Fått förtydligande från projektledaren om vilken användarbehörighet som ska användas vid sparande av mixes.
+- Fått information om att spara, hämta och ändra mixes ska vara funktioner för betalversionen.
+
+### 5. Reflektion
+
+Dagens scrum gav ett viktigt förtydligande kring autentiseringen och behörigheterna. Jag vet nu att en vanlig användare ska kunna spara mixes i databasen, medan möjligheten att spara, hämta och ändra mixes är tänkt att ingå i betalversionen.
+
+Detta ger mig en tydligare riktning för det fortsatta arbetet med MixerLab. Jag behöver nu undersöka hur den befintliga autentiseringen fungerar och hur betalbehörigheten ska hanteras innan jag går vidare med fler funktioner.
+
+**Arbetstid**
+
+- 09:30–09:40 – Digital daglig scrum.
+- 09:40 och framåt – Dokumentation och planerat fortsatt utvecklingsarbete.
+
+**Effektiv arbetstid**
+
+- Uppdateras vid dagens slut.
+
+### Sammanfattning av dagen
+
+Dagen inleddes med en digital scrum där jag fick svar från Johan om användarbehörigheten för MixerLabs databasintegration. En standard user ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+
+Resten av dagen planeras ägnas åt dokumentation, fortsatt felsökning av autentiseringen och undersökning av hur behörigheterna ska fungera tillsammans med Java-backendens Mix API.
 
 --

@@ -661,36 +661,35 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 - **09:30–09:40 – Daglig scrum:** Deltog i videomöte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
 - Tog upp frågan om vilken behörighet som krävs för att spara mixes i databasen.
 - Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
-- Funktionen för att spara, hämta och ändra mixes i databasen är tänkt att ingå i betalversionen.
+- Funktionerna för att spara, hämta och ändra mixes i databasen är tänkta att ingå i betalversionen.
 - Johan meddelade att jag kan kontakta honom om jag har fler frågor.
-- Hämtade den senaste versionen av `dev` och mergade in ändringarna i min feature-branch `feature/mixerlab-database-persistence-java` för att uppdatera arbetet med de senaste ändringarna från utvecklingsgrenen.
 
-### Genomfört arbete – uppdatering av dev
+- **09:40–10:25 – Dokumentation:** Dokumenterade pågående arbete och uppdaterade tekniska anteckningar.
+
+**Arbete med uppdatering från dev**
 
 - Hämtade den senaste versionen av `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
 - Under mergningen uppstod en konflikt i `UserService`.
 - Jag valde att acceptera den inkommande ändringen från `dev`.
-- Den aktuella versionen av `UserService` innehåller bland annat hantering av standardrollen `ROLE_USER` och standardmedlemskapet `FREE` för nya användare.
+- Vid en senare kontroll av den aktuella `UserService.java` upptäckte jag att filen fortfarande innehåller den äldre versionen och saknar flera metoder som används av andra delar av projektet.
+- Jag har jämfört den aktuella filen med den inkommande versionen för att identifiera vilka funktioner som behöver återställas.
 
-**Status:**
+**Status för merge och kontroll**
 
 - [x] Hämtat senaste versionen av `dev`.
 - [x] Mergat `dev` till feature-branchen.
 - [x] Löst konflikten i `UserService` genom att acceptera den inkommande ändringen.
-- [ ] Kontrollerat att projektet bygger och att testerna fungerar efter mergningen.
+- [x] Identifierat att den aktuella `UserService` saknar flera metoder som krävs av övriga delar av projektet.
+- [ ] Återställa den kompletta versionen av `UserService`.
+- [ ] Återställa valideringen av användarens `subject`.
+- [ ] Anpassa testerna till den uppdaterade konstruktorn och MailerLite-integrationen.
+- [ ] Kontrollera att projektet bygger och att testerna fungerar efter ändringarna.
 
-**Planerat arbete**
+**Fortsatt arbete**
 
-| Tid         | Aktivitet                                                                                                    |
-| ----------- | ------------------------------------------------------------------------------------------------------------ |
-| 09:40–10:15 | Dokumentera gårdagens och dagens arbete samt uppdatera tekniska anteckningar.                                |
-| 10:15–11:00 | Gå igenom den befintliga autentiseringen och undersöka hur användarens behörighet hanteras i Java-backend.   |
-| 11:00–12:00 | Undersöka hur standard user-behörigheten fungerar vid anrop till Mix API.                                    |
-| 12:00–13:00 | Lunch                                                                                                        |
-| 13:00–14:00 | Fortsätta felsöka HTTP 409-felet från `/api/users/me` och undersöka backendens loggar.                       |
-| 14:00–14:45 | Undersöka hur betalversionens behörighet kan kopplas till funktionerna för att spara, hämta och ändra mixes. |
-| 14:45–15:15 | Testa API-kommunikationen och undersöka möjligheten att spara en mix med rätt användarbehörighet.            |
-| 15:15–15:30 | Dokumentera resultat, problem och nästa steg.                                                                |
+- **10:25–12:30:** Arbete pågick. Arbetsuppgifterna för denna tidsperiod behöver specificeras.
+- **12:30–13:30 – Lunch.**
+- **13:30 och framåt:** Fortsatt arbete med `UserService` och felsökning efter mergningen från `dev`.
 
 ### 2. Tekniker och verktyg
 
@@ -699,39 +698,51 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 - PostgreSQL.
 - React och TypeScript.
 - MixerLab och Java API.
-- HTTP-anrop och API-endpoints.
+- Git och Git-brancher.
+- Maven Wrapper för kompilering och projektkontroll.
+- MailerLite-integration.
 
 ### 3. Problem och lösningar
 
-- Tidigare problem med autentiseringen och HTTP 409 från `/api/users/me` behöver undersökas vidare.
-- Johan har förtydligat att standard user är den behörighet som ska användas för att spara en mix.
-- Funktionerna för att spara, hämta och ändra mixes är tänkta att vara kopplade till betalversionen.
-- Nästa steg är att undersöka hur detta ska fungera tillsammans med den befintliga autentiseringen och behörighetskontrollen.
+- Efter mergningen från `dev` upptäcktes att den aktuella `UserService.java` saknar flera metoder som används av andra klasser.
+- Kompileringsfelen gäller bland annat metoder för att registrera förnamn, hämta eller skapa användare med e-postuppgifter samt hantera marknadsföringssamtycke och återförsök av avregistrering från MailerLite.
+- Jag har jämfört den aktuella filen med den inkommande versionen från `dev` och identifierat att den inkommande versionen innehåller den saknade funktionaliteten.
+- Nästa steg är att använda den mer kompletta versionen som grund och återställa eventuell egen funktionalitet som saknas.
+- Projektets kompilering och tester är ännu inte verifierade efter dessa ändringar.
 
 ### 4. Ny kunskap
 
-- Fått förtydligande från projektledaren om vilken användarbehörighet som ska användas vid sparande av mixes.
-- Fått information om att spara, hämta och ändra mixes ska vara funktioner för betalversionen.
+- Fått förtydligande från projektledaren om behörigheterna i MixerLab.
+- En vanlig användare ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+- Fått mer förståelse för hur ändringar i en utvecklingsgren kan påverka befintlig funktionalitet efter en merge.
+- Arbetat med att jämföra olika versioner av `UserService` för att identifiera saknade metoder och beroenden.
 
 ### 5. Reflektion
 
-Dagens scrum gav ett viktigt förtydligande kring autentiseringen och behörigheterna. Jag vet nu att en vanlig användare ska kunna spara mixes i databasen, medan möjligheten att spara, hämta och ändra mixes är tänkt att ingå i betalversionen.
+Dagens scrum gav ett viktigt förtydligande kring autentisering och behörigheter i MixerLab. Jag vet nu att en standardanvändare ska kunna spara mixes i databasen och att funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 
-Detta ger mig en tydligare riktning för det fortsatta arbetet med MixerLab. Jag behöver nu undersöka hur den befintliga autentiseringen fungerar och hur betalbehörigheten ska hanteras innan jag går vidare med fler funktioner.
+Arbetet med mergningen från `dev` har också visat att det är viktigt att kontrollera att rätt version av en fil används efter att en konflikt har lösts. Jag har upptäckt att min nuvarande `UserService` saknar funktionalitet som andra delar av projektet förväntar sig. Jag behöver därför återställa och kontrollera dessa metoder innan jag går vidare med utvecklingen.
 
 **Arbetstid**
 
 - 09:30–09:40 – Digital daglig scrum.
-- 09:40 och framåt – Dokumentation och planerat fortsatt utvecklingsarbete.
+- 09:40–10:25 – Dokumentation av pågående arbete.
+- 10:25–12:30 – Arbete, uppgifter ännu inte specificerade.
+- 12:30–13:30 – Lunch.
+- 13:30 och framåt – Fortsatt arbete med `UserService` och felsökning efter mergningen.
 
 **Effektiv arbetstid**
 
-- Uppdateras vid dagens slut.
+- 09:30–12:30: 3 timmar, inklusive den ospecificerade arbetsperioden.
+- 13:30 och framåt: Pågående.
+- Total effektiv arbetstid uppdateras vid dagens slut.
 
 ### Sammanfattning av dagen
 
 Dagen inleddes med en digital scrum där jag fick svar från Johan om användarbehörigheten för MixerLabs databasintegration. En standard user ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 
-Resten av dagen planeras ägnas åt dokumentation, fortsatt felsökning av autentiseringen och undersökning av hur behörigheterna ska fungera tillsammans med Java-backendens Mix API.
+Jag har även dokumenterat pågående arbete och fortsatt undersöka problem som uppstod efter mergningen från `dev`. Vid kontroll av `UserService` upptäckte jag att den aktuella filen saknar flera metoder som krävs av andra delar av projektet. Jag har jämfört filerna och identifierat den mer kompletta versionen som grund för nästa steg.
+
+Arbetet med att återställa funktionaliteten och verifiera projektet fortsätter.
 
 --

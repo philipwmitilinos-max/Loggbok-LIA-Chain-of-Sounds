@@ -736,6 +736,7 @@ Dokumenterade dagens arbete, felsökning, lösningar, testresultat och genomför
 ## 2. Status hittills
 
 **Klart**
+
 - Hämtat senaste versionen från `dev` och mergat den till feature-branchen.
 - Undersökt och jämfört olika versioner av `UserService`.
 - Återställt MailerLite-integrationen.
@@ -749,10 +750,12 @@ Dokumenterade dagens arbete, felsökning, lösningar, testresultat och genomför
 - Pushat ändringarna till GitHub.
 
 **Påbörjat**
+
 - Arbetet med databasintegrationen för MixerLab fortsätter i feature-branchen.
 - Nästa steg i det arbetet är att fortsätta med funktionaliteten för att spara och hämta användarnas mixes.
 
 **Inte verifierat**
+
 - Databasintegrationen för MixerLab har inte verifierats genom ett frontend-test med vanlig användarbehörighet under dagens arbete.
 
 ## 3. Tekniker och verktyg

@@ -665,6 +665,20 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 - Johan meddelade att jag kan kontakta honom om jag har fler frågor.
 - Hämtade den senaste versionen av `dev` och mergade in ändringarna i min feature-branch `feature/mixerlab-database-persistence-java` för att uppdatera arbetet med de senaste ändringarna från utvecklingsgrenen.
 
+### Genomfört arbete – uppdatering av dev
+
+- Hämtade den senaste versionen av `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
+- Under mergningen uppstod en konflikt i `UserService`.
+- Jag valde att acceptera den inkommande ändringen från `dev`.
+- Den aktuella versionen av `UserService` innehåller bland annat hantering av standardrollen `ROLE_USER` och standardmedlemskapet `FREE` för nya användare.
+
+**Status:**
+
+- [x] Hämtat senaste versionen av `dev`.
+- [x] Mergat `dev` till feature-branchen.
+- [x] Löst konflikten i `UserService` genom att acceptera den inkommande ändringen.
+- [ ] Kontrollerat att projektet bygger och att testerna fungerar efter mergningen.
+
 **Planerat arbete**
 
 | Tid         | Aktivitet                                                                                                    |

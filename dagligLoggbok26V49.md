@@ -663,6 +663,7 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 - Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
 - Funktionen för att spara, hämta och ändra mixes i databasen är tänkt att ingå i betalversionen.
 - Johan meddelade att jag kan kontakta honom om jag har fler frågor.
+- Hämtade den senaste versionen av `dev` och mergade in ändringarna i min feature-branch `feature/mixerlab-database-persistence-java` för att uppdatera arbetet med de senaste ändringarna från utvecklingsgrenen.
 
 **Planerat arbete**
 

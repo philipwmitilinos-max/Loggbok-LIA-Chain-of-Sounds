@@ -586,62 +586,63 @@ Arbetet är pågående.
 ### 1. Arbetsuppgifter
 
 **Genomfört arbete**
-- Deltog i dagens digitala scrum tillsammans med Clara Westberg och Sakarias Erikson.
-- Johan Hellberg var frånvarande.
-- Efter mötet försvann internetuppkopplingen, vilket gjorde att jag inte kunde fortsätta med dagens planerade arbetsuppgifter.
-- Inget ytterligare utvecklingsarbete genomfördes under dagen.
 
-**Planerade arbetsuppgifter – ej genomförda**
+- **09:30–09:40 – Daglig scrum:** Deltog i ett kort videomöte tillsammans med Clara Westberg och Sakarias Erikson. Johan Hellberg deltog inte, vilket innebar att jag inte kunde ställa mina frågor till honom om inloggningen.
+- **09:40–10:15 – Dokumentation och utvecklingsarbete:** Dokumenterade det pågående arbetet och fortsatte arbeta med MixerLab samt felsökningen av autentiseringen.
+- **Från 10:15 – Internetavbrott:** Nätverket slutade fungera och jag kunde därför inte fortsätta arbetet.
 
-|    Tid      | Planerad aktivitet |
-|     ---     |     ---     |
-| 09:30–09:45 | Daglig scrum |
-| 09:45–10:30 | Kontakta Johan om Auth0 och användarhanteringen i Java-backend |
-| 10:30–11:30 | Felsöka `GET /api/users/me` som returnerar HTTP 409 |
-| 11:30–12:00 | Undersöka Java-backendens användarhantering och databas |
-| 12:00–13:00 | Lunch |
-| 13:00–14:00 | Testa inloggning och API-kommunikation |
-| 14:00–14:45 | Testa att spara en namngiven mix via `POST /mixes` |
-| 14:45–15:15 | Undersöka möjligheten att hämta sparade mixes via `api.mixes.getMixes()` |
-| 15:15–15:30 | Dokumentera arbetet och uppdatera loggboken |
+**Planerade arbetsuppgifter – inte genomförda**
+
+Följande arbetsuppgifter var planerade för dagen men kunde inte genomföras på grund av internetavbrottet:
+
+| Planerad aktivitet | Status |
+|---|---|
+| Skicka meddelande till Johan om inloggningen och Auth0 | Inte bekräftat genomfört |
+| Fortsätta felsöka `GET /api/users/me` som returnerar HTTP 409 | Inte färdigställt |
+| Undersöka Java-backendens användarhantering och databas | Inte verifierat |
+| Testa inloggning och API-kommunikation | Inte genomfört |
+| Testa att spara en namngiven mix via `POST /mixes` | Inte genomfört |
+| Undersöka hämtning av sparade mixes | Inte genomfört |
 
 ### 2. Tekniker och verktyg
 
-Planerade tekniker och verktyg:
 - Java och Spring Boot.
 - Auth0 och användarautentisering.
-- PostgreSQL och databasfelsökning.
+- PostgreSQL.
 - React och TypeScript.
 - MixerLab och Java API.
 - HTTP-anrop och API-endpoints.
 
 ### 3. Problem och lösningar
 
-- Jag förlorade internetuppkopplingen under dagen.
-- Problemet gjorde det omöjligt att fortsätta arbetet med MixerLab och felsökningen av inloggningen.
+- Johan Hellberg var frånvarande under morgonens scrum. Jag kunde därför inte ställa mina frågor om inloggningen.
+- Jag planerade att kontakta honom via meddelande för att få hjälp med autentiseringsproblemet.
+- Klockan 10:15 försvann internetuppkopplingen. Det gjorde att jag inte kunde fortsätta felsökningen eller genomföra de planerade testerna.
 - Arbetet fick därför pausas.
-- De planerade felsökningsmomenten flyttades fram till nästa arbetsdag.
 
 ### 4. Ny kunskap
 
-- Inga nya tekniska kunskaper dokumenterade under dagen eftersom det planerade utvecklingsarbetet inte kunde genomföras.
+- Fortsatt arbete med dokumentation av den pågående utvecklingen av MixerLab.
+- Ingen ny teknisk lösning på autentiseringsproblemet kunde fastställas under dagen.
 
 ### 5. Reflektion
 
-Dagen blev inte som planerat eftersom internetuppkopplingen försvann efter morgonens scrum. Jag hade planerat att fokusera på inloggningsproblemet, undersöka varför `/api/users/me` returnerar HTTP 409 och därefter testa att spara och hämta mixes från Java-backend.
+Dagen började med ett kort dagligt scrum-möte. Eftersom Johan inte deltog kunde jag inte få svar på mina frågor om inloggningen. Jag planerade därför att skicka ett meddelande till honom.
 
-Eftersom uppkopplingen försvann kunde jag inte genomföra dessa uppgifter. Jag behöver därför återuppta felsökningen och fortsätta med den planerade integrationen när arbetet kan återupptas.
+Efter mötet fortsatte jag med dokumentation av det pågående arbetet och arbetade vidare med MixerLab och felsökningen av autentiseringen. Tyvärr försvann internetuppkopplingen klockan 10:15, vilket gjorde att jag inte kunde fortsätta enligt min arbetsplan.
 
 **Arbetstid**
-- 09:30–09:40 – Digital daglig scrum med Clara Westberg och Sakarias Erikson.
+- 09:30–09:40 – Digital daglig scrum.
+- 09:40–10:15 – Dokumentation och fortsatt arbete med MixerLab och autentisering.
+- Från 10:15 – Internetavbrott, inget ytterligare arbete kunde genomföras.
 
 **Effektiv arbetstid**
-- 10 minuter dokumenterad mötestid.
+- 45 minuter dokumenterat arbete.
 
 ### Sammanfattning av dagen
 
-Dagen inleddes med en digital scrum. Därefter var planen att fortsätta arbetet med autentisering, felsökning av HTTP 409-felet i `/api/users/me` och testning av MixerLabs databasintegration.
+Dagen inleddes med en kort digital scrum tillsammans med Clara Westberg och Sakarias Erikson. Därefter dokumenterade jag mitt pågående arbete och fortsatte med MixerLab och felsökningen av autentiseringen.
 
-På grund av förlorad internetuppkoppling kunde inget ytterligare arbete genomföras. Den planerade arbetsordningen finns dokumenterad ovan och får användas som utgångspunkt när arbetet återupptas.
+Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbeta. De återstående planerade uppgifterna flyttas därför fram till nästa arbetsdag.
 
 --

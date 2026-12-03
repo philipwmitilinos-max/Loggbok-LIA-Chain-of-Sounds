@@ -654,92 +654,154 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 **Datum:** Torsdag 3 december 2026  
 **Arbetsplats:** Chain Of Sounds
 
-### 1. Arbetsuppgifter
+## 1. Arbetsuppgifter
 
-**Genomfört arbete**
+### Möte och planering
 
-- **09:30–09:40 – Daglig scrum:** Deltog i videomöte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
+**Kl. 09:30 till kl. 09:40 – Daglig scrum**
+
+Deltog i ett digitalt scrum-möte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
+
 - Tog upp frågan om vilken behörighet jag behöver för att kunna testa databasintegrationen från frontend.
-- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen. Detta gör det möjligt för mig att testa funktionaliteten från frontend med en vanlig användarbehörighet.
+- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
 - Funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 - Johan meddelade att jag kan kontakta honom om jag har fler frågor.
 
-- **09:40–10:25 – Dokumentation:** Dokumenterade pågående arbete och uppdaterade tekniska anteckningar.
+**Kl. 09:40 till kl. 10:25 – Dokumentation**
 
-**Arbete med uppdatering från dev och felsökning**
+Dokumenterade pågående arbete och uppdaterade mina tekniska anteckningar.
 
-- Hämtade den senaste versionen av `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
+### Felsökning och återställning av UserService
+
+**Kl. 10:25 till kl. 12:30 – Felsökning efter merge från dev**
+
+- Hämtade den senaste versionen från `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
 - Under mergningen uppstod en konflikt i `UserService`.
-- Jag valde att acceptera den inkommande ändringen från `dev`.
-- Vid en senare kontroll av den aktuella `UserService.java` upptäckte jag att filen fortfarande innehåller den äldre versionen och saknar flera metoder som används av andra delar av projektet.
-- Undersökte kompileringsfelen och jämförde den aktuella filen med den inkommande versionen för att identifiera vilka funktioner som saknas.
-- Arbetet med att återställa och kontrollera rätt version av `UserService` fortsatte under eftermiddagen.
+- Valde att acceptera den inkommande versionen från `dev`.
+- Vid en senare kontroll upptäckte jag att den aktuella `UserService.java` fortfarande innehöll en äldre version som saknade flera metoder.
+- Jämförde olika versioner av `UserService` för att identifiera vilka metoder och vilken funktionalitet som behövde återställas.
+- Under felsökningen gjordes även en rollback som tog bort delar av det arbete jag hade utfört. Därför behövde funktionaliteten byggas upp igen stegvis.
 
-**Status för merge och kontroll**
+**Kl. 12:30 till kl. 13:30 – Lunch**
 
-- [x] Hämtat senaste versionen av `dev`.
-- [x] Mergat `dev` till feature-branchen.
-- [x] Löst konflikten i `UserService` genom att acceptera den inkommande ändringen.
-- [x] Identifierat att den aktuella `UserService` saknar flera metoder som krävs av övriga delar av projektet.
-- [x] Jämfört den aktuella filen med den inkommande versionen.
-- [ ] Återställa den kompletta versionen av `UserService`.
-- [ ] Återställa valideringen av användarens `subject`.
-- [ ] Anpassa testerna till den uppdaterade konstruktorn och MailerLite-integrationen.
-- [ ] Kontrollera att projektet bygger och att testerna fungerar efter ändringarna.
+### Fortsatt arbete med UserService och MailerLite
 
-### 2. Tekniker och verktyg
+**Kl. 13:30 till kl. 16:30 – Återställning, felsökning och tester**
+
+Fortsatte arbetet med att återställa funktionaliteten i `UserService` och anpassa den till projektets övriga delar.
+
+- Återställde MailerLite-integrationen i `UserService`.
+- Säkerställde att tjänsten använder `MailerLiteService` tillsammans med övriga beroenden.
+- Behöll valideringen av användarens `subject` så att ogiltiga värden fortfarande hanteras korrekt.
+- Återställde och kontrollerade funktionalitet för bland annat användaruppgifter, marknadsföringssamtycke och hantering av MailerLite.
+- Uppdaterade `normalizeFirstName()` så att tomma värden och e-postadresser inte används som förnamn. Förnamn begränsas även till maximalt 100 tecken.
+- Korrigerade ett felmeddelande för saknad e-postadress. Ändringen behövdes eftersom ett test kontrollerade att felmeddelandet innehöll ordet `email` med små bokstäver.
+
+**Testning**
+
+Började med att köra de specifika testerna för MailerLite-integrationen:
+
+`UserServiceMailerLiteSyncTest`
+
+- 36 tester kördes.
+- 0 misslyckade tester.
+- 0 fel.
+- Resultat: `BUILD SUCCESS`.
+
+Därefter körde jag hela testsviten med:
+
+`.\mvnw.cmd clean test`
+
+- 358 tester kördes.
+- 0 misslyckade tester.
+- 0 fel.
+- 0 överhoppade tester.
+- Resultat: `BUILD SUCCESS`.
+
+### Git, granskning och publicering
+
+Efter att samtliga tester hade passerat granskade jag ändringarna med `git diff`.
+
+- Kontrollerade ändringarna i `UserService.java` och `UserServiceTest.java`.
+- Lade till båda filerna för commit med `git add`.
+- Skapade en commit med meddelandet `Fix UserService MailerLite validation tests`.
+- Pushade ändringarna till GitHub.
+
+**Commit:** `d5191fc9b`
+
+**Kl. 16:30 till kl. 17:00 – Dokumentation**
+
+Dokumenterade dagens arbete, felsökning, lösningar, testresultat och genomförda Git-ändringar.
+
+## 2. Status hittills
+
+**Klart**
+- Hämtat senaste versionen från `dev` och mergat den till feature-branchen.
+- Undersökt och jämfört olika versioner av `UserService`.
+- Återställt MailerLite-integrationen.
+- Behållit valideringen av användarens `subject`.
+- Korrigerat hanteringen av förnamn och felmeddelandet för saknad e-postadress.
+- Anpassat `UserServiceTest` till den uppdaterade konstruktorn med `MailerLiteService`.
+- Kört `UserServiceMailerLiteSyncTest` med 36 godkända tester.
+- Kört hela testsviten med 358 godkända tester.
+- Granskat ändringarna med `git diff`.
+- Skapat commit `d5191fc9b`.
+- Pushat ändringarna till GitHub.
+
+**Påbörjat**
+- Arbetet med databasintegrationen för MixerLab fortsätter i feature-branchen.
+- Nästa steg i det arbetet är att fortsätta med funktionaliteten för att spara och hämta användarnas mixes.
+
+**Inte verifierat**
+- Databasintegrationen för MixerLab har inte verifierats genom ett frontend-test med vanlig användarbehörighet under dagens arbete.
+
+## 3. Tekniker och verktyg
 
 - Java och Spring Boot.
-- Auth0 och användarautentisering.
-- PostgreSQL.
-- React och TypeScript.
-- MixerLab och Java API.
-- Git och Git-brancher.
-- Maven Wrapper för kompilering och projektkontroll.
+- `UserService` och `UserServiceTest`.
 - MailerLite-integration.
+- JUnit och Maven Wrapper.
+- Git och GitHub.
+- Feature-branch: `feature/mixerlab-database-persistence-java`.
+- Merge, rollback, diff, commit och push.
 
-### 3. Problem och lösningar
+## 4. Ny kunskap
 
-- Efter mergningen från `dev` upptäcktes att den aktuella `UserService.java` saknar flera metoder som används av andra klasser.
-- Kompileringsfelen gäller bland annat metoder för att registrera förnamn, hämta eller skapa användare med e-postuppgifter samt hantera marknadsföringssamtycke och återförsök av avregistrering från MailerLite.
-- Jag har jämfört den aktuella filen med den inkommande versionen från `dev` och identifierat att den inkommande versionen innehåller den saknade funktionaliteten.
-- Nästa steg är att använda den mer kompletta versionen som grund och återställa eventuell egen funktionalitet som saknas.
-- Projektets kompilering och tester är ännu inte verifierade efter dessa ändringar.
+- Fått ett tydligare besked från projektledaren om vilka behörigheter som ska användas vid testning av databasintegrationen från frontend.
+- Lärt mig mer om hur konflikter vid merge kan påverka befintlig funktionalitet och hur viktigt det är att kontrollera den faktiska filversionen efter en merge.
+- Fått mer erfarenhet av att jämföra olika versioner av en serviceklass och stegvis återställa metoder och beroenden.
+- Fått bättre förståelse för hur tester kan identifiera problem med validering och hantering av användaruppgifter.
+- Bekräftat vikten av att köra både riktade tester och hela testsviten innan ändringar committas och pushas.
 
-### 4. Ny kunskap
+## 5. Reflektion
 
-- Fått förtydligande från projektledaren om vilken användarbehörighet som krävs för att testa databasintegrationen från frontend.
-- En vanlig användare ska kunna spara en mix i databasen.
-- Funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
-- Fått mer förståelse för hur ändringar i en utvecklingsgren kan påverka befintlig funktionalitet efter en merge.
-- Arbetat med att jämföra olika versioner av `UserService` för att identifiera saknade metoder och beroenden.
+Dagen började med ett scrum-möte där jag fick ett viktigt förtydligande från Johan kring behörigheterna för MixerLab. Jag vet nu att en vanlig användare ska kunna spara en mix i databasen, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
 
-### 5. Reflektion
+En stor del av dagen gick åt till felsökning efter mergningen från `dev`. Jag upptäckte att den aktuella versionen av `UserService` inte innehöll all funktionalitet som behövdes. Efter att en rollback även tog bort delar av mitt tidigare arbete fick jag bygga upp funktionaliteten stegvis igen.
 
-Dagens scrum gav ett viktigt förtydligande kring behörigheterna. Jag vet nu att jag ska använda en vanlig användarbehörighet för att kunna testa databasintegrationen från frontend.
+Det var viktigt att inte bara få projektet att kompilera, utan även kontrollera att befintliga funktioner och tester fortfarande fungerade. Efter att ha återställt MailerLite-integrationen och korrigerat två problem med valideringen kunde jag köra hela testsviten med 358 godkända tester.
 
-En stor del av dagen har också gått åt till att undersöka problem som uppstod efter mergningen från `dev`. Jag har upptäckt att min aktuella `UserService` saknar funktionalitet som andra delar av projektet förväntar sig. Genom att jämföra filversionerna har jag kunnat identifiera vad som behöver återställas innan jag kan fortsätta med testerna av databasintegrationen.
+Jag avslutade dagen med att granska, committa och pusha ändringarna till GitHub. Det känns bra att ha fått tillbaka funktionaliteten och att samtliga tester nu passerar. Nästa steg blir att fortsätta arbetet med MixerLabs databasintegration.
 
-**Arbetstid**
+## Arbetstid
 
-- 09:30–09:40 – Digital daglig scrum.
-- 09:40–10:25 – Dokumentation av pågående arbete.
-- 10:25–12:30 – Felsökning och jämförelse av olika versioner av `UserService` efter mergningen från `dev`.
-- 12:30–13:30 – Lunch.
-- 13:30 och framåt – Fortsatt arbete med `UserService` och felsökning efter mergningen.
+- Kl. 09:30 till kl. 09:40 – Digital daglig scrum.
+- Kl. 09:40 till kl. 10:25 – Dokumentation av pågående arbete.
+- Kl. 10:25 till kl. 12:30 – Felsökning och jämförelse av olika versioner av `UserService` efter mergningen från `dev`.
+- Kl. 12:30 till kl. 13:30 – Lunch.
+- Kl. 13:30 till kl. 16:30 – Fortsatt arbete med `UserService`, återställning av MailerLite-integrationen, korrigeringar och testning.
+- Kl. 16:30 till kl. 17:00 – Dokumentation av dagens arbete.
 
-**Effektiv arbetstid**
+**Effektiv arbetstid:** 6 timmar och 30 minuter.
 
-- 09:30–12:30 – 3 timmar.
-- 13:30 och framåt – Pågående.
-- Total effektiv arbetstid uppdateras vid dagens slut.
+## Sammanfattning av dagen
 
-### Sammanfattning av dagen
+Dagen bestod till stor del av felsökning och återställning av funktionalitet i `UserService` efter mergningen från `dev`. Jag upptäckte att den aktuella filversionen saknade flera metoder och att en rollback hade tagit bort delar av mitt tidigare arbete. Genom att jämföra versioner och arbeta stegvis kunde jag återställa MailerLite-integrationen och korrigera problem med valideringen av användaruppgifter.
 
-Dagen inleddes med en digital scrum där jag fick förtydligande från Johan om vilken behörighet jag behöver för att testa databasintegrationen från frontend. En vanlig användare ska kunna spara en mix, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+Jag körde först de riktade MailerLite-testerna, där samtliga 36 tester passerade. Därefter körde jag hela testsviten och fick 358 godkända tester utan några fel.
 
-Jag har även dokumenterat pågående arbete och fortsatt undersöka problem som uppstod efter mergningen från `dev`. Vid kontroll av `UserService` upptäckte jag att den aktuella filen saknar flera metoder som krävs av andra delar av projektet. Jag har jämfört filerna och identifierat den mer kompletta versionen som grund för nästa steg.
+Avslutningsvis granskade jag ändringarna, skapade commit `d5191fc9b` och pushade den till min feature-branch på GitHub.
 
-Arbetet med att återställa funktionaliteten och verifiera projektet fortsätter.
+Dagens arbete med återställningen av `UserService` är därmed genomfört, testat och publicerat till GitHub. Arbetet med MixerLabs databasintegration fortsätter.
 
 --

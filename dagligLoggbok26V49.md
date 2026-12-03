@@ -577,3 +577,47 @@ Det fortsatta arbetet fokuserar på att lösa problemen med autentiseringen och 
 Arbetet är pågående.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** Onsdag 2 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+- Deltog i dagens digitala scrum tillsammans med Clara Westberg och Sakarias Erikson.
+- Johan Hellberg var frånvarande.
+- Efter mötet uppstod problem med internetuppkopplingen, vilket gjorde att jag inte kunde fortsätta med dagens planerade arbetsuppgifter.
+- Inget utvecklingsarbete genomfördes under dagen.
+
+### 2. Tekniker och verktyg
+
+- Digitalt möte via videolänk.
+
+### 3. Problem och lösningar
+
+- Jag förlorade internetuppkopplingen under dagen.
+- Problemet gjorde det omöjligt att fortsätta arbetet med MixerLab och felsökningen av inloggningen.
+- Arbetet fick därför pausas.
+
+### 4. Ny kunskap
+
+- Inga nya tekniska kunskaper dokumenterade under dagen.
+
+### 5. Reflektion
+
+Dagen blev inte som planerat eftersom internetuppkopplingen försvann. Jag kunde därför inte fortsätta med arbetet kring MixerLabs databasintegration eller felsökningen av inloggningen. Arbetet får återupptas när uppkopplingen fungerar igen.
+
+**Arbetstid**
+
+- 09:30–09:40 – Digital daglig scrum.
+
+**Effektiv arbetstid**
+
+- 10 minuter dokumenterad mötestid.
+
+### Sammanfattning av dagen
+
+Dagen inleddes med en digital scrum tillsammans med Clara och Sakarias. Efter mötet försvann internetuppkopplingen, vilket innebar att inget ytterligare arbete kunde genomföras. Planerade arbetsuppgifter flyttas fram till nästa arbetsdag.
+
+--

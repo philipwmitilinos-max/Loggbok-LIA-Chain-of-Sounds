@@ -414,3 +414,239 @@ Under nästa vecka planerar jag att:
 **Sammanfattningsvis** har veckan inneburit stora framsteg inom backendens testning, säkerhet och felhantering. Jag har även påbörjat förberedelserna för nästa större steg i arbetet: att koppla MixerLab i frontend till Java-backendens databaslösning.
 
 --
+
+# Veckologgbok – LIA
+
+**Vecka:** 49  
+**Datum:** 30 november–4 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+## 1. Sammanfattning av veckan
+
+Veckan har framför allt handlat om att fortsätta utvecklingen av MixerLabs databasintegration och arbeta med frontendens kommunikation med Java-backenden. Jag har även arbetat med att återställa befintlig funktionalitet i `UserService` efter en merge från `dev`, samt undersökt backendens utvecklingsmiljö och problem med Flyway-migreringarna.
+
+### Måndag 30 november – Frontendintegrering och API-klient
+
+Veckan började med ett sprintplaneringsmöte där vi gick igenom föregående veckas arbete och planerade kommande arbetsuppgifter. Nisse visade den nuvarande versionen av MixerLab.
+
+Efter mötet började jag undersöka frontendens och backendens befintliga struktur för att förstå hur kommunikationen mellan dem fungerar. Jag gick bland annat igenom React-komponenter, API-klienter, autentisering med Auth0 och Java-backendens entiteter, DTO-klasser, controller och service.
+
+Jag upptäckte att frontendens befintliga lösning använder `localStorage` för att spara en mix. Den nya lösningen behöver i stället stödja flera namngivna mixes som sparas i Java-backendens databas.
+
+Jag skapade därför en separat API-klient under `frontend/src/api/mixes/`. Den innehåller TypeScript-typer och metoder för att hämta, skapa, uppdatera och ta bort mixes. Jag registrerade även klienten i projektets övergripande `ApiClient`.
+
+Dessutom skapade jag funktionen `mapEqValuesToMixEq()` för att konvertera frontendens EQ-inställningar till den struktur som Java-backenden förväntar sig.
+
+Dagens ändringar committades och pushades framgångsrikt till GitHub.
+
+**Commit:** `66d905caf` – `feat: add Java mixes API client`
+
+### Tisdag 1 december – Implementering av sparfunktionen
+
+Under tisdagen fortsatte jag frontendintegreringen av MixerLab.
+
+Jag återanvände projektets befintliga `Modal.tsx` och implementerade ett formulär där användaren kan ange ett namn på sin mix. Därefter kopplade jag sparfunktionen till Java-backendens API-klient genom `api.mixes.createMix()`.
+
+API-anropet skickar med mixens namn, backtrack-ID, EQ-inställningar och valda track-ID:n. Jag lade även till felhantering och notifieringar för lyckad respektive misslyckad sparning.
+
+Under arbetet behövde jag installera npm-paketen, åtgärda ett problem med `async` och `await` samt konfigurera frontendens lokala miljövariabler i `.env.local`.
+
+Jag körde ESLint och Prettier och kunde därefter genomföra ett lyckat produktionsbygge med `npm run build`. Frontend kunde även startas och sidan öppnas.
+
+Ändringarna committades och pushades till GitHub.
+
+**Commit:** `2fc10c0c9` – `feat: add named mix saving to Java backend`
+
+När jag försökte testa kommunikationen med Java-backenden upptäckte jag däremot att API-anrop returnerade HTTP 409 Conflict med felmeddelandet `Request violates database constraints`. Även anropet `GET /api/users/me` påverkades. Jag kunde inte fastställa den bakomliggande orsaken och planerade att diskutera problemet med Johan.
+
+### Onsdag 2 december – Dokumentation och internetavbrott
+
+Onsdagen började med ett kort digitalt scrum-möte tillsammans med Clara Westberg och Sakarias Erikson. Johan deltog inte, vilket innebar att jag inte kunde ställa mina frågor om autentiseringen och användarhanteringen.
+
+Efter mötet fortsatte jag med dokumentation och arbetet med MixerLab samt felsökningen av autentiseringen.
+
+Klockan 10:15 försvann internetuppkopplingen. Jag kunde därför inte fortsätta felsökningen eller genomföra de planerade testerna.
+
+Dagens effektiva arbetstid blev 45 minuter. De återstående arbetsuppgifterna flyttades fram till nästa arbetsdag.
+
+### Torsdag 3 december – Återställning av UserService och testning
+
+Under torsdagen deltog jag i ett digitalt scrum-möte tillsammans med Johan Hellberg, Clara Westberg och Ellinor Höijer.
+
+Under mötet fick jag ett förtydligande kring behörigheterna för MixerLab. Johan förklarade att en vanlig användare ska kunna spara en mix i databasen, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
+
+En stor del av dagen gick därefter åt till felsökning efter att jag hade hämtat den senaste versionen från `dev` och mergat den till min feature-branch.
+
+Under mergningen uppstod en konflikt i `UserService`. Efter att ha accepterat den inkommande versionen upptäckte jag att den aktuella filen saknade flera metoder och delar av den tidigare funktionaliteten. En rollback tog dessutom bort delar av mitt tidigare arbete.
+
+Jag jämförde därför olika versioner av `UserService` och återställde funktionaliteten stegvis. Jag återställde bland annat MailerLite-integrationen, kontrollerade användarhanteringen och behöll valideringen av användarens `subject`.
+
+Jag uppdaterade även `normalizeFirstName()` så att tomma värden och e-postadresser inte används som förnamn. Dessutom korrigerade jag ett felmeddelande för saknad e-postadress.
+
+Efter ändringarna körde jag först de riktade MailerLite-testerna:
+
+- 36 tester kördes.
+- 0 misslyckade tester.
+- 0 fel.
+- Resultat: `BUILD SUCCESS`.
+
+Därefter körde jag hela testsviten med `.\mvnw.cmd clean test`:
+
+- 358 tester kördes.
+- 0 misslyckade tester.
+- 0 fel.
+- 0 överhoppade tester.
+- Resultat: `BUILD SUCCESS`.
+
+När testerna hade passerat granskade jag ändringarna med `git diff`, skapade en commit och pushade den till GitHub.
+
+**Commit:** `d5191fc9b` – `Fix UserService MailerLite validation tests`
+
+### Fredag 4 december – Stripe, Infisical och Flyway
+
+Fredagen började med ett digitalt scrum-möte. Jag fick information om att ett möte med Nisse var planerat till kl. 13:00 för att diskutera den gångna arbetsveckan. Mötet genomfördes dock inte under den planerade tiden.
+
+Under förmiddagen undersökte jag backendens befintliga utvecklingsmiljö och gick igenom Stripe-integrationen. Jag granskade bland annat `StripeWebhookService.java`, `StripeWebhookController.java` och `StripeProperties.java` för att förstå hur betalningsrelaterade webhook-händelser hanteras.
+
+Jag undersökte även Infisical, som används för att hantera projektets miljövariabler och hemligheter. Jag upptäckte att fel konto användes och loggade därför in med IT-Högskolans konto. Därefter fungerade kommandot `infisical export --env=dev`, vilket bekräftade att jag kunde hämta utvecklingsmiljöns secrets.
+
+Under eftermiddagen fortsatte jag felsökningen av Flyway-migreringarna. Jag upptäckte att två migrationsfiler använde samma versionsnummer, V26. Jag flyttade därför mix-migreringen från V26 till V29 eftersom V27 och V28 redan används.
+
+Efter att Docker-tjänsten byggts om försvann den ursprungliga konflikten med dubbla V26-versioner. Däremot uppstod ett nytt fel: `Migration checksum mismatch for migration version 26`.
+
+Jag jämförde databasens migrationshistorik med migrationsfilerna i min arbetsgren och `origin/dev`. Jag upptäckte att databasens tidigare migrationshistorik inte stämmer överens med migrationsfilerna i den aktuella grenen.
+
+Jag gick även igenom `MixIT.java` och `MixFlywayMigrationIT.java` för att förstå hur mix-funktionaliteten och databasmigreringarna testas.
+
+Den första migrationskonflikten är åtgärdad lokalt, men backendens uppstart blockeras fortfarande av checksummefelet. Jag har inte kört `flyway repair` eller ändrat databasens migrationshistorik.
+
+Avslutningsvis dokumenterade jag veckans arbete och sammanställde instruktioner för hur frontend och backend ska startas inför ett lokalt integrationstest.
+
+## 2. Tekniska kunskaper
+
+Under veckan har jag arbetat med flera delar av projektets teknikstack och fått fördjupad förståelse för hur frontend, backend, databasen och utvecklingsmiljön samverkar.
+
+### Frontend och API-integration
+
+- Skapat en separat API-klient för Java-backendens mixhantering.
+- Arbetat med TypeScript-typer och DTO-anpassning mellan frontend och backend.
+- Implementerat API-metoder för att hämta, skapa, uppdatera och ta bort mixes.
+- Arbetat med React state och formulär för att spara namngivna mixes.
+- Återanvänt befintliga React-komponenter, bland annat `Modal.tsx`.
+- Arbetat med asynkrona funktioner genom `async` och `await`.
+- Använt Auth0 och projektets befintliga autentiserade HTTP-klient.
+- Arbetat med lokala miljövariabler i `.env.local`.
+- Använt npm, ESLint, Prettier och Vite för att kontrollera, formatera och bygga frontend.
+
+### Java och backend
+
+- Arbetat med `UserService` och dess beroenden.
+- Återställt MailerLite-integrationen.
+- Arbetat med validering av användaruppgifter.
+- Genomfört riktade tester och hela testsviten med Maven Wrapper.
+- Fått mer erfarenhet av att felsöka befintlig funktionalitet efter en merge och rollback.
+- Undersökt hur Stripe-webhooks hanteras i Spring Boot.
+- Gått igenom hur webhook-signaturer verifieras med HMAC-SHA256.
+
+### Databas och utvecklingsmiljö
+
+- Arbetat med Flyway och databasmigreringarnas versionshantering.
+- Undersökt hur Flyway använder checksummor för att kontrollera migrationsfiler.
+- Jämfört databasens migrationshistorik med migrationsfiler i olika Git-grenar.
+- Arbetat med PostgreSQL och Docker Compose.
+- Använt Infisical CLI för att hämta miljövariabler och hemligheter.
+- Undersökt hur Testcontainers används för att testa databasmigreringar mot PostgreSQL.
+- Gått igenom hur frontendens Vite-server och backendens Docker-tjänst startas separat inför lokal integrationstestning.
+
+## 3. Utmaningar och problemlösning
+
+### HTTP 409 Conflict vid användarhantering
+
+När jag försökte testa kommunikationen mellan frontend och Java-backenden upptäckte jag att API-anrop returnerade HTTP 409 Conflict.
+
+Även `GET /api/users/me` påverkades och returnerade felmeddelandet `Request violates database constraints`.
+
+Jag kunde inte fastställa den bakomliggande orsaken under tisdagen och onsdagen. Problemet behöver undersökas vidare tillsammans med projektledaren och genom kontroll av backendens användarhantering och databasrelationer.
+
+### Internetavbrott
+
+På onsdagen försvann internetuppkopplingen kl. 10:15. Det gjorde att jag inte kunde fortsätta felsökningen eller genomföra de planerade testerna.
+
+Arbetet fick därför pausas och de återstående uppgifterna flyttades fram.
+
+### Merge-konflikt och återställning av UserService
+
+Efter mergningen från `dev` upptäckte jag att `UserService` saknade flera metoder och delar av tidigare funktionalitet. En rollback tog även bort delar av mitt eget arbete.
+
+Jag löste detta genom att jämföra olika versioner av filen och stegvis återställa funktionaliteten.
+
+Jag återställde MailerLite-integrationen, kontrollerade användarhanteringen och korrigerade problem med valideringen av förnamn och felmeddelandet för saknad e-postadress.
+
+Efter ändringarna passerade samtliga 36 riktade tester och hela testsviten med 358 tester. Arbetet committades och pushades till GitHub.
+
+### Felaktigt Infisical-konto
+
+Infisical använde en tidigare sparad profil med fel konto. Jag loggade ut och genomförde en ny inloggning med IT-Högskolans konto.
+
+Efter detta fungerade `infisical export --env=dev`, vilket bekräftade att åtkomsten till utvecklingsmiljön fungerade.
+
+### Dubbla Flyway-versioner och checksummefel
+
+Under fredagen upptäckte jag att två migrationsfiler använde versionsnummer V26.
+
+Jag flyttade `V26__create_mixes_tables.sql` till `V29__create_mixes_tables.sql`. Efter ombyggnad av Docker-tjänsten försvann konflikten med dubbla versionsnummer.
+
+Därefter upptäckte jag ett checksummefel för migration 26. Undersökningen visade att databasens migrationshistorik skiljer sig från migrationsfilerna i den aktuella arbetsgrenen.
+
+Jag har identifierat problemet, men någon slutlig lösning är ännu inte genomförd. Jag har inte kört `flyway repair` eller ändrat databasens migrationshistorik.
+
+### Integrationstester för Mix
+
+Jag granskade `MixIT.java` och `MixFlywayMigrationIT.java` för att förstå hur mix-funktionaliteten och databasmigreringarna testas.
+
+Eftersom mix-migreringen har flyttats från V26 till V29 behöver testets antaganden om migrationsversionen kontrolleras. Inga ändringar i testet har ännu genomförts.
+
+## 4. Personlig utveckling
+
+Under veckan har jag fått arbeta mer självständigt med både frontend och backend. Jag har behövt undersöka befintlig kod, förstå hur olika delar av systemet hänger ihop och anpassa nya funktioner efter projektets befintliga struktur.
+
+Jag har utvecklat min förmåga att felsöka genom att jämföra olika versioner av kod och identifiera vilka delar av funktionaliteten som behöver återställas efter en merge.
+
+Torsdagens arbete gav mig särskilt värdefull erfarenhet av att återställa en serviceklass stegvis och därefter verifiera ändringarna med både riktade tester och hela testsviten.
+
+Jag har även fått bättre förståelse för hur viktigt det är att kontrollera migrationshistorik och versionsnummer innan databasmigreringar körs mot en befintlig databas.
+
+Arbetet med Infisical, Docker och Stripe har också gett mig en bredare förståelse för hur ett större projekt hanterar miljövariabler, hemligheter och externa tjänster.
+
+Jag har dessutom fortsatt att dokumentera mitt arbete och använda Git och GitHub för att spara och publicera genomförda ändringar.
+
+## 5. Reflektion och nästa vecka
+
+Veckan har innehållit både framsteg och tekniska problem.
+
+Jag kom vidare med frontendintegreringen av MixerLab genom att skapa en separat API-klient och implementera en första version av sparfunktionen. Jag kunde även bygga och starta frontend.
+
+Samtidigt upptäckte jag problem med användarhanteringen och HTTP 409 Conflict, vilket gjorde att jag inte kunde verifiera att sparfunktionen fungerar hela vägen mot databasen.
+
+Torsdagen blev en viktig dag eftersom jag lyckades återställa funktionaliteten i `UserService` efter problemen med mergningen från `dev`. Att samtliga 358 tester passerade gav en tydlig bekräftelse på att återställningen fungerade enligt de befintliga testerna.
+
+Fredagens arbete gav mig bättre förståelse för backendens utvecklingsmiljö och Flyway. Jag lyckades åtgärda den lokala konflikten med dubbla migrationsversioner, men checksummefelet behöver fortfarande lösas innan backend kan starta korrekt.
+
+En viktig lärdom från veckan är att inte bara fokusera på den nya funktionaliteten, utan även kontrollera att befintliga delar av systemet fortsätter fungera efter ändringar och mergningar.
+
+### Fokus inför nästa vecka
+
+- Fortsätta undersöka Flyways checksummefel för migration 26.
+- Jämföra databasens migrationshistorik med migrationsfilerna i den aktuella arbetsgrenen och `origin/dev`.
+- Bestämma en säker lösning för migrationsordningen utan att skriva över eller förlora befintlig information.
+- Kontrollera och vid behov anpassa `MixFlywayMigrationIT.java` efter att mix-migreringen flyttats till V29.
+- Få Java-backenden att starta korrekt i Docker.
+- Fortsätta felsöka HTTP 409 Conflict och användarhanteringen.
+- Testa kommunikationen mellan frontend och Java-backenden när backend fungerar.
+- Verifiera att en vanlig användare kan spara en mix enligt projektets krav.
+- Fortsätta utveckla funktionerna för att hämta och återställa sparade mixes.
+- Kontrollera och hantera eventuella kvarstående Git-konflikter.
+
+**Sammanfattningsvis** har veckan inneburit framsteg inom frontendintegreringen av MixerLab, återställning av backendfunktionalitet och felsökning av utvecklingsmiljön. Jag har implementerat en första version av sparfunktionen och fått samtliga 358 tester för projektet att passera efter återställningen av `UserService`. Samtidigt återstår problem med autentiseringen och Flyways migrationshistorik innan jag kan verifiera hela databasintegrationen. Nästa vecka blir därför fokus att lösa dessa problem och fortsätta arbetet med att få MixerLabs sparfunktion att fungera tillsammans med Java-backenden.
+
+--

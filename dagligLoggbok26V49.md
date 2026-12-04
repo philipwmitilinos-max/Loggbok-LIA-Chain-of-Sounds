@@ -808,3 +808,47 @@ Avslutningsvis granskade jag ändringarna, skapade commit `d5191fc9b` och pushad
 Dagens arbete med återställningen av `UserService` är därmed genomfört, testat och publicerat till GitHub. Arbetet med MixerLabs databasintegration fortsätter.
 
 --
+
+### Daglig loggbok – LIA
+
+**Datum:** Fredag 4 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**Kl. 09:30–09:40 – Daglig scrum**
+
+Deltog i ett digitalt scrum-möte tillsammans med Clara Westberg, Nikola Mirosavljevic och Ellinor Höijer (klasskamrater från IT-Högskolan).
+
+- Fick information om att ett möte med Nisse är planerat till kl. 13:00.
+- Syftet med mötet är att diskutera hur den gångna arbetsveckan har varit.
+
+**Kl. 09:40 och framåt – Dokumentation**
+
+- Dokumentation av mötet.
+- Dokumentation av pågående arbete.
+
+### 2. Tekniker och verktyg
+
+Uppdateras under dagen.
+
+### 3. Problem och lösningar
+
+Uppdateras under dagen.
+
+### 4. Ny kunskap
+
+Uppdateras under dagen.
+
+### 5. Reflektion
+
+Sammanfattas vid arbetsdagens slut.
+
+### Arbetstid
+
+- 09:30–09:40 – Digital daglig scrum.
+- 09:40 och framåt – Dokumentation av mötet och pågående arbete.
+
+**Effektiv arbetstid:** Pågående.
+
+---

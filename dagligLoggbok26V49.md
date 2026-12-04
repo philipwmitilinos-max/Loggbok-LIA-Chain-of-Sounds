@@ -828,6 +828,11 @@ Deltog i ett digitalt scrum-möte tillsammans med Clara Westberg, Nikola Mirosav
 - Dokumentation av mötet.
 - Dokumentation av pågående arbete.
 
+### Fortsatt arbete från föregående dag
+
+- Arbetet med de nya Flyway-tabellerna hann inte genomföras under torsdagen den 3 december.
+- Detta arbete behöver därför tas upp igen under fredagen.
+
 ### 2. Tekniker och verktyg
 
 Uppdateras under dagen.

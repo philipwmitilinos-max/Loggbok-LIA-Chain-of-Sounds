@@ -809,9 +809,10 @@ Dagens arbete med återställningen av `UserService` är därmed genomfört, tes
 
 --
 
-### Daglig loggbok – LIA
+# Daglig loggbok – LIA
 
 **Datum:** Fredag 4 december 2026  
+**Veckodag:** Fredag  
 **Arbetsplats:** Chain Of Sounds
 
 ### 1. Arbetsuppgifter
@@ -823,37 +824,126 @@ Deltog i ett digitalt scrum-möte tillsammans med Clara Westberg, Nikola Mirosav
 - Fick information om att ett möte med Nisse är planerat till kl. 13:00.
 - Syftet med mötet är att diskutera hur den gångna arbetsveckan har varit.
 
-**Kl. 09:40 och framåt – Dokumentation**
+**Kl. 09:40–10:05 – Dokumentation**
 
-- Dokumentation av mötet.
-- Dokumentation av pågående arbete.
+- Dokumentation av det dagliga scrum-mötet.
+- Dokumentation av pågående arbete och uppgifter från föregående arbetsdag.
+
+**Kl. 10:05–12:00 – Undersökning och testning av Stripe-integrationen**
+
+Fortsatte arbetet med att undersöka hur Stripe-integrationen fungerar i Chain of Sounds och hur betalningsflödet kan testas lokalt.
+
+- Gick igenom `StripeWebhookService.java` för att förstå hur backend hanterar inkommande webhook-händelser från Stripe.
+- Granskade `StripeWebhookController.java` och kontrollerade att webhook-endpointen är korrekt konfigurerad till `/api/payments/webhook`.
+- Undersökte `StripeProperties.java` och hur Stripe-inställningarna hämtas från miljövariabler.
+- Granskade Stripe-konfigurationen i `application.yml`, framför allt `STRIPE_WEBHOOK_SECRET`.
+- Undersökte hur projektet använder Infisical för att hantera miljövariabler och hemligheter.
+- Loggade in på Infisical med IT-Högskolans konto eftersom den tidigare inloggningen använde fel konto.
+- Kontrollerade att Infisical kunde hämta projektets secrets från utvecklingsmiljön `dev`. Kommandot `infisical export --env=dev` fungerade.
+
+**Kl. 12:00–12:40 – Lunch**
+
+**Kl. 12:40–13:00 – Dokumentation och fortsatt felsökning**
+
+- Dokumenterade arbetet med Stripe-integrationen.
+- Fortsatte undersöka uppstarten av Java-backenden i Docker.
+- Gick igenom loggarna från `studio-bass-api` för att identifiera orsaken till att applikationen inte startade korrekt.
+
+**Kl. 13:00 och framåt – Digitalt möte**
+
+- Planerat videomöte med Nisse.
+- Syftet är att diskutera den gångna arbetsveckan.
+
+*Mötets innehåll och resultat kompletteras efter mötet.*
 
 ### Fortsatt arbete från föregående dag
 
 - Arbetet med de nya Flyway-tabellerna hann inte genomföras under torsdagen den 3 december.
-- Detta arbete behöver därför tas upp igen under fredagen.
+- Arbetet behöver därför fortsätta under fredagen.
+- I samband med uppstarten av Java-backenden upptäcktes ett problem med två databasmigreringar som använder samma versionsnummer.
 
 ### 2. Tekniker och verktyg
 
-Uppdateras under dagen.
+Följande tekniker och verktyg användes under dagen:
+
+- **Java / Spring Boot:** Undersökning av backendens Stripe-integration.
+- **Stripe:** Genomgång av webhook-hantering och lokal testning av betalningsflödet.
+- **Stripe CLI:** Förberedelser inför lokal testning av Stripe-webhooks.
+- **Infisical CLI 0.45.6:** Inloggning och hämtning av miljövariabler från utvecklingsmiljön.
+- **Docker Desktop:** Byggning och uppstart av Java-backenden och PostgreSQL-databasen.
+- **Docker Compose:** Start av tjänsten `studio-bass-api`.
+- **PostgreSQL:** Databas som används av Java-backenden.
+- **Flyway:** Undersökning av databasmigreringar och versionshantering.
+- **PowerShell:** Körning av kommandon för Infisical och Docker.
+- **YAML:** Granskning av `application.yml` och `.infisical.yaml`.
 
 ### 3. Problem och lösningar
 
-Uppdateras under dagen.
+**Problem 1 – Felaktigt Infisical-konto**
+
+Vid försök att hämta projektets secrets upptäcktes att Infisical använde en tidigare sparad profil kopplad till IT-Högskolans konto, medan den aktuella inloggningen använde ett privat Gmail-konto.
+
+**Lösning:**
+- Loggade ut och genomförde en ny inloggning med rätt konto: `philip.mitilinos@iths.se`.
+- Efter inloggningen fungerade `infisical export --env=dev`.
+- Åtkomsten till projektets utvecklingsmiljö kunde därmed verifieras.
+
+**Problem 2 – Java-backenden startade inte korrekt**
+
+Docker-byggningen genomfördes utan kompileringsfel och Maven rapporterade `BUILD SUCCESS`.
+
+PostgreSQL-containern rapporterades som `Healthy`, men Java-applikationen kunde inte slutföra sin uppstart.
+
+Vid granskning av backend-loggarna upptäcktes följande fel från Flyway:
+
+`Found more than one migration with version 26`
+
+Två migrationsfiler använder samma versionsnummer:
+
+- `V26__add_user_email_and_marketing_consent.sql`
+- `V26__create_mixes_tables.sql`
+
+**Lösning och status:**
+- Identifierade de två migrationsfilerna som orsakar konflikten.
+- Konstaterade att Flyway inte kan hantera två olika migreringar med samma versionsnummer.
+- Nästa steg är att undersöka vilka migrationsnummer som redan används och därefter välja ett ledigt versionsnummer för en av filerna.
+- Ingen ändring av migrationsfilerna har ännu genomförts.
 
 ### 4. Ny kunskap
 
-Uppdateras under dagen.
+Under dagen fick jag ytterligare förståelse för hur Stripe-integrationen fungerar tillsammans med Spring Boot.
+
+- Fördjupad förståelse för hur Stripe skickar webhook-händelser till en lokal backend.
+- Lärt mig hur Stripe CLI fungerar som en brygga mellan Stripes tjänster och en lokal utvecklingsmiljö.
+- Förstått hur webhook-signaturen verifieras med HMAC-SHA256 och varför den ursprungliga request-payloaden måste användas.
+- Fått bättre förståelse för hur Infisical används för att hantera och tillhandahålla miljövariabler och hemligheter.
+- Lärt mig hur Infisical kan användas tillsammans med Docker Compose för att starta tjänster med rätt miljövariabler.
+- Fördjupad förståelse för Flyways versionshantering av databasmigreringar och varför varje migrering måste ha ett unikt versionsnummer.
+- Fått erfarenhet av att felsöka en Spring Boot-applikation genom att läsa Docker-loggar och identifiera fel under applikationens uppstart.
 
 ### 5. Reflektion
 
-Sammanfattas vid arbetsdagens slut.
+Dagen har främst handlat om att förstå och undersöka den befintliga Stripe-integrationen samt förbereda utvecklingsmiljön för lokal testning.
+
+Jag har fått bättre förståelse för hur olika delar av systemet samverkar, från miljövariabler och Infisical till Spring Boot, Docker och Stripe-webhooks.
+
+Ett viktigt framsteg var att få Infisical att fungera med rätt konto och kunna hämta projektets secrets. Docker-byggningen av Java-backenden lyckades också, och PostgreSQL-databasen startade korrekt.
+
+Däremot upptäcktes ett problem med två Flyway-migreringar som har samma versionsnummer. Det behöver lösas innan Java-backenden kan starta ordentligt och vi kan fortsätta med den lokala testningen av Stripe.
+
+Nästa steg blir att lösa migrationskonflikten, verifiera att Java-backenden startar och därefter fortsätta med Stripe CLI för att testa webhook-flödet.
 
 ### Arbetstid
 
 - 09:30–09:40 – Digital daglig scrum.
-- 09:40 och framåt – Dokumentation av mötet och pågående arbete.
+- 09:40–10:05 – Dokumentation av mötet och pågående arbete.
+- 10:05–12:00 – Undersökning av Stripe-integrationen, Infisical och uppstart av backend i Docker.
+- 12:00–12:40 – Lunch.
+- 12:40–13:00 – Dokumentation och felsökning av backend-loggar.
+- 13:00 och framåt – Planerat digitalt möte med Nisse.
 
-**Effektiv arbetstid:** Pågående.
+**Effektiv arbetstid fram till kl. 13:00:** 2 timmar och 50 minuter.
+
+**Sammanfattning av dagen:** Pågående – kompletteras efter mötet och när arbetsdagen avslutas.
 
 ---

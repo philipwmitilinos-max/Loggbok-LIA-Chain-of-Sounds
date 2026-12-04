@@ -651,166 +651,6 @@ Klockan 10:15 försvann internetuppkopplingen och jag kunde inte fortsätta arbe
 
 # Daglig loggbok – LIA
 
-**Datum:** Torsdag 3 december 2026  
-**Arbetsplats:** Chain Of Sounds
-
-## 1. Arbetsuppgifter
-
-### Möte och planering
-
-**Kl. 09:30 till kl. 09:40 – Daglig scrum**
-
-Deltog i ett digitalt scrum-möte tillsammans med Johan Hellberg (projektledare), Clara Westberg och Ellinor Höijer (klasskamrat från IT-Högskolan).
-
-- Tog upp frågan om vilken behörighet jag behöver för att kunna testa databasintegrationen från frontend.
-- Johan förklarade att en vanlig användare (standard user) ska kunna spara en mix i databasen.
-- Funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
-- Johan meddelade att jag kan kontakta honom om jag har fler frågor.
-
-**Kl. 09:40 till kl. 10:25 – Dokumentation**
-
-Dokumenterade pågående arbete och uppdaterade mina tekniska anteckningar.
-
-### Felsökning och återställning av UserService
-
-**Kl. 10:25 till kl. 12:30 – Felsökning efter merge från dev**
-
-- Hämtade den senaste versionen från `dev` och mergade in den i min feature-branch `feature/mixerlab-database-persistence-java`.
-- Under mergningen uppstod en konflikt i `UserService`.
-- Valde att acceptera den inkommande versionen från `dev`.
-- Vid en senare kontroll upptäckte jag att den aktuella `UserService.java` fortfarande innehöll en äldre version som saknade flera metoder.
-- Jämförde olika versioner av `UserService` för att identifiera vilka metoder och vilken funktionalitet som behövde återställas.
-- Under felsökningen gjordes även en rollback som tog bort delar av det arbete jag hade utfört. Därför behövde funktionaliteten byggas upp igen stegvis.
-
-**Kl. 12:30 till kl. 13:30 – Lunch**
-
-### Fortsatt arbete med UserService och MailerLite
-
-**Kl. 13:30 till kl. 16:30 – Återställning, felsökning och tester**
-
-Fortsatte arbetet med att återställa funktionaliteten i `UserService` och anpassa den till projektets övriga delar.
-
-- Återställde MailerLite-integrationen i `UserService`.
-- Säkerställde att tjänsten använder `MailerLiteService` tillsammans med övriga beroenden.
-- Behöll valideringen av användarens `subject` så att ogiltiga värden fortfarande hanteras korrekt.
-- Återställde och kontrollerade funktionalitet för bland annat användaruppgifter, marknadsföringssamtycke och hantering av MailerLite.
-- Uppdaterade `normalizeFirstName()` så att tomma värden och e-postadresser inte används som förnamn. Förnamn begränsas även till maximalt 100 tecken.
-- Korrigerade ett felmeddelande för saknad e-postadress. Ändringen behövdes eftersom ett test kontrollerade att felmeddelandet innehöll ordet `email` med små bokstäver.
-
-**Testning**
-
-Började med att köra de specifika testerna för MailerLite-integrationen:
-
-`UserServiceMailerLiteSyncTest`
-
-- 36 tester kördes.
-- 0 misslyckade tester.
-- 0 fel.
-- Resultat: `BUILD SUCCESS`.
-
-Därefter körde jag hela testsviten med:
-
-`.\mvnw.cmd clean test`
-
-- 358 tester kördes.
-- 0 misslyckade tester.
-- 0 fel.
-- 0 överhoppade tester.
-- Resultat: `BUILD SUCCESS`.
-
-### Git, granskning och publicering
-
-Efter att samtliga tester hade passerat granskade jag ändringarna med `git diff`.
-
-- Kontrollerade ändringarna i `UserService.java` och `UserServiceTest.java`.
-- Lade till båda filerna för commit med `git add`.
-- Skapade en commit med meddelandet `Fix UserService MailerLite validation tests`.
-- Pushade ändringarna till GitHub.
-
-**Commit:** `d5191fc9b`
-
-**Kl. 16:30 till kl. 17:00 – Dokumentation**
-
-Dokumenterade dagens arbete, felsökning, lösningar, testresultat och genomförda Git-ändringar.
-
-## 2. Status hittills
-
-**Klart**
-
-- Hämtat senaste versionen från `dev` och mergat den till feature-branchen.
-- Undersökt och jämfört olika versioner av `UserService`.
-- Återställt MailerLite-integrationen.
-- Behållit valideringen av användarens `subject`.
-- Korrigerat hanteringen av förnamn och felmeddelandet för saknad e-postadress.
-- Anpassat `UserServiceTest` till den uppdaterade konstruktorn med `MailerLiteService`.
-- Kört `UserServiceMailerLiteSyncTest` med 36 godkända tester.
-- Kört hela testsviten med 358 godkända tester.
-- Granskat ändringarna med `git diff`.
-- Skapat commit `d5191fc9b`.
-- Pushat ändringarna till GitHub.
-
-**Påbörjat**
-
-- Arbetet med databasintegrationen för MixerLab fortsätter i feature-branchen.
-- Nästa steg i det arbetet är att fortsätta med funktionaliteten för att spara och hämta användarnas mixes.
-
-**Inte verifierat**
-
-- Databasintegrationen för MixerLab har inte verifierats genom ett frontend-test med vanlig användarbehörighet under dagens arbete.
-
-## 3. Tekniker och verktyg
-
-- Java och Spring Boot.
-- `UserService` och `UserServiceTest`.
-- MailerLite-integration.
-- JUnit och Maven Wrapper.
-- Git och GitHub.
-- Feature-branch: `feature/mixerlab-database-persistence-java`.
-- Merge, rollback, diff, commit och push.
-
-## 4. Ny kunskap
-
-- Fått ett tydligare besked från projektledaren om vilka behörigheter som ska användas vid testning av databasintegrationen från frontend.
-- Lärt mig mer om hur konflikter vid merge kan påverka befintlig funktionalitet och hur viktigt det är att kontrollera den faktiska filversionen efter en merge.
-- Fått mer erfarenhet av att jämföra olika versioner av en serviceklass och stegvis återställa metoder och beroenden.
-- Fått bättre förståelse för hur tester kan identifiera problem med validering och hantering av användaruppgifter.
-- Bekräftat vikten av att köra både riktade tester och hela testsviten innan ändringar committas och pushas.
-
-## 5. Reflektion
-
-Dagen började med ett scrum-möte där jag fick ett viktigt förtydligande från Johan kring behörigheterna för MixerLab. Jag vet nu att en vanlig användare ska kunna spara en mix i databasen, medan funktionerna för att spara, hämta och ändra mixes är tänkta att ingå i betalversionen.
-
-En stor del av dagen gick åt till felsökning efter mergningen från `dev`. Jag upptäckte att den aktuella versionen av `UserService` inte innehöll all funktionalitet som behövdes. Efter att en rollback även tog bort delar av mitt tidigare arbete fick jag bygga upp funktionaliteten stegvis igen.
-
-Det var viktigt att inte bara få projektet att kompilera, utan även kontrollera att befintliga funktioner och tester fortfarande fungerade. Efter att ha återställt MailerLite-integrationen och korrigerat två problem med valideringen kunde jag köra hela testsviten med 358 godkända tester.
-
-Jag avslutade dagen med att granska, committa och pusha ändringarna till GitHub. Det känns bra att ha fått tillbaka funktionaliteten och att samtliga tester nu passerar. Nästa steg blir att fortsätta arbetet med MixerLabs databasintegration.
-
-## Arbetstid
-
-- Kl. 09:30 till kl. 09:40 – Digital daglig scrum.
-- Kl. 09:40 till kl. 10:25 – Dokumentation av pågående arbete.
-- Kl. 10:25 till kl. 12:30 – Felsökning och jämförelse av olika versioner av `UserService` efter mergningen från `dev`.
-- Kl. 12:30 till kl. 13:30 – Lunch.
-- Kl. 13:30 till kl. 16:30 – Fortsatt arbete med `UserService`, återställning av MailerLite-integrationen, korrigeringar och testning.
-- Kl. 16:30 till kl. 17:00 – Dokumentation av dagens arbete.
-
-**Effektiv arbetstid:** 6 timmar och 30 minuter.
-
-## Sammanfattning av dagen
-
-Dagen bestod till stor del av felsökning och återställning av funktionalitet i `UserService` efter mergningen från `dev`. Jag upptäckte att den aktuella filversionen saknade flera metoder och att en rollback hade tagit bort delar av mitt tidigare arbete. Genom att jämföra versioner och arbeta stegvis kunde jag återställa MailerLite-integrationen och korrigera problem med valideringen av användaruppgifter.
-
-Jag körde först de riktade MailerLite-testerna, där samtliga 36 tester passerade. Därefter körde jag hela testsviten och fick 358 godkända tester utan några fel.
-
-Avslutningsvis granskade jag ändringarna, skapade commit `d5191fc9b` och pushade den till min feature-branch på GitHub.
-
-Dagens arbete med återställningen av `UserService` är därmed genomfört, testat och publicerat till GitHub. Arbetet med MixerLabs databasintegration fortsätter.
-
---
-
-# Daglig loggbok – LIA
-
 **Datum:** Fredag 4 december 2026  
 **Veckodag:** Fredag  
 **Arbetsplats:** Chain Of Sounds
@@ -821,61 +661,85 @@ Dagens arbete med återställningen av `UserService` är därmed genomfört, tes
 
 Deltog i ett digitalt scrum-möte tillsammans med Clara Westberg, Nikola Mirosavljevic och Ellinor Höijer (klasskamrater från IT-Högskolan).
 
-- Fick information om att ett möte med Nisse är planerat till kl. 13:00.
-- Syftet med mötet är att diskutera hur den gångna arbetsveckan har varit.
+- Fick information om att ett möte med Nisse var planerat till kl. 13:00.
+- Syftet med mötet var att diskutera hur den gångna arbetsveckan hade varit.
 
 **Kl. 09:40–10:05 – Dokumentation**
 
 - Dokumentation av det dagliga scrum-mötet.
 - Dokumentation av pågående arbete och uppgifter från föregående arbetsdag.
 
-**Kl. 10:05–12:00 – Undersökning och testning av Stripe-integrationen**
+**Kl. 10:05–12:00 – Undersökning av Flyway, Stripe och Infisical**
 
-Fortsatte arbetet med att undersöka hur Stripe-integrationen fungerar i Chain of Sounds och hur betalningsflödet kan testas lokalt.
+Fortsatte undersöka den befintliga backendmiljön och hur de olika delarna av systemet fungerar.
 
-- Gick igenom `StripeWebhookService.java` för att förstå hur backend hanterar inkommande webhook-händelser från Stripe.
-- Granskade `StripeWebhookController.java` och kontrollerade att webhook-endpointen är korrekt konfigurerad till `/api/payments/webhook`.
-- Undersökte `StripeProperties.java` och hur Stripe-inställningarna hämtas från miljövariabler.
+- Undersökte Flyway och de nya databasmigreringarna.
+- Gick igenom `StripeWebhookService.java`, `StripeWebhookController.java` och `StripeProperties.java` för att förstå webhook-hanteringen.
 - Granskade Stripe-konfigurationen i `application.yml`, framför allt `STRIPE_WEBHOOK_SECRET`.
 - Undersökte hur projektet använder Infisical för att hantera miljövariabler och hemligheter.
 - Loggade in på Infisical med IT-Högskolans konto eftersom den tidigare inloggningen använde fel konto.
 - Kontrollerade att Infisical kunde hämta projektets secrets från utvecklingsmiljön `dev`. Kommandot `infisical export --env=dev` fungerade.
+- Gick igenom `core-platform/README.md` för att se om instruktionerna kunde hjälpa mig med uppstarten av backend och den lokala utvecklingsmiljön.
+- Förberedde uppstarten av `studio-bass-api` i Docker.
 
 **Kl. 12:00–12:40 – Lunch**
 
-**Kl. 12:40–13:00 – Dokumentation och fortsatt felsökning**
+**Kl. 12:40–13:00 – Dokumentation**
 
-- Dokumenterade arbetet med Stripe-integrationen.
-- Fortsatte undersöka uppstarten av Java-backenden i Docker.
-- Gick igenom loggarna från `studio-bass-api` för att identifiera orsaken till att applikationen inte startade korrekt.
+- Dokumenterade dagens pågående arbete.
+- Sammanställde information om Stripe-integrationen, Infisical och felsökningen av backend.
 
-**Kl. 13:00 och framåt – Digitalt möte**
+**Kl. 13:00–14:00 – Väntan på digitalt möte**
 
-- Planerat videomöte med Nisse.
-- Syftet är att diskutera den gångna arbetsveckan.
+- Väntade på det planerade videomötet med Nisse.
+- Mötet genomfördes inte under den planerade tiden.
 
-*Mötets innehåll och resultat kompletteras efter mötet.*
+**Kl. 14:00–15:45 – Fortsatt felsökning av Flyway-migreringarna**
+
+Fortsatte felsökningen av varför Java-backenden inte kunde slutföra sin uppstart i Docker.
+
+- Identifierade att två migrationsfiler använde samma versionsnummer, V26.
+- Bytte namn på `V26__create_mixes_tables.sql` till `V29__create_mixes_tables.sql`, eftersom versionsnummer 27 och 28 redan används.
+- Byggde om och startade Docker-tjänsten på nytt.
+- Den ursprungliga konflikten med dubbla V26-versioner försvann.
+- Därefter upptäcktes ett nytt Flyway-fel: checksum mismatch för migration 26.
+- Undersökte databasens migrationshistorik och jämförde den med migrationsfilerna i den aktuella arbetsgrenen och `origin/dev`.
+- Kontrollerade även vilka tabeller och kolumner som finns i databasen.
+- Gick igenom `MixIT.java` och `MixFlywayMigrationIT.java` för att förstå hur mix-funktionaliteten och Flyway-migreringarna testas.
+
+**Kl. 15:45–17:00 – Dokumentation av dagens och veckans arbete**
+
+- Dokumenterade dagens arbetsuppgifter och felsökning.
+- Sammanställde veckans arbete och vad som har genomförts.
+- Dokumenterade problemen med Flyway och vad som behöver undersökas vidare.
+- Sammanställde instruktionerna för hur frontend och backend ska startas inför ett lokalt integrationstest.
 
 ### Fortsatt arbete från föregående dag
 
 - Arbetet med de nya Flyway-tabellerna hann inte genomföras under torsdagen den 3 december.
-- Arbetet behöver därför fortsätta under fredagen.
-- I samband med uppstarten av Java-backenden upptäcktes ett problem med två databasmigreringar som använder samma versionsnummer.
+- Arbetet behövde därför fortsätta under fredagen.
+- I samband med uppstarten av Java-backenden upptäcktes en konflikt mellan två databasmigreringar som använde samma versionsnummer.
+- Mix-migreringen flyttades från V26 till V29, men därefter upptäcktes ett checksummefel mot databasens befintliga migrationshistorik.
 
 ### 2. Tekniker och verktyg
 
 Följande tekniker och verktyg användes under dagen:
 
-- **Java / Spring Boot:** Undersökning av backendens Stripe-integration.
-- **Stripe:** Genomgång av webhook-hantering och lokal testning av betalningsflödet.
+- **Java / Spring Boot:** Undersökning av backendens Stripe-integration och uppstart av `studio-bass-api`.
+- **Stripe:** Genomgång av webhook-hantering och förberedelser för lokal testning av betalningsflödet.
 - **Stripe CLI:** Förberedelser inför lokal testning av Stripe-webhooks.
 - **Infisical CLI 0.45.6:** Inloggning och hämtning av miljövariabler från utvecklingsmiljön.
 - **Docker Desktop:** Byggning och uppstart av Java-backenden och PostgreSQL-databasen.
 - **Docker Compose:** Start av tjänsten `studio-bass-api`.
 - **PostgreSQL:** Databas som används av Java-backenden.
-- **Flyway:** Undersökning av databasmigreringar och versionshantering.
+- **Flyway:** Undersökning av databasmigreringar, versionshantering och checksummefel.
+- **Testcontainers:** Används av integrationstestet för att testa databasmigreringar mot PostgreSQL.
+- **JUnit / Spring Boot Test:** Används i integrationstesterna för Mix.
 - **PowerShell:** Körning av kommandon för Infisical och Docker.
+- **VS Code:** Används för att starta frontendens utvecklingsmiljö.
+- **Node.js / npm:** Installation av frontendens beroenden och start av Vite.
 - **YAML:** Granskning av `application.yml` och `.infisical.yaml`.
+- **Git:** Kontroll av ändringar i migrationsfilerna och jämförelse med `origin/dev`.
 
 ### 3. Problem och lösningar
 
@@ -888,26 +752,58 @@ Vid försök att hämta projektets secrets upptäcktes att Infisical använde en
 - Efter inloggningen fungerade `infisical export --env=dev`.
 - Åtkomsten till projektets utvecklingsmiljö kunde därmed verifieras.
 
-**Problem 2 – Java-backenden startade inte korrekt**
+**Problem 2 – Dubbla versionsnummer i Flyway**
 
-Docker-byggningen genomfördes utan kompileringsfel och Maven rapporterade `BUILD SUCCESS`.
-
-PostgreSQL-containern rapporterades som `Healthy`, men Java-applikationen kunde inte slutföra sin uppstart.
-
-Vid granskning av backend-loggarna upptäcktes följande fel från Flyway:
+Vid uppstart av Java-backenden upptäcktes följande fel:
 
 `Found more than one migration with version 26`
 
-Två migrationsfiler använder samma versionsnummer:
+Två migrationsfiler använde samma versionsnummer:
 
 - `V26__add_user_email_and_marketing_consent.sql`
 - `V26__create_mixes_tables.sql`
 
 **Lösning och status:**
-- Identifierade de två migrationsfilerna som orsakar konflikten.
-- Konstaterade att Flyway inte kan hantera två olika migreringar med samma versionsnummer.
-- Nästa steg är att undersöka vilka migrationsnummer som redan används och därefter välja ett ledigt versionsnummer för en av filerna.
-- Ingen ändring av migrationsfilerna har ännu genomförts.
+- Identifierade de två migrationsfilerna som orsakade konflikten.
+- Kontrollerade vilka migrationsnummer som redan används.
+- Bytte namn på `V26__create_mixes_tables.sql` till `V29__create_mixes_tables.sql`.
+- Byggde om Docker-tjänsten.
+- Den ursprungliga konflikten med dubbla V26-versioner försvann.
+
+**Status:** Den första migrationskonflikten är åtgärdad lokalt, men uppstarten blockeras fortfarande av nästa problem.
+
+**Problem 3 – Flyway checksum mismatch för migration 26**
+
+Efter att mix-migreringen döpts om till V29 upptäcktes följande fel:
+
+`Migration checksum mismatch for migration version 26`
+
+Flyway rapporterade att databasens registrerade checksumma inte stämde överens med checksumma för den lokala migrationsfilen.
+
+**Undersökning:**
+- Kontrollerade databasens befintliga migrationshistorik.
+- Undersökte vilka migreringar som finns i den aktuella arbetsgrenen.
+- Jämförde med `origin/dev`.
+- Konstaterade att databasen har en tidigare registrering kopplad till mix-migreringen på version 26.
+- I `origin/dev` används V26 för `add_user_email_and_marketing_consent`.
+- Kontrollerade även databasschemat och upptäckte att mix-tabellerna finns, men att kolumnerna för användarens e-postadress saknas.
+
+**Lösning och status:**
+- Orsaken till att Flyway stoppar uppstarten har identifierats som en skillnad mellan databasens migrationshistorik och de lokala migrationsfilerna.
+- Ingen `flyway repair` har körts.
+- Ingen ändring av databasens migrationshistorik har genomförts.
+- Nästa steg är att jämföra den befintliga V26-migreringen med databasens registrerade historik och bestämma hur migrationsordningen ska hanteras utan att skriva över eller förlora befintlig information.
+
+**Problem 4 – Integrationstestets antaganden om migrationsversion**
+
+`MixFlywayMigrationIT.java` använder `baselineVersion("25")` och bygger på antagandet att mix-tabellerna skapas av migration V26.
+
+Eftersom mix-migreringen nu har flyttats till V29 behöver testets förväntningar kontrolleras.
+
+**Status:**
+- Testets upplägg och innehåll har granskats.
+- Inga ändringar har gjorts i testet.
+- Nästa steg är att anpassa och köra testet när migrationsordningen har bestämts.
 
 ### 4. Ny kunskap
 
@@ -919,31 +815,37 @@ Under dagen fick jag ytterligare förståelse för hur Stripe-integrationen fung
 - Fått bättre förståelse för hur Infisical används för att hantera och tillhandahålla miljövariabler och hemligheter.
 - Lärt mig hur Infisical kan användas tillsammans med Docker Compose för att starta tjänster med rätt miljövariabler.
 - Fördjupad förståelse för Flyways versionshantering av databasmigreringar och varför varje migrering måste ha ett unikt versionsnummer.
+- Lärt mig mer om hur Flyway använder checksummor för att upptäcka när en migrationsfil skiljer sig från den version som tidigare körts mot databasen.
+- Fått bättre förståelse för hur databasens migrationshistorik kan skilja sig från migrationsfilerna i den aktuella Git-grenen.
+- Fördjupad förståelse för hur Testcontainers kan användas för att testa databasmigreringar mot en riktig PostgreSQL-instans.
 - Fått erfarenhet av att felsöka en Spring Boot-applikation genom att läsa Docker-loggar och identifiera fel under applikationens uppstart.
+- Gått igenom hur frontendens Vite-utvecklingsserver startas separat från backendens Docker-tjänst för att kunna testa kommunikationen mellan dem.
 
 ### 5. Reflektion
 
-Dagen har främst handlat om att förstå och undersöka den befintliga Stripe-integrationen samt förbereda utvecklingsmiljön för lokal testning.
+Dagen har främst handlat om att förstå och undersöka den befintliga Stripe-integrationen samt felsöka uppstarten av Java-backenden.
 
-Jag har fått bättre förståelse för hur olika delar av systemet samverkar, från miljövariabler och Infisical till Spring Boot, Docker och Stripe-webhooks.
+Jag har fått bättre förståelse för hur olika delar av systemet samverkar, från miljövariabler och Infisical till Spring Boot, Docker, PostgreSQL och Stripe-webhooks.
 
 Ett viktigt framsteg var att få Infisical att fungera med rätt konto och kunna hämta projektets secrets. Docker-byggningen av Java-backenden lyckades också, och PostgreSQL-databasen startade korrekt.
 
-Däremot upptäcktes ett problem med två Flyway-migreringar som har samma versionsnummer. Det behöver lösas innan Java-backenden kan starta ordentligt och vi kan fortsätta med den lokala testningen av Stripe.
+Under felsökningen av Flyway upptäcktes först att två migrationsfiler använde samma versionsnummer. Genom att flytta mix-migreringen från V26 till V29 försvann den första konflikten. Därefter upptäcktes ett checksummefel som visar att databasens befintliga migrationshistorik inte stämmer överens med migrationsfilerna i den aktuella arbetsgrenen.
 
-Nästa steg blir att lösa migrationskonflikten, verifiera att Java-backenden startar och därefter fortsätta med Stripe CLI för att testa webhook-flödet.
+Jag har också gått igenom de befintliga integrationstesterna för Mix. Det är viktigt att dessa tester fortsätter fungera eftersom de kontrollerar både att mix-data sparas korrekt och att databasmigreringen skapar rätt tabeller och relationer.
+
+Jag har dessutom dokumenterat hur frontend och backend ska startas tillsammans för ett lokalt test. Nästa steg är att få backendens uppstart att fungera innan jag kan verifiera kommunikationen från frontend.
 
 ### Arbetstid
 
 - 09:30–09:40 – Digital daglig scrum.
 - 09:40–10:05 – Dokumentation av mötet och pågående arbete.
-- 10:05–12:00 – Undersökning av Stripe-integrationen, Infisical och uppstart av backend i Docker.
+- 10:05–12:00 – Undersökning av Flyway, Stripe-integrationen, Infisical och uppstart av backend i Docker. Genomgång av `core-platform/README.md`.
 - 12:00–12:40 – Lunch.
-- 12:40–13:00 – Dokumentation och felsökning av backend-loggar.
-- 13:00 och framåt – Planerat digitalt möte med Nisse.
+- 12:40–13:00 – Dokumentation av pågående arbete.
+- 13:00–14:00 – Väntade på det planerade videomötet.
+- 14:00–15:45 – Fortsatt felsökning av Flyway-migreringarna.
+- 15:45–17:00 – Dokumentation av dagens och veckans arbete.
 
-**Effektiv arbetstid fram till kl. 13:00:** 2 timmar och 50 minuter.
+**Effektiv arbetstid:** 6 timmar och 50 minuter.
 
-**Sammanfattning av dagen:** Pågående – kompletteras efter mötet och när arbetsdagen avslutas.
-
----
+**Sammanfattning av dagen:** Dagens arbete avslutades kl. 17:00. Den första Flyway-konflikten med dubbla V26-versioner har åtgärdats lokalt genom att mix-migreringen flyttats till V29. Ett checksummefel i databasens migrationshistorik återstår. Startinstruktionerna för frontend och backend har dokumenterats, men själva integrationstestet är ännu inte verifierat.

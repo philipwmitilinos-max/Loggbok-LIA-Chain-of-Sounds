@@ -26,107 +26,147 @@ Under denna tidsperiod behövde jag även göra ett privat ärende, vilket påve
 
 **12:00–13:00 – Lunch**
 
-**13:00–13:30 – Genomgång av MixerLabs user story och planering**
+**13:00–15:20 – Felsökning och återställning av lokal PostgreSQL-databas**
 
-Planerat arbete:
+Fortsatte arbetet med Flyway-problemet som hindrade Java-backenden från att starta.
 
-- Gå igenom user storyn för att spara MixerLab-mixes i en databas i stället för i webbläsarens `localStorage`.
-- Gå igenom acceptanskriterierna.
-- Kontrollera vad som redan är implementerat och vad som återstår.
-- Gå igenom föregående veckas dokumentation om Flyway-problemet.
+Under felsökningen konstaterade jag att den lokala databasens migrationshistorik innehöll en gammal V26-migration som kolliderade med den nuvarande migrationsordningen.
 
-**13:30–15:00 – Fortsatt felsökning av Flyway**
+Efter att ha gått igenom problemet beslutade jag att återställa den lokala utvecklingsdatabasen i stället för att försöka reparera den gamla migrationshistoriken.
 
-Planerat arbete:
+Genomförda moment:
 
-- Fortsätta undersöka checksummefelet för migration V26.
-- Jämföra databasens migrationshistorik med migrationsfilerna i den aktuella feature-branchen och `origin/dev`.
-- Undersöka hur migrationsordningen ska hanteras efter att mix-migreringen flyttats från V26 till V29.
-- Kontrollera att lösningen inte påverkar befintliga databastabeller eller användardata.
+- Säkerställde att en PostgreSQL-backup (`studio_bass_backup.dump`) fanns och var verifierad.
+- Stoppade `studio-bass-api`.
+- Stoppade PostgreSQL-containern.
+- Tog bort den gamla PostgreSQL-containern.
+- Tog bort Docker-volymen `core-platform_studio_bass_postgres_data`.
+- Skapade en ny Docker-volym och startade en ny PostgreSQL 16-databas.
+- Kontrollerade att PostgreSQL startade och rapporterade statusen `healthy`.
 
-**15:00–16:00 – Kontroll av backend och integrationstester**
+**15:20–15:30 – Konfiguration med Infisical och uppstart av backend**
 
-Planerat arbete:
+Vid det första försöket att starta backend direkt med Docker Compose misslyckades uppstarten eftersom miljövariablerna `IDENTITY_AUTHORITY` och `IDENTITY_AUDIENCE` saknade värden.
 
-- Försöka få Java-backenden att starta korrekt i Docker.
-- Kontrollera backendens loggar efter eventuella Flyway-fel.
-- Gå igenom `MixFlywayMigrationIT.java` och kontrollera dess antaganden om migrationsversionerna.
-- Undersöka vilka tester som behöver köras när backendens uppstart fungerar.
+Undersökte projektets miljökonfiguration och konstaterade att de riktiga värdena hämtas från Infisical.
 
-**16:00–17:00 – Dokumentation och sammanställning**
+Startade därefter backend med följande kommando från projektroten:
 
-Planerat arbete:
+`infisical run --env=dev -- docker compose up -d --build studio-bass-api`
 
-- Dokumentera dagens felsökning och eventuella lösningar.
-- Uppdatera statusen för MixerLabs user story.
-- Sammanställa vad som är genomfört, påbörjat och återstår.
-- Planera nästa steg för databasintegrationen.
+Infisical injicerade 56 miljövariabler. Docker byggde om och återskapade API-containern.
+
+**15:30–15:20 – Kontroll av Flyway och backendens uppstart**
+
+Granskade backendens loggar efter uppstarten.
+
+Resultatet visade:
+
+- Flyway validerade samtliga 29 migrationer utan fel.
+- Databasschemat rapporterades vara på version 29.
+- Flyway rapporterade att schemat var uppdaterat och att inga ytterligare migrationer behövde köras.
+- Hibernate kunde ansluta till PostgreSQL.
+- Tomcat startade på port 8080.
+- Spring Boot rapporterade att applikationen hade startat korrekt.
+
+Det ursprungliga checksummeproblemet för V26 är därmed löst i den nya lokala databasen.
+
+**Återstående arbete:**
+
+- Kontrollera migrationshistoriken direkt i PostgreSQL.
+- Gå igenom `MixFlywayMigrationIT.java` och kontrollera integrationstesternas resultat.
+- Fortsätta verifiera MixerLabs databasintegration.
+- Dokumentera dagens slutliga resultat och återstående arbete.
 
 ### 2. Tekniker och verktyg
 
-Planerade tekniker och verktyg:
-
 - Java och Spring Boot.
-- React och TypeScript.
-- PostgreSQL.
+- PostgreSQL 16.
 - Flyway.
 - Docker och Docker Compose.
-- Testcontainers.
-- JUnit och Maven Wrapper.
+- Infisical CLI.
+- Hibernate och Spring Data JPA.
 - Git och GitHub.
+- PowerShell.
 - IntelliJ IDEA.
-- Visual Studio Code.
+- JUnit och Testcontainers – planerade för fortsatt verifiering.
 
 ### 3. Problem och lösningar
 
-**Kvarstående problem från föregående vecka – Flyway checksum mismatch**
+**Problem 1 – Flyway checksum mismatch för V26**
 
-Backendens uppstart blockeras fortfarande av ett checksummefel för migration V26.
+Den lokala databasen hade en äldre registrerad V26-migration som skapade tabellerna `mixes` och `mix_tracks`.
 
-Den tidigare konflikten med dubbla migrationsversioner har åtgärdats lokalt genom att mix-migreringen flyttats till V29.
+Migrationen hade senare ändrats och flyttats till V29, samtidigt som V26–V28 användes för nya användarkolumner.
 
-**Planerad åtgärd:**
+Detta orsakade en checksumme-konflikt eftersom den lokala databasen fortfarande hade den gamla V26-migrationen registrerad.
 
-Fortsätta jämföra databasens migrationshistorik med migrationsfilerna i Git och undersöka hur problemet kan lösas utan att påverka befintlig information.
+**Lösning:**
 
-Ingen `flyway repair` eller ändring av databasens migrationshistorik ska genomföras utan att migrationsproblemet först har utretts.
+I stället för att använda `flyway repair` eller manuellt ändra migrationshistoriken beslutade jag att återställa den lokala PostgreSQL-databasen.
+
+Den gamla Docker-volymen togs bort och en ny databas skapades. Därefter kunde Flyway validera samtliga 29 migrationer utan checksummefel.
+
+**Problem 2 – Saknade Identity-miljövariabler**
+
+Vid första uppstartsförsöket med Docker Compose saknades värden för:
+
+- `IDENTITY_AUTHORITY`
+- `IDENTITY_AUDIENCE`
+
+Spring Boot kunde därför inte binda konfigurationen till `IdentityProperties` och avbröt uppstarten.
+
+**Lösning:**
+
+Undersökte miljökonfigurationen och konstaterade att projektet använder Infisical för att tillhandahålla miljövariablerna.
+
+Startade backend via Infisical CLI med utvecklingsmiljön `dev`. Därefter kunde Docker Compose återskapa och starta API-containern korrekt.
 
 ### 4. Ny kunskap
 
-Kompletteras efter dagens arbete utifrån vilka problem som har undersökts och vilka lösningar som eventuellt har genomförts.
+- Fick ytterligare erfarenhet av hur Flyway hanterar migrationshistorik och checksummevalidering.
+- Fick praktisk erfarenhet av att återställa en lokal PostgreSQL-databas genom att ta bort och återskapa en Docker-volym.
+- Fördjupade förståelsen för skillnaden mellan databasens faktiska schema och Flyways registrerade migrationshistorik.
+- Fick ytterligare förståelse för hur Infisical CLI injicerar miljövariabler i en Docker Compose-process.
+- Bekräftade att en ny lokal databas kan byggas upp med projektets nuvarande 29 migrationer utan checksummefel.
 
 ### 5. Reflektion
 
-Dagen inleddes med ett längre scrum- och sprintplaneringsmöte där vi gick igenom föregående veckas arbete och planerade den kommande veckan.
+Dagens huvudsakliga arbete handlade om att lösa Flyway-problemet som under en längre tid hindrat Java-backenden från att starta korrekt.
 
-Mitt huvudsakliga fokus den här veckan är att fortsätta arbetet med MixerLabs databasintegration.
+Efter flera felsökningsförsök valde jag att återställa den lokala PostgreSQL-databasen i stället för att fortsätta försöka reparera den gamla migrationshistoriken.
 
-En viktig förutsättning för att kunna testa frontendens sparfunktion är att Java-backenden kan starta korrekt och kommunicera med PostgreSQL-databasen.
+Det var viktigt att först säkerställa att en fungerande backup fanns innan databasen återställdes.
 
-Därför planerar jag att prioritera Flyway-problemet och därefter fortsätta med integrationstesterna.
+Efter återställningen uppstod ytterligare ett problem med saknade Identity-miljövariabler. Detta löstes genom att starta Docker Compose via Infisical.
+
+Det positiva resultatet är att Flyway nu har validerat samtliga 29 migrationer och att Spring Boot har startat utan migrationsfel.
+
+Det innebär att jag äntligen har en fungerande lokal databas med den nuvarande migrationsordningen. Nästa steg blir att verifiera databasschemat och fortsätta med integrationstesterna för MixerLabs databasintegration.
 
 ### Arbetstid
 
 - 09:30–10:30 – Daily Scrum / Sprintplaneringsmöte.
-- 10:30–12:00 – Dokumentation av mötet och pågående arbete samt ett privat ärende.
+- 10:30–12:00 – Dokumentation och privat ärende.
 - 12:00–13:00 – Lunch.
-- 13:00–13:30 – Genomgång av user story och acceptanskriterier.
-- 13:30–15:00 – Planerad felsökning av Flyway.
-- 15:00–16:00 – Planerad kontroll av backend och integrationstester.
-- 16:00–17:00 – Planerad dokumentation och sammanställning.
+- 13:00–15:30 – Felsökning, återställning av PostgreSQL och uppstart av backend.
+- 15:30–17:00 – Planerad fortsatt verifiering, testning och dokumentation.
 
-**Planerad arbetstid:** 09:30–17:00.
-
+**Planerad arbetstid:** 09:30–17:00.  
 **Effektiv arbetstid:** Fastställs vid arbetsdagens slut.
 
 ### Sammanfattning av dagen
 
-Dagen började med ett daily scrum- och sprintplaneringsmöte tillsammans med Nisse Palm, Johan Hellberg och mina kurskamrater. Vi gick igenom föregående veckas arbete och planerade vad som ska genomföras under den kommande veckan.
+Dagen inleddes med ett daily scrum- och sprintplaneringsmöte tillsammans med Nisse Palm, Johan Hellberg och mina kurskamrater. Vi gick igenom föregående veckas arbete och planerade den kommande veckan.
 
 Efter mötet arbetade jag med dokumentation och sammanställde information om det pågående utvecklingsarbetet.
 
-Efter lunch är planen att fortsätta arbetet med MixerLabs databasintegration. Det första steget är att gå igenom user storyns acceptanskriterier och därefter fortsätta felsökningen av Flyway-problemet som hindrar Java-backenden från att starta korrekt.
+Efter lunch fortsatte jag felsökningen av Flyway-problemet. Eftersom den lokala databasens migrationshistorik innehöll en gammal V26-registrering som inte längre stämde överens med projektets nuvarande migrationsordning beslutade jag att återställa den lokala PostgreSQL-databasen.
 
-Dagens planerade arbete avslutas med dokumentation och sammanställning av vad som har genomförts och vad som återstår.
+Jag tog bort den gamla Docker-volymen och skapade en ny databas. Därefter uppstod ett problem med saknade Identity-miljövariabler vid uppstarten av backend. Jag löste detta genom att använda Infisical CLI för att injicera projektets utvecklingsmiljövariabler.
+
+Det slutliga resultatet blev att Flyway kunde validera samtliga 29 migrationer och rapporterade att databasschemat var uppdaterat till version 29. Spring Boot startade därefter korrekt och API:t kördes på port 8080.
+
+Det ursprungliga Flyway-problemet är därmed löst i den lokala utvecklingsmiljön. Fortsatt arbete kommer att fokusera på att kontrollera migrationshistoriken, köra integrationstester och verifiera MixerLabs databasintegration.
 
 --

@@ -26,7 +26,7 @@ Under denna tidsperiod behövde jag även göra ett privat ärende, vilket påve
 
 **12:00–13:00 – Lunch**
 
-**13:00–15:20 – Felsökning och återställning av lokal PostgreSQL-databas**
+**13:00–15:30 – Felsökning och återställning av lokal PostgreSQL-databas**
 
 Fortsatte arbetet med Flyway-problemet som hindrade Java-backenden från att starta.
 
@@ -43,40 +43,137 @@ Genomförda moment:
 - Tog bort Docker-volymen `core-platform_studio_bass_postgres_data`.
 - Skapade en ny Docker-volym och startade en ny PostgreSQL 16-databas.
 - Kontrollerade att PostgreSQL startade och rapporterade statusen `healthy`.
+- Startade backend via Infisical så att rätt miljövariabler hämtades.
+- Kontrollerade att Flyway kunde validera 29 migrationer och att databasschemat var uppdaterat till version 29.
+- Kontrollerade att Spring Boot startade korrekt och att API:t kördes på port 8080.
 
-**15:20–15:30 – Konfiguration med Infisical och uppstart av backend**
+Det ursprungliga checksummeproblemet för V26 var därmed löst i den nya lokala databasen.
 
-Vid det första försöket att starta backend direkt med Docker Compose misslyckades uppstarten eftersom miljövariablerna `IDENTITY_AUTHORITY` och `IDENTITY_AUDIENCE` saknade värden.
+**15:30–16:45 – Verifiering av databasintegration och MixerLab**
 
-Undersökte projektets miljökonfiguration och konstaterade att de riktiga värdena hämtas från Infisical.
+Fortsatte verifieringen av MixerLabs databasintegration efter att den nya PostgreSQL-databasen hade skapats.
 
-Startade därefter backend med följande kommando från projektroten:
+Kontrollerade Flyways migrationshistorik direkt i PostgreSQL med en SQL-fråga.
 
-`infisical run --env=dev -- docker compose up -d --build studio-bass-api`
+Resultatet visade att följande migrationer hade registrerats framgångsrikt:
 
-Infisical injicerade 56 miljövariabler. Docker byggde om och återskapade API-containern.
+| Migration | Beskrivning                          | Resultat |
+| --------- | ------------------------------------ | -------- |
+| V26       | add user email and marketing consent | Success  |
+| V27       | add user first name                  | Success  |
+| V28       | add user mailerlite optout pending   | Success  |
+| V29       | create mixes tables                  | Success  |
 
-**15:30–15:20 – Kontroll av Flyway och backendens uppstart**
+Kontrollerade därefter databastabellerna `mixes` och `mix_tracks`.
 
-Granskade backendens loggar efter uppstarten.
+Resultatet visade att:
 
-Resultatet visade:
+- Tabellen `mixes` hade skapats med rätt kolumner.
+- Tabellen innehöll samtliga åtta EQ-kolumner.
+- `user_id` hade en foreign key till `users(id)` med `ON DELETE CASCADE`.
+- Tabellen `mix_tracks` innehöll kolumnerna `mix_id` och `track_id`.
+- `mix_id` hade en foreign key till `mixes(id)` med `ON DELETE CASCADE`.
 
-- Flyway validerade samtliga 29 migrationer utan fel.
-- Databasschemat rapporterades vara på version 29.
-- Flyway rapporterade att schemat var uppdaterat och att inga ytterligare migrationer behövde köras.
-- Hibernate kunde ansluta till PostgreSQL.
-- Tomcat startade på port 8080.
-- Spring Boot rapporterade att applikationen hade startat korrekt.
+**Integrationstester**
 
-Det ursprungliga checksummeproblemet för V26 är därmed löst i den nya lokala databasen.
+Körde projektets Maven-verifiering med:
 
-**Återstående arbete:**
+`.\mvnw.cmd verify`
 
-- Kontrollera migrationshistoriken direkt i PostgreSQL.
-- Gå igenom `MixFlywayMigrationIT.java` och kontrollera integrationstesternas resultat.
-- Fortsätta verifiera MixerLabs databasintegration.
-- Dokumentera dagens slutliga resultat och återstående arbete.
+Resultatet blev `BUILD SUCCESS`.
+
+Kontrollerade även testresultaten för `MixFlywayMigrationIT.java`.
+
+- 1 test kördes.
+- 0 misslyckades.
+- 0 fel.
+- 0 överhoppade.
+
+Därefter körde jag `MixIT` separat.
+
+- 9 tester kördes.
+- 0 misslyckades.
+- 0 fel.
+- 0 överhoppade.
+
+Även detta test avslutades med `BUILD SUCCESS`.
+
+**Granskning av MixerLabs Java-klasser**
+
+Gick igenom befintliga Java-klasser för att kontrollera att implementationen stämmer överens med den nya databasen.
+
+Granskade:
+
+- `MixService.java`
+- `Mix.java`
+- `MixEq.java`
+- `MixRepository.java`
+- `MixController.java`
+
+Kontrollerade bland annat:
+
+- Hur mixar skapas, hämtas, uppdateras och raderas.
+- Hur mixar kopplas till rätt användare.
+- Hur låt-ID:n sparas i `mix_tracks`.
+- Hur EQ-inställningarna mappas till kolumnerna i `mixes`.
+- Hur repository-metoderna hämtar mixar baserat på användarens ID.
+- Hur JWT används för att identifiera användaren i controllern.
+
+Inga konkreta fel som krävde kodändringar hittades i dessa klasser under granskningen.
+
+**Granskning och justering av Spring Security**
+
+Granskade både `SecurityConfig.java` och `SecurityConfigDev.java`.
+
+Konstaterade att projektet använder Spring-profilen `dev` vid lokal körning.
+
+Upptäckte att `SecurityConfigDev.java` tillät samtliga GET-anrop utan autentisering genom:
+
+`.requestMatchers(HttpMethod.GET, "/**").permitAll()`
+
+Det innebar att även GET-anrop till `/mixes` kunde göras utan JWT.
+
+För att skydda MixerLabs användardata lade jag till följande regel före den generella GET-regeln:
+
+`.requestMatchers("/mixes/**").authenticated()`
+
+Det innebär att samtliga Mixer-endpoints kräver autentisering:
+
+- POST `/mixes`
+- GET `/mixes`
+- PUT `/mixes/{mixId}`
+- DELETE `/mixes/{mixId}`
+
+**Git och GitHub**
+
+Kontrollerade Git-status och säkerställde att endast säkerhetsändringen i `SecurityConfigDev.java` skulle ingå i den aktuella commiten.
+
+Flyway-ändringen V26 till V29 och databasbackupen lämnades utanför commiten.
+
+Skapade följande commit:
+
+`e69e74061 Secure mixer endpoints in dev profile`
+
+Pushade därefter ändringen till GitHub på branchen:
+
+`feature/mixerlab-database-persistence-java`
+
+Pushen genomfördes framgångsrikt.
+
+**16:45–17:00 – Dokumentation och förberedelser inför nästa arbetsdag**
+
+Dokumenterade dagens arbete, testresultat och genomförda kodändringar.
+
+Förberedde nästa arbetsdag genom att sammanställa det återstående problemet med backendens senaste uppstart.
+
+Vid den sista ombyggnaden och omstarten av backend lyckades Docker bygga om API-imagen, men Spring Boot kunde inte starta eftersom Flyway hittade två migrationsfiler med versionsnummer 26.
+
+Filerna som rapporterades var:
+
+- `V26__create_mixes_tables.sql`
+- `V26__add_user_email_and_marketing_consent.sql`
+
+Detta behöver undersökas vidare innan frontendtestningen kan påbörjas.
 
 ### 2. Tekniker och verktyg
 
@@ -86,10 +183,14 @@ Det ursprungliga checksummeproblemet för V26 är därmed löst i den nya lokala
 - Docker och Docker Compose.
 - Infisical CLI.
 - Hibernate och Spring Data JPA.
+- Spring Security och OAuth2 Resource Server.
+- JWT-autentisering.
 - Git och GitHub.
 - PowerShell.
 - IntelliJ IDEA.
-- JUnit och Testcontainers – planerade för fortsatt verifiering.
+- Maven.
+- JUnit 5.
+- Testcontainers.
 
 ### 3. Problem och lösningar
 
@@ -109,18 +210,37 @@ Den gamla Docker-volymen togs bort och en ny databas skapades. Därefter kunde F
 
 **Problem 2 – Saknade Identity-miljövariabler**
 
-Vid första uppstartsförsöket med Docker Compose saknades värden för:
+Vid ett första uppstartsförsök med Docker Compose saknades värden för:
 
 - `IDENTITY_AUTHORITY`
 - `IDENTITY_AUDIENCE`
 
-Spring Boot kunde därför inte binda konfigurationen till `IdentityProperties` och avbröt uppstarten.
+Spring Boot kunde därför inte starta korrekt.
 
 **Lösning:**
 
 Undersökte miljökonfigurationen och konstaterade att projektet använder Infisical för att tillhandahålla miljövariablerna.
 
-Startade backend via Infisical CLI med utvecklingsmiljön `dev`. Därefter kunde Docker Compose återskapa och starta API-containern korrekt.
+Startade därefter backend via Infisical CLI med utvecklingsmiljön `dev`. Infisical injicerade 56 miljövariabler och backend kunde starta korrekt vid det tillfället.
+
+**Problem 3 – Flyway hittade två migrationer med versionsnummer 26 vid dagens sista omstart**
+
+Efter att säkerhetsändringen i `SecurityConfigDev.java` hade committats och pushats byggde jag om och startade backend igen.
+
+Docker-bygget genomfördes framgångsrikt, men Spring Boot avbröt uppstarten när Flyway upptäckte två migrationsfiler med samma versionsnummer:
+
+- `V26__create_mixes_tables.sql`
+- `V26__add_user_email_and_marketing_consent.sql`
+
+Detta tyder på att den gamla mixmigrationen fortfarande finns med i den byggda applikationen, trots att den lokala migrationsfilen tidigare hade bytt namn till V29.
+
+**Återstående lösning:**
+
+- Kontrollera vilka migrationsfiler som faktiskt finns i projektets `src/main/resources/db/migration`.
+- Undersöka varför den gamla V26-filen fortfarande inkluderas i den byggda JAR-filen.
+- Säkerställa att endast en migration med versionsnummer 26 finns.
+- Bygga om och starta backend igen via Infisical.
+- Kontrollera att Flyway kan validera migrationerna och att backend startar korrekt.
 
 ### 4. Ny kunskap
 
@@ -128,7 +248,11 @@ Startade backend via Infisical CLI med utvecklingsmiljön `dev`. Därefter kunde
 - Fick praktisk erfarenhet av att återställa en lokal PostgreSQL-databas genom att ta bort och återskapa en Docker-volym.
 - Fördjupade förståelsen för skillnaden mellan databasens faktiska schema och Flyways registrerade migrationshistorik.
 - Fick ytterligare förståelse för hur Infisical CLI injicerar miljövariabler i en Docker Compose-process.
-- Bekräftade att en ny lokal databas kan byggas upp med projektets nuvarande 29 migrationer utan checksummefel.
+- Bekräftade att den nya lokala databasen kunde byggas upp med projektets 29 migrationer.
+- Fick ytterligare förståelse för hur `@ElementCollection` och `@Embedded` används för att mappa data till separata tabeller respektive kolumner i en befintlig tabell.
+- Fördjupade förståelsen för hur Spring Security använder regelordning vid matchning av HTTP-anrop.
+- Bekräftade att en mer specifik säkerhetsregel för `/mixes/**` måste ligga före en generell regel som tillåter GET-anrop.
+- Fick praktisk erfarenhet av att separera Git-ändringar i olika commits och säkerställa att endast avsedda filer pushas till GitHub.
 
 ### 5. Reflektion
 
@@ -138,11 +262,19 @@ Efter flera felsökningsförsök valde jag att återställa den lokala PostgreSQ
 
 Det var viktigt att först säkerställa att en fungerande backup fanns innan databasen återställdes.
 
-Efter återställningen uppstod ytterligare ett problem med saknade Identity-miljövariabler. Detta löstes genom att starta Docker Compose via Infisical.
+Efter återställningen kunde Flyway validera samtliga 29 migrationer och databasschemat rapporterades vara uppdaterat till version 29. Jag kunde även verifiera att tabellerna `mixes` och `mix_tracks` hade skapats med rätt struktur och relationer.
 
-Det positiva resultatet är att Flyway nu har validerat samtliga 29 migrationer och att Spring Boot har startat utan migrationsfel.
+Integrationstesterna för både Flyway-migrationen och Mixer-funktionerna passerade. Jag gick även igenom de centrala Java-klasserna för MixerLab och kontrollerade hur de arbetar mot databasen.
 
-Det innebär att jag äntligen har en fungerande lokal databas med den nuvarande migrationsordningen. Nästa steg blir att verifiera databasschemat och fortsätta med integrationstesterna för MixerLabs databasintegration.
+Under granskningen av Spring Security upptäckte jag att utvecklingskonfigurationen tillät GET-anrop utan autentisering. Detta justerades så att samtliga Mixer-endpoints kräver JWT-autentisering. Ändringen committades och pushades till GitHub.
+
+Vid dagens sista omstart uppstod dock ett nytt problem. Flyway hittade två migrationsfiler med versionsnummer 26 i den byggda applikationen. Därför kunde backend inte starta efter den senaste ombyggnaden.
+
+Jag avslutade dagen med att dokumentera problemet och planera fortsatt felsökning.
+
+Det positiva resultatet är att den nya databasen, migrationshistoriken, tabellstrukturen och integrationstesterna har verifierats. Säkerhetsändringen är också sparad på GitHub.
+
+Nästa arbetsdag behöver jag först lösa den dubbla V26-migrationen och få backend att starta korrekt igen. Därefter kan jag fortsätta med frontendtestningen av MixerLabs funktioner för att spara, hämta, uppdatera och radera mixar med JWT-autentisering.
 
 ### Arbetstid
 
@@ -150,10 +282,11 @@ Det innebär att jag äntligen har en fungerande lokal databas med den nuvarande
 - 10:30–12:00 – Dokumentation och privat ärende.
 - 12:00–13:00 – Lunch.
 - 13:00–15:30 – Felsökning, återställning av PostgreSQL och uppstart av backend.
-- 15:30–17:00 – Planerad fortsatt verifiering, testning och dokumentation.
+- 15:30–16:45 – Databaskontroller, integrationstester, granskning av Java-klasser, säkerhetsändring och GitHub-commit.
+- 16:45–17:00 – Dokumentation och förberedelser inför nästa arbetsdag.
 
 **Planerad arbetstid:** 09:30–17:00.  
-**Effektiv arbetstid:** Fastställs vid arbetsdagens slut.
+**Arbetstid exklusive lunch:** 6 timmar och 30 minuter, före avdrag för privat ärende.
 
 ### Sammanfattning av dagen
 
@@ -163,10 +296,16 @@ Efter mötet arbetade jag med dokumentation och sammanställde information om de
 
 Efter lunch fortsatte jag felsökningen av Flyway-problemet. Eftersom den lokala databasens migrationshistorik innehöll en gammal V26-registrering som inte längre stämde överens med projektets nuvarande migrationsordning beslutade jag att återställa den lokala PostgreSQL-databasen.
 
-Jag tog bort den gamla Docker-volymen och skapade en ny databas. Därefter uppstod ett problem med saknade Identity-miljövariabler vid uppstarten av backend. Jag löste detta genom att använda Infisical CLI för att injicera projektets utvecklingsmiljövariabler.
+Jag tog bort den gamla Docker-volymen och skapade en ny databas. Därefter kunde Flyway validera samtliga 29 migrationer och backend startade korrekt.
 
-Det slutliga resultatet blev att Flyway kunde validera samtliga 29 migrationer och rapporterade att databasschemat var uppdaterat till version 29. Spring Boot startade därefter korrekt och API:t kördes på port 8080.
+Jag fortsatte sedan med att kontrollera migrationshistoriken och databastabellerna `mixes` och `mix_tracks`. Båda tabellerna hade skapats med förväntade kolumner och relationer.
 
-Det ursprungliga Flyway-problemet är därmed löst i den lokala utvecklingsmiljön. Fortsatt arbete kommer att fokusera på att kontrollera migrationshistoriken, köra integrationstester och verifiera MixerLabs databasintegration.
+Därefter körde jag integrationstesterna. Både `MixFlywayMigrationIT` och `MixIT` passerade utan fel. Jag granskade även de centrala Java-klasserna för MixerLab och kontrollerade deras koppling till databasen.
+
+Under granskningen av Spring Security upptäckte jag att GET-anrop tilläts utan autentisering i utvecklingsmiljön. Jag ändrade därför `SecurityConfigDev.java` så att samtliga Mixer-endpoints kräver autentisering. Ändringen committades och pushades framgångsrikt till GitHub.
+
+Vid dagens sista omstart av backend uppstod dock ett nytt Flyway-problem. Den byggda applikationen innehöll två migrationsfiler med versionsnummer 26, vilket hindrade Spring Boot från att starta.
+
+Fortsatt arbete kommer därför att fokusera på att hitta och lösa den dubbla V26-migrationen. När backend startar korrekt igen kan jag gå vidare med att testa hela MixerLab-flödet från frontend till backend med JWT-autentisering.
 
 --

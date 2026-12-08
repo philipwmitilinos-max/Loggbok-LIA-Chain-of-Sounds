@@ -326,37 +326,110 @@ Deltog i dagens dagliga stand-up-möte där vi gick igenom pågående arbete och
 
 Dokumenterade information från mötet och sammanställde anteckningar om det pågående utvecklingsarbetet.
 
-**10:05–pågående – Felsökning och korrigering av Flyway-migrationer**
+**10:05–cirka 11:30 – Felsökning och korrigering av Flyway-migrationer**
 
-Fortsätter arbetet från måndagen den 7 december med att lösa konflikten mellan Flyway-migrationerna.
+Fortsatte arbetet från måndagen den 7 december med att lösa konflikten mellan Flyway-migrationerna.
 
 Vid den senaste uppstarten av backend upptäcktes två migrationsfiler med versionsnummer 26:
 
 - `V26__create_mixes_tables.sql`
 - `V26__add_user_email_and_marketing_consent.sql`
 
-Detta hindrade Spring Boot från att starta.
+Undersökningen visade att den gamla mixmigrationen fortfarande låg kvar i Git och arbetskatalogen, trots att den avsedda namnändringen till V29 redan hade gjorts tidigare.
 
-Planerade arbetsmoment:
+Jag korrigerade detta genom att ta bort den gamla V26-filen och lägga till namnändringen från V26 till V29 i Git. Git identifierade ändringen korrekt som en namnändring.
 
-- Kontrollera migrationsfilerna i `src/main/resources/db/migration`.
-- Undersöka varför den gamla mixmigrationen fortfarande inkluderas i den byggda JAR-filen.
-- Kontrollera att namnbytet från V26 till V29 är korrekt genomfört.
-- Säkerställa att det endast finns en migration per versionsnummer.
-- Bygga om och starta backend via Infisical.
-- Kontrollera att Flyway kan validera migrationshistoriken.
+Därefter genomfördes följande:
+
+- Kontrollerade migrationsfilerna i `src/main/resources/db/migration`.
+- Säkerställde att V26 endast innehöll `V26__add_user_email_and_marketing_consent.sql`.
+- Säkerställde att `V29__create_mixes_tables.sql` fanns kvar.
+- Byggde om projektet från grunden med `mvn clean package`.
+- Kontrollerade innehållet i den färdiga JAR-filen och verifierade att den gamla V26-migrationen inte längre inkluderades.
+
+**Testresultat:**
+- 358 tester kördes.
+- 0 failures.
+- 0 errors.
+- 0 skipped.
+- Maven BUILD SUCCESS.
+
+**Cirka 11:30–11:45 – Uppstart och verifiering av backend**
+
+Byggde om Docker-imagen och startade backend via Infisical med följande kommando:
+
+`infisical run --env=dev -- docker compose up -d --build studio-bass-api`
+
+Kontrollerade därefter backend-loggarna.
+
+Resultatet visade:
+- Flyway validerade samtliga 29 migrationer.
+- Databasen hade aktuell migrationsversion 29.
+- Ingen ytterligare migration behövde köras.
+- Hibernate och JPA startade korrekt.
+- Tomcat startade på port 8080.
+- Spring Boot startade utan migrationsfel.
+
+**Cirka 11:45–12:00 – Git-commit och push**
+
+Registrerade namnändringen från V26 till V29 som en separat Git-commit.
+
+Commit:
+
+`485013d26 Rename mix tables migration to V29`
+
+Ändringen pushades framgångsrikt till GitHub på branchen:
+
+`feature/mixerlab-database-persistence-java`
+
+Den tidigare säkerhetsändringen i `SecurityConfigDev.java`, med commit `e69e74061`, ligger också kvar på branchen.
+
+**Cirka 12:00–12:10 – Skapande och verifiering av ny databassäkerhetskopia**
+
+Efter att backend startat korrekt skapades en ny säkerhetskopia av den aktuella PostgreSQL-databasen.
+
+Den tidigare säkerhetskopian bytte namn från:
+
+`studio_bass_backup.dump`
+
+till:
+
+`studio_bass_backup_2026-12-07.dump`
+
+En ny säkerhetskopia skapades:
+
+`studio_bass_backup_2026-12-08.dump`
+
+Den nya säkerhetskopian kontrollerades med `pg_restore --list`.
+
+Verifieringen visade att den innehåller bland annat:
+- `mixes`
+- `mix_tracks`
+- `flyway_schema_history`
+- `users`
+- `profiles`
+- `user_roles`
+
+Jag läste även migrationshistoriken direkt från säkerhetskopian.
+
+**Bekräftat resultat:**
+- V26 – `add_user_email_and_marketing_consent`
+- V27 – `add_user_first_name`
+- V28 – `add_user_mailerlite_optout_pending`
+- V29 – `create_mixes_tables`
+
+Samtliga 29 migrationer var registrerade med lyckad status (`success = true`).
 
 **12:00–13:00 – Lunch**
 
 **13:00–17:00 – Planerad fortsatt utveckling och verifiering av MixerLab**
 
-- Fortsätta felsökningen vid behov.
-- Verifiera att backend startar korrekt.
-- Kontrollera databastabellerna `mixes` och `mix_tracks`.
-- Köra relevanta integrationstester.
-- Testa frontendens funktioner för att spara, hämta, uppdatera och radera mixar.
-- Kontrollera JWT-autentisering för samtliga Mixer-endpoints.
-- Dokumentera dagens resultat och eventuella återstående problem.
+Följande arbete återstår att genomföra:
+- Kontrollera Git-status och säkerställa att säkerhetskopiorna inte inkluderas i Git.
+- Testa frontendens funktioner för att spara och hämta mixar.
+- Testa uppdatering och borttagning av mixar.
+- Verifiera att JWT-autentisering fungerar för samtliga Mixer-endpoints.
+- Dokumentera eventuella problem och slutresultat.
 
 ### 2. Tekniker och verktyg
 
@@ -372,63 +445,110 @@ Planerade arbetsmoment:
 - PowerShell.
 - IntelliJ IDEA.
 - Maven och JUnit 5.
+- PostgreSQL-verktygen `pg_dump` och `pg_restore`.
 
 ### 3. Problem och lösningar
 
-**Kvarstående problem från föregående arbetsdag – Dubbla Flyway-migrationer**
+**Problem – Dubbla Flyway-migrationer med versionsnummer 26**
 
-Vid den senaste uppstarten av backend den 7 december upptäcktes två migrationsfiler med versionsnummer 26:
+Vid uppstart av backend den 7 december upptäcktes två migrationsfiler med samma versionsnummer:
 
 - `V26__create_mixes_tables.sql`
 - `V26__add_user_email_and_marketing_consent.sql`
 
-Detta hindrade Spring Boot från att starta.
+Detta hindrade Spring Boot från att starta eftersom Flyway inte tillåter två migrationer med samma versionsnummer.
 
-**Planerad åtgärd:**
+Undersökningen visade att den gamla mixmigrationen fortfarande var registrerad i Git och fanns kvar i arbetskatalogen, trots att den nya V29-filen redan hade skapats.
 
-Undersöka varför den gamla mixmigrationen fortfarande inkluderas i den byggda JAR-filen trots att den avsedda migrationen har flyttats till V29.
+**Lösning:**
+
+Den gamla `V26__create_mixes_tables.sql` togs bort från arbetskatalogen.
+
+Därefter registrerades ändringen korrekt i Git som en namnändring:
+
+`V26__create_mixes_tables.sql` → `V29__create_mixes_tables.sql`
+
+Maven-projektet byggdes om från grunden med `clean package`, vilket säkerställde att gamla byggartefakter inte följde med.
+
+Den färdiga JAR-filen kontrollerades och innehöll endast rätt V26- och V29-migrationer.
+
+Efter ombyggnad av Docker-imagen kunde Flyway validera samtliga 29 migrationer och backend startade korrekt.
+
+**Problem – Hantering av Git och migrationsändringen**
+
+Vid den tidigare committen den 7 december separerades säkerhetsändringen från migrationsändringen. Det ledde till att namnändringen inte blev inkluderad i den commit som pushades.
+
+**Lösning:**
+
+Migrationsändringen registrerades separat och Git identifierade den som en namnändring på 100 %.
+
+Commit `485013d26` skapades och pushades till GitHub.
+
+**Databassäkerhetskopiering**
+
+För att bevara både den tidigare och den aktuella databasversionen bytte den äldre säkerhetskopian namn till `studio_bass_backup_2026-12-07.dump`.
+
+En ny säkerhetskopia skapades efter att databasen hade uppdaterats till Flyway version 29.
+
+Den nya säkerhetskopian verifierades genom att kontrollera både databasobjekten och Flyways migrationshistorik.
 
 ### 4. Ny kunskap
 
-Dagens arbete förväntas ge ytterligare erfarenhet av:
+Dagens arbete gav ytterligare erfarenhet av:
 
-- Flyways hantering av migrationsfiler och versionsordning.
-- Docker-byggprocessen och hur resurser inkluderas i en JAR-fil.
-- Integration mellan React, Spring Boot och PostgreSQL.
-- JWT-autentisering mellan frontend och backend.
-- Testning av persistensfunktioner med JUnit och Testcontainers.
+- Flyways hantering av migrationsversioner och migrationshistorik.
+- Hur Git identifierar och hanterar namnändringar av filer.
+- Hur felaktigt hanterade Git-staging-ändringar kan påverka det lokala arbetsläget.
+- Mavens `clean package` och hur gamla byggartefakter kan påverka den färdiga JAR-filen.
+- Hur man kontrollerar innehållet i en Spring Boot JAR-fil med `jar tf`.
+- Hur Docker-imagen byggs om och startas med miljövariabler från Infisical.
+- Hur PostgreSQL-databaser säkerhetskopieras med `pg_dump`.
+- Hur säkerhetskopior verifieras med `pg_restore`.
+- Hur Flyways migrationshistorik kan läsas direkt från en säkerhetskopia utan att återställa databasen.
 
 ### 5. Reflektion
 
-Dagens arbete fortsätter med det problem som uppstod under föregående arbetsdag, då Flyway upptäckte två migrationsfiler med samma versionsnummer.
+Dagens arbete handlade till stor del om att lösa migrationskonflikten som uppstod under föregående arbetsdag.
 
-Den lokala PostgreSQL-databasen har återställts och databastabellerna för MixerLab har verifierats. Integrationstesterna för både Flyway-migrationen och Mixer-funktionerna har också passerat.
+Efter att ha undersökt Git-statusen och migrationsfilerna kunde jag identifiera att den gamla V26-migrationen fortfarande fanns kvar i arbetskatalogen. Jag korrigerade detta genom att ta bort den gamla filen och registrera namnändringen till V29 korrekt i Git.
 
-Mitt första mål är därför att lösa migrationskonflikten och få backend att starta korrekt igen.
+Efter en ren Maven-byggning passerade samtliga 358 tester. Den färdiga JAR-filen innehöll rätt migrationsfiler och Docker-backend kunde starta utan problem.
 
-När detta är löst vill jag gå vidare med att testa hela MixerLab-flödet från frontend till backend. Det innebär att verifiera att användare kan spara, hämta, uppdatera och radera sina mixar med JWT-autentisering.
+Flyway validerade samtliga 29 migrationer och databasen var uppdaterad till version 29.
+
+Jag skapade även en ny säkerhetskopia av databasen och verifierade att den innehöll rätt tabeller och migrationshistorik. Därmed har jag både den tidigare säkerhetskopian från den 7 december och en ny verifierad säkerhetskopia från den 8 december.
+
+Det känns bra att äntligen ha löst problemet och fått backend att starta korrekt igen.
+
+Nästa mål är att gå vidare med testning av hela MixerLab-flödet från frontend till backend. Jag behöver verifiera att användare kan spara, hämta, uppdatera och radera sina mixar samt att JWT-autentiseringen fungerar som förväntat.
 
 ### Arbetstid
 
 - 09:30–09:45 – Daily Stand-up.
 - 09:45–10:05 – Dokumentation av mötet och pågående arbete.
-- 10:05–12:00 – Planerad felsökning av Flyway-migrationer.
+- 10:05–cirka 11:30 – Felsökning och korrigering av Flyway-migrationer samt ren Maven-byggning och testning.
+- Cirka 11:30–11:45 – Docker-uppbyggnad och verifiering av backend.
+- Cirka 11:45–12:00 – Git-commit och push.
+- Cirka 12:00–12:10 – Skapande och verifiering av ny databassäkerhetskopia.
 - 12:00–13:00 – Lunch.
-- 13:00–17:00 – Planerad fortsatt utveckling, testning och verifiering.
+- 13:00–17:00 – Planerad fortsatt utveckling och testning.
 
 **Planerad arbetstid:** 09:30–17:00.  
 **Effektiv arbetstid:** Fastställs vid arbetsdagens slut.
 
 ### Sammanfattning av dagen
 
-Dagen inleddes med ett kort Daily Stand-up-möte. Därefter dokumenterade jag information från mötet och sammanställde anteckningar om det pågående utvecklingsarbetet.
+Dagen inleddes med ett Daily Stand-up-möte och dokumentation av pågående arbete.
 
-Från kl. 10:05 fortsätter jag arbetet med att rätta till Flyway-migrationerna. Problemet uppstod vid den senaste omstarten av backend den 7 december, då Flyway hittade två migrationsfiler med versionsnummer 26.
+Huvuduppgiften var att lösa konflikten mellan två Flyway-migrationer med samma versionsnummer. Efter att ha undersökt Git-statusen och migrationsfilerna kunde jag korrigera namnändringen från V26 till V29.
 
-Dagens huvudsakliga mål är att identifiera varför den gamla migrationen fortfarande inkluderas i den byggda applikationen och säkerställa att migrationsordningen är korrekt.
+Projektet byggdes därefter om från grunden med Maven. Samtliga 358 tester passerade utan fel. Den nya JAR-filen kontrollerades och innehöll rätt migrationsfiler.
 
-När migrationskonflikten är löst är målet att starta backend och fortsätta verifieringen av MixerLabs databasintegration.
+Backend byggdes om och startades via Infisical och Docker. Flyway validerade samtliga 29 migrationer, databasen var uppdaterad till version 29 och Spring Boot startade korrekt på port 8080.
 
-Därefter planeras testning av frontendens funktioner för att spara, hämta, uppdatera och radera mixar med JWT-autentisering.
+Migrationsändringen committades och pushades till GitHub med commit `485013d26`.
 
+Jag skapade även en ny databassäkerhetskopia från den aktuella databasen. Den tidigare säkerhetskopian från den 7 december bevarades under ett nytt filnamn. Den nya säkerhetskopian från den 8 december verifierades och innehöll samtliga 29 lyckade Flyway-migrationer, inklusive V29.
+
+Dagens huvudsakliga problem är därmed löst. Nästa arbetsmoment är att fortsätta med frontendtestning och verifiera MixerLabs funktioner för att spara, hämta, uppdatera och radera mixar med JWT-autentisering.
 --

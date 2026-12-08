@@ -309,3 +309,126 @@ Vid dagens sista omstart av backend uppstod dock ett nytt Flyway-problem. Den by
 Fortsatt arbete kommer därför att fokusera på att hitta och lösa den dubbla V26-migrationen. När backend startar korrekt igen kan jag gå vidare med att testa hela MixerLab-flödet från frontend till backend med JWT-autentisering.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** 8 december 2026  
+**Veckodag:** Tisdag  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–09:45 – Daily Stand-up**
+
+Deltog i dagens dagliga stand-up-möte där vi gick igenom pågående arbete och dagens arbetsuppgifter.
+
+**09:45–10:05 – Dokumentation**
+
+Dokumenterade information från mötet och sammanställde anteckningar om det pågående utvecklingsarbetet.
+
+**10:05–pågående – Felsökning och korrigering av Flyway-migrationer**
+
+Fortsätter arbetet från måndagen den 7 december med att lösa konflikten mellan Flyway-migrationerna.
+
+Vid den senaste uppstarten av backend upptäcktes två migrationsfiler med versionsnummer 26:
+
+- `V26__create_mixes_tables.sql`
+- `V26__add_user_email_and_marketing_consent.sql`
+
+Detta hindrade Spring Boot från att starta.
+
+Planerade arbetsmoment:
+
+- Kontrollera migrationsfilerna i `src/main/resources/db/migration`.
+- Undersöka varför den gamla mixmigrationen fortfarande inkluderas i den byggda JAR-filen.
+- Kontrollera att namnbytet från V26 till V29 är korrekt genomfört.
+- Säkerställa att det endast finns en migration per versionsnummer.
+- Bygga om och starta backend via Infisical.
+- Kontrollera att Flyway kan validera migrationshistoriken.
+
+**12:00–13:00 – Lunch**
+
+**13:00–17:00 – Planerad fortsatt utveckling och verifiering av MixerLab**
+
+- Fortsätta felsökningen vid behov.
+- Verifiera att backend startar korrekt.
+- Kontrollera databastabellerna `mixes` och `mix_tracks`.
+- Köra relevanta integrationstester.
+- Testa frontendens funktioner för att spara, hämta, uppdatera och radera mixar.
+- Kontrollera JWT-autentisering för samtliga Mixer-endpoints.
+- Dokumentera dagens resultat och eventuella återstående problem.
+
+### 2. Tekniker och verktyg
+
+- Java och Spring Boot.
+- PostgreSQL 16.
+- Flyway.
+- Docker och Docker Compose.
+- Infisical CLI.
+- Hibernate och Spring Data JPA.
+- Spring Security och JWT.
+- React och TypeScript.
+- Git och GitHub.
+- PowerShell.
+- IntelliJ IDEA.
+- Maven och JUnit 5.
+
+### 3. Problem och lösningar
+
+**Kvarstående problem från föregående arbetsdag – Dubbla Flyway-migrationer**
+
+Vid den senaste uppstarten av backend den 7 december upptäcktes två migrationsfiler med versionsnummer 26:
+
+- `V26__create_mixes_tables.sql`
+- `V26__add_user_email_and_marketing_consent.sql`
+
+Detta hindrade Spring Boot från att starta.
+
+**Planerad åtgärd:**
+
+Undersöka varför den gamla mixmigrationen fortfarande inkluderas i den byggda JAR-filen trots att den avsedda migrationen har flyttats till V29.
+
+### 4. Ny kunskap
+
+Dagens arbete förväntas ge ytterligare erfarenhet av:
+
+- Flyways hantering av migrationsfiler och versionsordning.
+- Docker-byggprocessen och hur resurser inkluderas i en JAR-fil.
+- Integration mellan React, Spring Boot och PostgreSQL.
+- JWT-autentisering mellan frontend och backend.
+- Testning av persistensfunktioner med JUnit och Testcontainers.
+
+### 5. Reflektion
+
+Dagens arbete fortsätter med det problem som uppstod under föregående arbetsdag, då Flyway upptäckte två migrationsfiler med samma versionsnummer.
+
+Den lokala PostgreSQL-databasen har återställts och databastabellerna för MixerLab har verifierats. Integrationstesterna för både Flyway-migrationen och Mixer-funktionerna har också passerat.
+
+Mitt första mål är därför att lösa migrationskonflikten och få backend att starta korrekt igen.
+
+När detta är löst vill jag gå vidare med att testa hela MixerLab-flödet från frontend till backend. Det innebär att verifiera att användare kan spara, hämta, uppdatera och radera sina mixar med JWT-autentisering.
+
+### Arbetstid
+
+- 09:30–09:45 – Daily Stand-up.
+- 09:45–10:05 – Dokumentation av mötet och pågående arbete.
+- 10:05–12:00 – Planerad felsökning av Flyway-migrationer.
+- 12:00–13:00 – Lunch.
+- 13:00–17:00 – Planerad fortsatt utveckling, testning och verifiering.
+
+**Planerad arbetstid:** 09:30–17:00.  
+**Effektiv arbetstid:** Fastställs vid arbetsdagens slut.
+
+### Sammanfattning av dagen
+
+Dagen inleddes med ett kort Daily Stand-up-möte. Därefter dokumenterade jag information från mötet och sammanställde anteckningar om det pågående utvecklingsarbetet.
+
+Från kl. 10:05 fortsätter jag arbetet med att rätta till Flyway-migrationerna. Problemet uppstod vid den senaste omstarten av backend den 7 december, då Flyway hittade två migrationsfiler med versionsnummer 26.
+
+Dagens huvudsakliga mål är att identifiera varför den gamla migrationen fortfarande inkluderas i den byggda applikationen och säkerställa att migrationsordningen är korrekt.
+
+När migrationskonflikten är löst är målet att starta backend och fortsätta verifieringen av MixerLabs databasintegration.
+
+Därefter planeras testning av frontendens funktioner för att spara, hämta, uppdatera och radera mixar med JWT-autentisering.
+
+--

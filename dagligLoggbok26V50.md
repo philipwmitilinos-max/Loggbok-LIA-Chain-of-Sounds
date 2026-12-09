@@ -611,3 +611,62 @@ Dagens ändringar i `MixerLab.tsx` committades och pushades till GitHub med comm
 Dagens huvudsakliga framsteg är att MixerLab nu kan spara mixar via Java-backenden. Nästa arbetsmoment är att få hämtningen och visningen av sparade mixar att fungera samt fortsätta testa hela flödet.
 
 --
+
+### Planering för dagen
+
+**09:30–09:45 – Daily Stand-up**
+
+- Delta i dagens stand-up.
+- Gå igenom vad som gjordes under föregående arbetsdag.
+- Informera om dagens planerade arbetsuppgifter.
+
+**09:45–10:00 – Dokumentation**
+
+- Dokumentera föregående arbetsdag.
+- Gå igenom vad som återstår i arbetet med MixerLab och databaspersistens.
+
+**10:00–12:15 – Fortsatt arbete med MixerLab**
+
+- Undersöka varför sidan `/mixes` visar 404.
+- Granska `mixerLabRoutes.ts` och kontrollera hur routingen är konfigurerad.
+- Kontrollera att rätt komponent är kopplad till sidan för sparade mixar.
+- Undersöka hur `api.mixes.getMixes()` ska användas för att hämta sparade mixar från backend.
+
+**12:15–13:15 – Lunch**
+
+**13:15–15:30 – Frontend och backend-integration**
+
+- Fortsätta arbetet med att hämta sparade mixar från Java-backendens API.
+- Kontrollera att frontend kan kommunicera med backend och att rätt autentisering används.
+- Undersöka hur hämtade mixar ska presenteras i frontend.
+- Testa att informationen från databasen visas korrekt.
+
+**15:30–16:30 – Testning och felsökning**
+
+- Testa att hämta sparade mixar.
+- Kontrollera eventuella fel i webbläsarens Console och Network.
+- Åtgärda eventuella problem som upptäcks under testningen.
+
+**16:30–17:00 – Dokumentation och sammanfattning**
+
+- Dokumentera dagens genomförda arbetsuppgifter.
+- Notera eventuella problem och lösningar.
+- Sammanfatta vad som har slutförts och vad som behöver fortsätta nästa arbetsdag.
+
+### 1. Arbetsuppgifter
+
+**09:30–09:35 – Daily Stand-up**
+
+Deltog i ett videomöte tillsammans med Clara Westberg, Nikola Mirosavljevic, Sakarias Eriksson och Ellinor Höijer, klasskamrater från IT-Högskolan.
+
+**09:35–10:25 – Dokumentation och planering**
+
+Dokumenterade mötet och det pågående arbetet. Planerade dagens arbetsuppgifter med utgångspunkt i Trello-kortet om att ändra MixerLab så att mixar sparas i en databas i stället för i webbläsaren.
+
+**10:25–12:00 – Arbetsperiod**
+
+*Arbetsuppgifter kompletteras.*
+
+**12:00–13:00 – Planerad lunch**
+
+--

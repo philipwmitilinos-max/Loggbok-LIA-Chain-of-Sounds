@@ -628,7 +628,7 @@ Dagens huvudsakliga framsteg är att MixerLab nu kan spara mixar via Java-backen
 **10:00–12:15 – Fortsatt arbete med MixerLab**
 
 - Undersöka varför sidan `/mixes` visar 404.
-- Granska `mixerLabRoutes.ts` och kontrollera hur routingen är konfigurerad.
+- Granska `mixerLabRoutes.tsx` och kontrollera hur routingen är konfigurerad.
 - Kontrollera att rätt komponent är kopplad till sidan för sparade mixar.
 - Undersöka hur `api.mixes.getMixes()` ska användas för att hämta sparade mixar från backend.
 
@@ -639,13 +639,13 @@ Dagens huvudsakliga framsteg är att MixerLab nu kan spara mixar via Java-backen
 - Fortsätta arbetet med att hämta sparade mixar från Java-backendens API.
 - Kontrollera att frontend kan kommunicera med backend och att rätt autentisering används.
 - Undersöka hur hämtade mixar ska presenteras i frontend.
-- Testa att informationen från databasen visas korrekt.
+- Förbereda funktionaliteten för att visa sparade mixar.
 
 **15:30–16:30 – Testning och felsökning**
 
-- Testa att hämta sparade mixar.
+- Bygga frontendprojektet och kontrollera att ändringarna fungerar.
+- Fortsätta arbetet med att testa hämtningen av sparade mixar.
 - Kontrollera eventuella fel i webbläsarens Console och Network.
-- Åtgärda eventuella problem som upptäcks under testningen.
 
 **16:30–17:00 – Dokumentation och sammanfattning**
 
@@ -667,8 +667,6 @@ Dokumenterade mötet och det pågående arbetet. Planerade dagens arbetsuppgifte
 
 Påbörjade uppstarten av utvecklingsmiljön genom att starta Docker och Infisical inför dagens fortsatta arbete med MixerLab.
 
-Startade Docker och Infisical inför dagens fortsatta utvecklingsarbete.
-
 Kontrollerade därefter att containrarna kördes med hjälp av `docker ps`.
 
 Följande containrar var igång och hade status `healthy`:
@@ -682,10 +680,152 @@ Detta bekräftade att backend och databasen var igång och redo för fortsatt ut
 
 Konstaterade att sidan `/mixes` visar 404 eftersom det ännu inte finns någon frontend-sida för att visa sparade mixar.
 
-Backendens API har redan stöd för POST, PUT, GET och DELETE. I frontend är däremot endast POST-funktionaliteten implementerad. Det innebär att användaren kan spara nya mixar, men ännu inte hämta, uppdatera eller ta bort befintliga mixar.
+Backendens API har redan stöd för POST, PUT, GET och DELETE. I frontend finns motsvarande metoder i API-klienten, men endast POST-funktionaliteten används i den befintliga användarvyn.
 
-Nästa steg blir därför att implementera GET-funktionaliteten i frontend. När hämtningen fungerar kan arbetet fortsätta med PUT och DELETE.
+Det innebär att användaren kan spara nya mixar, men att funktionaliteten för att hämta, uppdatera och ta bort befintliga mixar ännu inte är färdig i användargränssnittet.
 
-**12:00–13:00 – Planerad lunch**
+Beslutade att börja med GET-funktionaliteten och skapa en separat sida för att visa sparade mixar. En senare förbättring blir att kunna välja sparade mixar direkt från MixerLab utan att behöva lämna sidan.
+
+**12:00–13:00 – Lunch**
+
+**Efter lunch – Genomgång av befintlig frontendstruktur**
+
+Gick igenom befintliga frontendfiler för att undersöka hur API-anrop och hämtning av data hanteras i projektet.
+
+Granskade bland annat:
+
+- `mixerLabRoutes.tsx` – befintlig routing för MixerLab.
+- `MixerLab.tsx` – sidkomponenten för MixerLab.
+- `useApiClient.ts` – hur frontend skapar och använder API-klienten.
+- `TrackSelector.tsx` – exempel på hur projektet hämtar data från backend med hjälp av API-klienten.
+- `mixes.types.ts` och `mixes.client.ts` – typer och API-metoder för sparade mixar.
+
+Undersökningen gav en tydligare bild av hur den nya GET-funktionaliteten kan byggas upp enligt projektets befintliga struktur.
+
+**Skapande av useSavedMixes-hook**
+
+Skapade filen `src/hooks/useSavedMixes.ts` för att samla logiken kring hämtning av sparade mixar.
+
+Hooken använder `useApiClient()` för att komma åt `api.mixes.getMixes()` och innehåller följande funktionalitet:
+
+- Hämtar sparade mixar från backend.
+- Lagrar de hämtade mixarna i React state.
+- Hanterar olika laddningsstatusar: `loading`, `ready` och `load-error`.
+- Hanterar fel som uppstår vid hämtningen.
+- Innehåller funktionen `retryLoad` för att försöka hämta mixarna igen efter ett fel.
+- Exponerar även `loadMixes` så att hämtningen kan anropas vid behov.
+
+Hooken är därmed förberedd för att användas av den kommande sidan för sparade mixar.
+
+**Byggtest av frontend**
+
+Körde `npm run build` i frontendprojektet för att kontrollera att ändringarna kompilerades korrekt.
+
+Bygget slutfördes med resultatet `BUILD SUCCESS` och Vite rapporterade att bygget var färdigt.
+
+En varning visades om att en JavaScript-fil är större än 500 kB efter minifiering. Denna varning gäller filstorlek och är inte ett kompileringsfel.
+
+Byggprocessen ändrade även `public/sitemap.xml`. Den filen inkluderades inte i den efterföljande committen eftersom den inte hörde till den aktuella kodändringen.
+
+**Git – commit och push**
+
+Efter att byggtestet lyckats skapades en commit för den nya hooken.
+
+- Commit: `b348b242a`
+- Commit-meddelande: `Add saved mixes loading hook`
+
+Kontrollerade att endast `src/hooks/useSavedMixes.ts` inkluderades i committen. Ändringen bestod av en ny fil med 31 tillagda rader.
+
+Pushade därefter ändringen till GitHub.
+
+Pushen genomfördes utan fel till branchen `feature/mixerlab-database-persistence-java`.
+
+### 2. Tekniker och verktyg
+
+- React
+- TypeScript
+- Vite
+- Java-backend
+- REST API
+- Docker
+- PostgreSQL 16
+- Infisical
+- Git och GitHub
+- IntelliJ IDEA
+- Visual Studio Code
+- npm
+
+### 3. Problem och lösningar
+
+**Problem: 404 på sidan `/mixes`**
+
+Vid undersökningen konstaterades att 404-felet beror på att det ännu inte finns någon frontend-sida eller route för `/mixes`.
+
+**Lösning:** Började förbereda GET-funktionaliteten genom att skapa en separat hook som kan hämta sparade mixar från backend. Själva sidan och routen återstår.
+
+**Problem: GET-funktionaliteten saknades i den befintliga användarvyn**
+
+Frontendens API-klient innehåller redan metoder för GET, POST, PUT och DELETE, men endast POST används i den befintliga MixerLab-funktionaliteten.
+
+**Lösning:** Skapade `useSavedMixes.ts` för att hantera hämtning av sparade mixar och förbereda nästa steg i frontendutvecklingen.
+
+**Problem: Kontroll av att ändringarna inte orsakar byggfel**
+
+Efter att hooken skapats behövde frontendprojektet byggas för att kontrollera att ändringarna fungerade.
+
+**Lösning:** Körde `npm run build`. Bygget slutfördes utan kompileringsfel.
+
+### 4. Ny kunskap
+
+- Fick bättre förståelse för hur projektets befintliga API-klient används för att hämta data från backend.
+- Gick igenom hur React-hooks kan användas för att separera datahämtning och tillståndshantering från sidkomponenter.
+- Arbetade med `useState`, `useEffect` och `useCallback` i en egen hook.
+- Fick en tydligare bild av hur laddningsstatus och felhantering kan implementeras vid API-anrop.
+- Fick ytterligare erfarenhet av att kontrollera frontendprojektet med Vites produktionsbygge.
+
+### 5. Reflektion
+
+Dagens arbete har framför allt handlat om att undersöka den befintliga strukturen och förbereda frontend för att kunna hämta sparade mixar från databasen.
+
+Det blev tydligt att backendens API och frontendens API-klient redan har flera av de metoder som behövs, men att användargränssnittet ännu inte använder dem fullt ut.
+
+Genom att skapa `useSavedMixes.ts` har jag lagt grunden för att kunna hämta och hantera sparade mixar på ett strukturerat sätt. Byggtestet genomfördes utan kompileringsfel och ändringen har även committats och pushats till GitHub.
+
+Nästa steg blir att använda hooken på en separat sida för sparade mixar och därefter testa att GET-anropet faktiskt hämtar rätt information från backend.
+
+**Arbetstid:** 09:30–17:00
+
+- 09:30–09:35 – Daily Stand-up.
+- 09:35–10:25 – Dokumentation och planering.
+- 10:25–12:00 – Uppstart och kontroll av utvecklingsmiljön.
+- 12:00–13:00 – Lunch.
+- Efter lunch – Undersökning av frontendstrukturen, skapande av hook, byggtest samt Git-commit och push.
+
+**Effektiv arbetstid:** 6 timmar och 30 minuter (exklusive lunch).
+
+### Sammanfattning av dagen
+
+Under dagen startades och kontrollerades utvecklingsmiljön. Docker-containrarna för Java-backend och PostgreSQL var igång och hade status `healthy`.
+
+Arbetet med MixerLab fortsatte genom en undersökning av hur frontend ska hämta sparade mixar från backend. En ny hook, `useSavedMixes.ts`, skapades för att hantera hämtning, laddningsstatus och felhantering.
+
+Frontendprojektet byggdes framgångsrikt med `npm run build`. Ändringen committades och pushades till GitHub på branchen `feature/mixerlab-database-persistence-java`.
+
+**Slutfört:**
+
+- Utvecklingsmiljön startad och kontrollerad.
+- Befintlig API-integration och frontendstruktur undersökt.
+- `useSavedMixes.ts` skapad.
+- Frontendbygget genomfört utan kompileringsfel.
+- Ändringen committad och pushad till GitHub.
+
+**Återstår:**
+
+- Skapa sidan för sparade mixar.
+- Lägga till en route för `/mixes`.
+- Använda hooken på sidan.
+- Testa GET-anropet mot backend.
+- Kontrollera att sparade mixar visas korrekt.
+- Senare implementera uppdatering och borttagning av sparade mixar.
 
 --

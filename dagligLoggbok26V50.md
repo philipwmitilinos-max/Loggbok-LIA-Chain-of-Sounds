@@ -663,9 +663,28 @@ Deltog i ett videomöte tillsammans med Clara Westberg, Nikola Mirosavljevic, Sa
 
 Dokumenterade mötet och det pågående arbetet. Planerade dagens arbetsuppgifter med utgångspunkt i Trello-kortet om att ändra MixerLab så att mixar sparas i en databas i stället för i webbläsaren.
 
-**10:25–12:00 – Arbetsperiod**
+**10:25–12:00 – Uppstart av utvecklingsmiljön**
 
-*Arbetsuppgifter kompletteras.*
+Påbörjade uppstarten av utvecklingsmiljön genom att starta Docker och Infisical inför dagens fortsatta arbete med MixerLab.
+
+Startade Docker och Infisical inför dagens fortsatta utvecklingsarbete.
+
+Kontrollerade därefter att containrarna kördes med hjälp av `docker ps`.
+
+Följande containrar var igång och hade status `healthy`:
+
+- `core-platform-studio-bass-api-1` – Java-backend på port 8080.
+- `cos-studio-bass-db` – PostgreSQL 16-databasen.
+
+Detta bekräftade att backend och databasen var igång och redo för fortsatt utveckling och testning.
+
+**Fortsatt undersökning av MixerLabs API-integration**
+
+Konstaterade att sidan `/mixes` visar 404 eftersom det ännu inte finns någon frontend-sida för att visa sparade mixar.
+
+Backendens API har redan stöd för POST, PUT, GET och DELETE. I frontend är däremot endast POST-funktionaliteten implementerad. Det innebär att användaren kan spara nya mixar, men ännu inte hämta, uppdatera eller ta bort befintliga mixar.
+
+Nästa steg blir därför att implementera GET-funktionaliteten i frontend. När hämtningen fungerar kan arbetet fortsätta med PUT och DELETE.
 
 **12:00–13:00 – Planerad lunch**
 

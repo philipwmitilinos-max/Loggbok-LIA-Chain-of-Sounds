@@ -887,3 +887,98 @@ Frontendprojektet byggdes framgångsrikt med `npm run build`, utan kompileringsf
 - Fortsätta anpassa MixerLab så att sparade mixar hanteras via databasen i stället för localStorage.
 
 --
+
+# Planering för dagen – Torsdag 10 december 2026
+
+### 1. Arbetsuppgifter
+
+**09:30–10:10 – Daily Sprint/Scrum**
+
+Deltog i ett videomöte tillsammans med Nisse Palm, chef för Chain Of Sounds, Johan Hellberg, projektledare, samt Clara Westberg, Sakarias Eriksson och Ellinor Höijer, klasskamrater från IT-Högskolan.
+
+Under mötet tog jag upp frågan om var knappen för att hämta användarens sparade mixar i MixerLab ska placeras.
+
+Det noterades även att detta är Claras sista vecka hos Chain Of Sounds, där hon genomför sin LIA som arbetsledare.
+
+**10:10–10:35 – Dokumentation och planering**
+
+Dokumenterade mötet och det pågående arbetet med MixerLab och databaspersistens. Planerade dagens arbetsuppgifter utifrån det som återstår i utvecklingen.
+
+**10:35–12:00 – Undersökning och planering av MixerLab**
+
+- Följa upp frågan om var knappen för att hämta användarens sparade mixar ska placeras.
+- Gå igenom den befintliga MixerLab-sidan och dess komponentstruktur.
+- Undersöka hur användaren ska kunna öppna och välja bland sina sparade mixar direkt i MixerLab.
+- Planera hur den befintliga GET-funktionaliteten ska återanvändas.
+- Identifiera vilka komponenter och funktioner som behöver ändras.
+
+**12:00–13:00 – Lunch**
+
+**13:00–15:30 – Fortsatt utveckling av MixerLab**
+
+- Påbörja implementeringen av möjligheten att hämta sparade mixar direkt från MixerLab.
+- Undersöka hur en knapp eller annan användarkontroll ska kopplas till hämtningen.
+- Återanvända befintlig API-klient och `useSavedMixes` där det är lämpligt.
+- Undersöka hur sparade mixar ska presenteras och väljas i användargränssnittet.
+- Kontrollera att hämtningen fungerar med användarens autentisering.
+
+**15:30–16:30 – Testning och felsökning**
+
+- Testa den nya funktionaliteten i webbläsaren.
+- Kontrollera API-anrop i Network-fliken.
+- Kontrollera eventuella fel i Console.
+- Kontrollera att sparade mixar hämtas och visas korrekt.
+- Köra `npm run build` om ändringar har gjorts.
+- Åtgärda eventuella problem som upptäcks.
+
+**16:30–17:00 – Dokumentation och sammanfattning**
+
+- Dokumentera dagens genomförda arbetsuppgifter.
+- Notera problem, lösningar och ny kunskap.
+- Sammanfatta vad som har slutförts och vad som återstår.
+- Förbereda nästa arbetsdags uppgifter.
+
+### 2. Tekniker och verktyg
+
+- React
+- TypeScript
+- Vite
+- React Hooks
+- Java-backend
+- REST API
+- Docker
+- PostgreSQL
+- Infisical
+- Git och GitHub
+- IntelliJ IDEA
+- Visual Studio Code
+- npm
+- Webbläsarens Developer Tools
+
+### 3. Fokusområden
+
+- Fortsätta arbetet med databaspersistens för MixerLab.
+- Undersöka hur sparade mixar ska hämtas direkt från MixerLab.
+- Återanvända den befintliga GET-funktionaliteten.
+- Utveckla ett användargränssnitt för att välja sparade mixar.
+- Testa frontendens kommunikation med Java-backendens API.
+
+### 4. Målsättning för dagen
+
+Målet är att komma vidare med möjligheten att hämta och välja användarens sparade mixar direkt i MixerLab, utan att behöva navigera till den separata sidan `/mixes`.
+
+Om tiden räcker är ett ytterligare fokus att planera nästa steg för DELETE-funktionaliteten, så att användaren senare även kan ta bort sparade mixar.
+
+**Arbetstid:** 09:30–17:00
+
+- 09:30–10:10 – Daily Sprint/Scrum.
+- 10:10–10:35 – Dokumentation och planering.
+- 10:35–12:00 – Undersökning och planering av MixerLab.
+- 12:00–13:00 – Planerad lunch.
+- 13:00–15:30 – Planerad frontendutveckling.
+- 15:30–16:30 – Planerad testning och felsökning.
+- 16:30–17:00 – Planerad dokumentation och sammanfattning.
+
+**Effektiv planerad arbetstid:** 6 timmar och 30 minuter (exklusive lunch).
+
+--

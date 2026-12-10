@@ -888,97 +888,288 @@ Frontendprojektet byggdes framgångsrikt med `npm run build`, utan kompileringsf
 
 --
 
-# Planering för dagen – Torsdag 10 december 2026
+# Daglig loggbok – LIA
+
+**Datum:** Torsdag 10 december 2026  
+**Veckodag:** Torsdag  
+**Arbetsplats:** Chain Of Sounds
 
 ### 1. Arbetsuppgifter
 
 **09:30–10:10 – Daily Sprint/Scrum**
 
-Deltog i ett videomöte tillsammans med Nisse Palm, chef för Chain Of Sounds, Johan Hellberg, projektledare, samt Clara Westberg, Sakarias Eriksson och Ellinor Höijer, klasskamrater från IT-Högskolan.
+Deltog i ett videomöte tillsammans med:
+
+- Nisse Palm – chef för Chain Of Sounds.
+- Johan Hellberg – projektledare.
+- Clara Westberg
+- Sakarias Eriksson
+- Ellinor Höijer – kurskamrat från IT-Högskolan.
 
 Under mötet tog jag upp frågan om var knappen för att hämta användarens sparade mixar i MixerLab ska placeras.
 
-Det noterades även att detta är Claras sista vecka hos Chain Of Sounds, där hon genomför sin LIA som arbetsledare.
+Jag ville få en bättre förståelse för hur funktionen är tänkt att användas och var den passar in i användargränssnittet.
+
+Det noterades även att Clara Westberg gör sin sista vecka hos Chain Of Sounds, där hon genomför sin LIA som arbetsledare.
 
 **10:10–10:35 – Dokumentation och planering**
 
-Dokumenterade mötet och det pågående arbetet med MixerLab och databaspersistens. Planerade dagens arbetsuppgifter utifrån det som återstår i utvecklingen.
+- Dokumenterade information från morgonens möte.
+- Gick igenom det pågående arbetet med MixerLab och databaspersistens.
+- Planerade dagens fortsatta utvecklingsarbete.
+- Identifierade vilka funktioner som återstod för att få CRUD-flödet för sparade mixar att fungera.
 
-**10:35–12:00 – Undersökning och planering av MixerLab**
+**10:35–12:00 – Undersökning av MixerLab och förberedelser**
 
-- Följa upp frågan om var knappen för att hämta användarens sparade mixar ska placeras.
-- Gå igenom den befintliga MixerLab-sidan och dess komponentstruktur.
-- Undersöka hur användaren ska kunna öppna och välja bland sina sparade mixar direkt i MixerLab.
-- Planera hur den befintliga GET-funktionaliteten ska återanvändas.
-- Identifiera vilka komponenter och funktioner som behöver ändras.
+Fortsatte undersöka hur användaren ska kunna hantera sina sparade mixar.
+
+- Gick igenom den befintliga MixerLab-sidan och dess komponentstruktur.
+- Undersökte möjligheten att hämta och välja sparade mixar direkt från MixerLab.
+- Gick igenom den befintliga GET-funktionaliteten och sidan `/mixes`.
+- Undersökte hur navigeringen mellan MixerLab och sidan med sparade mixar skulle kunna fungera.
+
+Under förmiddagen märkte jag även att datorn arbetade långsamt. Jag behövde därför starta om datorn för att få en bättre arbetsmiljö.
 
 **12:00–13:00 – Lunch**
 
-**13:00–15:30 – Fortsatt utveckling av MixerLab**
+**13:00–cirka 14:15 – Återställning av utvecklingsmiljön**
 
-- Påbörja implementeringen av möjligheten att hämta sparade mixar direkt från MixerLab.
-- Undersöka hur en knapp eller annan användarkontroll ska kopplas till hämtningen.
-- Återanvända befintlig API-klient och `useSavedMixes` där det är lämpligt.
-- Undersöka hur sparade mixar ska presenteras och väljas i användargränssnittet.
-- Kontrollera att hämtningen fungerar med användarens autentisering.
+Efter omstarten behövde jag starta upp utvecklingsmiljön igen.
 
-**15:30–16:30 – Testning och felsökning**
+- Loggade in på Infisical CLI.
+- Kontrollerade att projektets miljövariabler och secrets kunde hämtas.
+- Försökte starta Docker Compose-miljön.
+- Upptäckte att databaskontainern `cos-mixer-db` startade om eftersom den saknade tillgång till nödvändiga miljövariabler.
+- Undersökte hur Docker Compose hämtar miljövariabler från Infisical.
 
-- Testa den nya funktionaliteten i webbläsaren.
-- Kontrollera API-anrop i Network-fliken.
-- Kontrollera eventuella fel i Console.
-- Kontrollera att sparade mixar hämtas och visas korrekt.
-- Köra `npm run build` om ändringar har gjorts.
-- Åtgärda eventuella problem som upptäcks.
+Jag upptäckte att Docker Compose behövde startas genom Infisical för att få tillgång till projektets secrets.
 
-**16:30–17:00 – Dokumentation och sammanfattning**
+Använde därför kommandot:
 
-- Dokumentera dagens genomförda arbetsuppgifter.
-- Notera problem, lösningar och ny kunskap.
-- Sammanfatta vad som har slutförts och vad som återstår.
-- Förbereda nästa arbetsdags uppgifter.
+`infisical run -- docker compose up -d`
+
+Efter detta startade backend- och databaskontainrarna korrekt. Jag kontrollerade att följande tjänster var igång:
+
+- `studio-bass-api`
+- `mixer-api`
+- `cos-studio-bass-db`
+- `cos-mixer-db`
+
+Därefter startade jag frontend med `npm run dev` och kunde öppna applikationen utan problem.
+
+**Cirka 14:15–15:00 – Implementering av DELETE för sparade mixar**
+
+Efter att utvecklingsmiljön fungerade återupptog jag arbetet med sparade mixar.
+
+Jag valde att prioritera DELETE och PUT framför att fortsätta undersöka placeringen av navigeringsknappen.
+
+Arbetet med DELETE omfattade:
+
+- Kompletterade `useSavedMixes.ts` med funktionen `deleteMix`.
+- Använde `api.mixes.deleteMix(mixId)` för att skicka DELETE-anropet till Java-backenden.
+- Uppdaterade listans state efter en lyckad borttagning.
+- Lade till felhantering om API-anropet misslyckas.
+- Skickade borttagningsfunktionen vidare från `Mixes.tsx` till `SavedMixesList.tsx`.
+- Lade till en Delete-knapp för varje sparad mix.
+
+**Testresultat:**
+
+- DELETE-anropet fungerade.
+- Rätt mix togs bort från databasen.
+- Den borttagna mixen försvann från listan.
+
+**Cirka 15:00–16:15 – Implementering av PUT och redigeringsfunktion**
+
+Fortsatte med möjligheten att redigera redan sparade mixar.
+
+Jag valde att använda en Edit-knapp på varje mix på sidan `/mixes`. När användaren klickar på Edit skickas den valda mixen vidare till MixerLab.
+
+Arbetet omfattade:
+
+- Lade till en `onEdit`-callback i `SavedMixesList.tsx`.
+- Använde `useNavigate` från React Router i `Mixes.tsx`.
+- Skickade det valda mixobjektet till `/mixer-lab` genom navigation state.
+- Använde `useLocation` i `MixerLab.tsx` för att ta emot mixen.
+- Lade till state-variabeln `editingMixId` för att hålla reda på vilken mix som redigeras.
+- Skapade `mapMixEqToEqValues()` för att konvertera backendens `MixEq` till frontendens `EQValues`.
+- Implementerade inläsning av mixens namn och EQ-inställningar.
+- Implementerade inläsning av vald backtrack och sparade spår.
+- Anpassade `handleConfirmSaveMix()` så att den väljer mellan POST och PUT beroende på om en befintlig mix redigeras eller om en ny mix skapas.
+
+**Testresultat:**
+
+- Edit-knappen öppnade MixerLab med den valda mixen.
+- Mixens namn och EQ-inställningar laddades in.
+- Rätt backtrack och sparade spår återställdes.
+- PUT-anropet uppdaterade den befintliga mixen i databasen.
+
+**Cirka 16:15–16:45 – Testning och korrigering av redigeringsfunktionen**
+
+Under testningen upptäckte jag att mixens namn tömdes när sparfönstret öppnades för en befintlig mix.
+
+Problemet berodde på att `handleSaveMix()` alltid körde `setMixName("")`.
+
+Jag ändrade funktionen så att namnet endast töms när användaren skapar en ny mix. Vid redigering behålls det befintliga namnet.
+
+Därefter genomfördes ytterligare tester:
+
+- Ändrade mixens namn.
+- Ändrade EQ-inställningar.
+- Ändrade backtrack.
+- Ändrade valda spår.
+- Sparade ändringarna med PUT.
+- Öppnade mixen igen och kontrollerade att ändringarna hade sparats korrekt.
+
+**Testresultat:** Samtliga ändringar återställdes korrekt när mixen öppnades igen.
+
+**Cirka 16:45–17:00 – Git-commit och push**
+
+När funktionaliteten hade testats och fungerade granskade jag ändringarna i Git.
+
+Jag valde ut de fem frontendfiler som hörde till dagens utvecklingsarbete:
+
+- `src/components/MixerLab/MixerLab.tsx`
+- `src/components/SavedMixesList.tsx`
+- `src/hooks/useSavedMixes.ts`
+- `src/pages/MixerLab.tsx`
+- `src/pages/Mixes.tsx`
+
+Jag lämnade `public/sitemap.xml` och databasbackuperna utanför committen.
+
+Skapade följande commit:
+
+`6d53ff8c6 – Implement saved mixes update and delete functionality`
+
+Pushade därefter ändringarna till GitHub på branchen:
+
+`feature/mixerlab-database-persistence-java`
+
+**Resultat:** Commit och push genomfördes framgångsrikt.
 
 ### 2. Tekniker och verktyg
 
-- React
-- TypeScript
-- Vite
-- React Hooks
-- Java-backend
-- REST API
-- Docker
-- PostgreSQL
-- Infisical
-- Git och GitHub
-- IntelliJ IDEA
-- Visual Studio Code
-- npm
-- Webbläsarens Developer Tools
+- React.
+- TypeScript.
+- React Hooks (`useState`, `useEffect`, `useCallback`).
+- React Router (`useNavigate`, `useLocation`).
+- Vite.
+- REST API.
+- HTTP-metoderna GET, POST, PUT och DELETE.
+- Java-backend.
+- Spring Boot.
+- PostgreSQL.
+- Docker och Docker Compose.
+- Infisical CLI.
+- Git och GitHub.
+- PowerShell.
+- Visual Studio Code.
+- Webbläsarens Developer Tools och Network-flik.
 
-### 3. Fokusområden
+### 3. Problem och lösningar
 
-- Fortsätta arbetet med databaspersistens för MixerLab.
-- Undersöka hur sparade mixar ska hämtas direkt från MixerLab.
-- Återanvända den befintliga GET-funktionaliteten.
-- Utveckla ett användargränssnitt för att välja sparade mixar.
-- Testa frontendens kommunikation med Java-backendens API.
+**Problem – Docker Compose saknade miljövariabler**
 
-### 4. Målsättning för dagen
+Efter omstarten av datorn startade inte `cos-mixer-db` korrekt. Undersökningen visade att Docker Compose inte fick tillgång till de miljövariabler som hanteras av Infisical.
 
-Målet är att komma vidare med möjligheten att hämta och välja användarens sparade mixar direkt i MixerLab, utan att behöva navigera till den separata sidan `/mixes`.
+**Lösning:**
 
-Om tiden räcker är ett ytterligare fokus att planera nästa steg för DELETE-funktionaliteten, så att användaren senare även kan ta bort sparade mixar.
+Startade Docker Compose genom Infisical med:
 
-**Arbetstid:** 09:30–17:00
+`infisical run -- docker compose up -d`
+
+Därefter startade databaserna och backendtjänsterna korrekt.
+
+**Problem – Navigation till sparade mixar**
+
+Under undersökningen av möjligheten att navigera mellan `/mixer-lab` och `/mixes` upptäckte jag att ett navigeringselement inte gick att klicka på som förväntat.
+
+Jag undersökte problemet men valde att inte lägga mer tid på detta eftersom det inte var dagens viktigaste arbetsuppgift.
+
+**Åtgärd:** Arbetet med navigeringsproblemet pausades till förmån för att färdigställa DELETE och PUT.
+
+**Problem – Redigeringsläget behövde identifiera rätt mix**
+
+För att uppdatera en befintlig mix behövde MixerLab veta vilken databaspost som skulle ändras.
+
+**Lösning:**
+
+Använde React Routers navigation state för att skicka hela mixobjektet från `/mixes` till MixerLab och lade till `editingMixId` för att hålla reda på mixens ID.
+
+**Problem – Olika EQ-strukturer i frontend och backend**
+
+Frontendens `EQValues` och backendens `MixEq` har olika egenskaper och struktur.
+
+**Lösning:**
+
+Skapade `mapMixEqToEqValues()` som konverterar backendens EQ-struktur till frontendens format. Den kompletterar den befintliga funktionen `mapEqValuesToMixEq()` som används vid sparande.
+
+**Problem – Mixens namn tömdes vid redigering**
+
+Vid öppning av sparfönstret tömdes namnfältet även när en befintlig mix redigerades.
+
+**Lösning:**
+
+Ändrade `handleSaveMix()` så att namnet endast återställs när `editingMixId` är `null`. Vid redigering behålls det befintliga namnet.
+
+### 4. Ny kunskap
+
+- Fått bättre förståelse för hur Infisical kan användas tillsammans med Docker Compose för att tillhandahålla miljövariabler och secrets vid uppstart.
+- Fått mer erfarenhet av att använda React Routers navigation state för att skicka data mellan sidor.
+- Fördjupat kunskapen om hur `useNavigate` och `useLocation` kan användas för att skapa ett redigeringsflöde.
+- Fått bättre förståelse för hur en React-hook kan hantera API-anrop och samtidigt uppdatera lokalt state.
+- Lärt mig mer om hur frontendens och backendens datatyper kan skilja sig åt och hur separata konverteringsfunktioner kan användas för att hantera detta.
+- Fått praktisk erfarenhet av att använda samma sparfunktion för både POST och PUT beroende på om en mix skapas eller uppdateras.
+- Fördjupat förståelsen för hur CRUD-funktioner kan kopplas ihop mellan frontend, API-klient och backend.
+- Fått mer erfarenhet av att testa HTTP-anrop i webbläsarens Network-flik och verifiera att rätt databaspost uppdateras eller tas bort.
+
+### 5. Reflektion
+
+Dagen började med ett Daily Sprint/Scrum-möte där jag tog upp frågan om var användaren ska kunna hitta funktionen för att hämta sina sparade mixar i MixerLab.
+
+Under förmiddagen fortsatte jag undersöka hur detta skulle kunna implementeras. Efter lunch behövde jag först återställa utvecklingsmiljön eftersom datorn hade varit långsam och Docker inte startade korrekt efter omstarten. Genom att använda Infisical tillsammans med Docker Compose kunde jag lösa problemet och återuppta utvecklingsarbetet.
+
+Under eftermiddagen valde jag att prioritera DELETE och PUT i stället för att fortsätta felsöka navigeringsproblemet.
+
+Det blev ett omfattande arbete där jag både implementerade borttagning av sparade mixar och byggde vidare på redigeringsflödet. En viktig del var att få MixerLab att ta emot en vald mix och återställa dess namn, EQ-inställningar, backtrack och spår.
+
+Jag upptäckte även ett problem med att mixens namn tömdes när sparfönstret öppnades. Efter att ha korrigerat `handleSaveMix()` fungerade även detta som förväntat.
+
+Dagens tester visade att GET, DELETE och PUT fungerar. Den befintliga POST-funktionen finns kvar och används när en ny mix skapas, medan PUT används när en befintlig mix redigeras.
+
+Avslutningsvis granskade jag ändringarna, skapade commit `6d53ff8c6` och pushade arbetet till GitHub.
+
+Det känns bra att ha kommit så långt att hela CRUD-flödet för sparade mixar är implementerat och att uppdatering och borttagning har verifierats. Nästa steg blir att fortsätta förbättra användargränssnittet och återkomma till den planerade placeringen av funktionen för att hämta sparade mixar direkt i MixerLab.
+
+## Arbetstid
 
 - 09:30–10:10 – Daily Sprint/Scrum.
 - 10:10–10:35 – Dokumentation och planering.
-- 10:35–12:00 – Undersökning och planering av MixerLab.
-- 12:00–13:00 – Planerad lunch.
-- 13:00–15:30 – Planerad frontendutveckling.
-- 15:30–16:30 – Planerad testning och felsökning.
-- 16:30–17:00 – Planerad dokumentation och sammanfattning.
+- 10:35–12:00 – Undersökning av MixerLab och förberedelser.
+- 12:00–13:00 – Lunch.
+- 13:00–cirka 14:15 – Återställning av utvecklingsmiljön och uppstart av Docker och frontend.
+- Cirka 14:15–15:00 – Implementering och testning av DELETE.
+- Cirka 15:00–16:15 – Implementering av PUT och redigeringsfunktionen.
+- Cirka 16:15–16:45 – Testning och korrigering av redigeringsfunktionen.
+- Cirka 16:45–17:00 – Git-commit och push till GitHub.
 
-**Effektiv planerad arbetstid:** 6 timmar och 30 minuter (exklusive lunch).
+**Effektiv arbetstid:** Cirka 6 timmar och 30 minuter (exklusive lunch).
+
+### Sammanfattning av dagen
+
+Dagen inleddes med ett Daily Sprint/Scrum-möte där jag tog upp frågan om var funktionen för att hämta användarens sparade mixar ska placeras i MixerLab.
+
+Efter mötet fortsatte jag undersöka den befintliga frontendstrukturen. Efter lunch återställde jag utvecklingsmiljön och löste ett problem med Docker Compose genom att starta miljön via Infisical.
+
+Huvuddelen av eftermiddagen ägnades åt att färdigställa DELETE och PUT för sparade mixar.
+
+Jag implementerade borttagning av mixar via DELETE och byggde ett redigeringsflöde där användaren kan välja en sparad mix på `/mixes`, öppna den i MixerLab, ändra dess inställningar och spara ändringarna med PUT.
+
+Redigeringsfunktionen återställer mixens namn, EQ-inställningar, backtrack och spår. Jag korrigerade även ett problem där mixens namn tömdes när sparfönstret öppnades vid redigering.
+
+Testerna visade att uppdatering och borttagning fungerar och att ändringarna sparas korrekt i databasen.
+
+Dagens kodändringar registrerades i commit `6d53ff8c6` och pushades framgångsrikt till GitHub på branchen `feature/mixerlab-database-persistence-java`.
+
+Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionaliteten för sparade MixerLab-mixar är implementerad och verifierad. Arbetet med att förbättra placeringen och användningen av funktionen för att hämta sparade mixar direkt i MixerLab återstår.
 
 --

@@ -650,3 +650,376 @@ En viktig lärdom från veckan är att inte bara fokusera på den nya funktional
 **Sammanfattningsvis** har veckan inneburit framsteg inom frontendintegreringen av MixerLab, återställning av backendfunktionalitet och felsökning av utvecklingsmiljön. Jag har implementerat en första version av sparfunktionen och fått samtliga 358 tester för projektet att passera efter återställningen av `UserService`. Samtidigt återstår problem med autentiseringen och Flyways migrationshistorik innan jag kan verifiera hela databasintegrationen. Nästa vecka blir därför fokus att lösa dessa problem och fortsätta arbetet med att få MixerLabs sparfunktion att fungera tillsammans med Java-backenden.
 
 --
+
+# Veckologgbok – LIA
+
+**Vecka:** 50  
+**Datum:** 7–11 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+## 1. Sammanfattning av veckan
+
+Veckan har framför allt handlat om att färdigställa och verifiera databaspersistensen för MixerLab i Java-backenden samt att utveckla frontendens funktioner för att skapa, hämta, uppdatera och ta bort sparade mixar.
+
+Under veckan har jag arbetat med både backend och frontend. Jag har bland annat löst problem med Flyway-migrationerna, återställt den lokala PostgreSQL-databasen, förbättrat säkerheten för Mixer-endpointsen och utvecklat en separat sida för sparade mixar.
+
+### Måndag 7 december – Databasåterställning, Flyway och säkerhet
+
+Veckan började med ett Daily Scrum- och sprintplaneringsmöte tillsammans med teamet. Vi gick igenom föregående veckas arbete och planerade veckans arbetsuppgifter.
+
+Huvuddelen av dagen ägnades åt att lösa Flyway-problemet som hindrade Java-backenden från att starta. Den lokala PostgreSQL-databasen hade en äldre migrationshistorik som inte längre stämde överens med projektets aktuella migrationsordning.
+
+Efter att ha säkerställt att en fungerande databasbackup fanns beslutade jag att återställa den lokala databasen. Jag tog bort den gamla Docker-volymen och skapade en ny PostgreSQL-databas.
+
+Efter återställningen kunde Flyway validera samtliga 29 migrationer och databasschemat var uppdaterat till version 29. Jag kontrollerade även att tabellerna `mixes` och `mix_tracks` hade skapats med rätt kolumner och relationer.
+
+Därefter körde jag integrationstesterna:
+
+- `MixFlywayMigrationIT`: 1 test godkänt.
+- `MixIT`: 9 tester godkända.
+- Maven avslutades med `BUILD SUCCESS`.
+
+Jag gick även igenom de centrala Java-klasserna för MixerLab och granskade Spring Security-konfigurationen. Under granskningen upptäckte jag att utvecklingsprofilen tillät samtliga GET-anrop utan autentisering.
+
+Jag ändrade därför `SecurityConfigDev.java` så att alla Mixer-endpoints kräver autentisering med JWT.
+
+Ändringen committades och pushades till GitHub.
+
+**Commit:** `e69e74061` – `Secure mixer endpoints in dev profile`
+
+Vid dagens sista omstart uppstod dock ett nytt problem där Flyway hittade två migrationsfiler med versionsnummer 26. Detta behövde undersökas vidare.
+
+### Tisdag 8 december – Flyway-migrationer och första frontendtestet
+
+Under tisdagen fortsatte jag felsökningen av de dubbla Flyway-migrationerna.
+
+Undersökningen visade att den gamla filen `V26__create_mixes_tables.sql` fortfarande fanns kvar i arbetskatalogen och Git, trots att den avsedda namnändringen till V29 redan hade gjorts.
+
+Jag tog bort den gamla V26-filen och säkerställde att Git registrerade ändringen som en namnändring:
+
+`V26__create_mixes_tables.sql` → `V29__create_mixes_tables.sql`
+
+Därefter byggde jag om projektet från grunden med Maven och kontrollerade innehållet i den färdiga JAR-filen.
+
+**Testresultat:**
+
+- 358 tester kördes.
+- 0 misslyckade tester.
+- 0 fel.
+- 0 överhoppade tester.
+- Maven avslutades med `BUILD SUCCESS`.
+
+Efter detta byggdes Docker-imagen om och backend startades via Infisical. Flyway validerade samtliga 29 migrationer och Spring Boot startade korrekt.
+
+Jag skapade även en ny säkerhetskopia av PostgreSQL-databasen och verifierade den med `pg_restore --list`.
+
+Under eftermiddagen startade jag frontendmiljön och testade MixerLabs sparfunktion mot Java-backenden. Jag kunde spara en namngiven mix med backtrack-ID och EQ-värden.
+
+När jag försökte öppna sidan `/mixes` visades däremot en 404-sida. Jag började därför undersöka frontendens routingstruktur för att hitta orsaken.
+
+Dagens ändringar i `MixerLab.tsx` committades och pushades till GitHub.
+
+**Commit:** `cc8ef33f2` – `Add database persistence for MixerLab mixes`
+
+### Onsdag 9 december – Utveckling av sidan för sparade mixar
+
+Onsdagen började med ett Daily Stand-up-möte tillsammans med mina kurskamrater från IT-Högskolan.
+
+Efter att ha startat utvecklingsmiljön fortsatte jag undersöka varför `/mixes` visade 404. Jag konstaterade att det saknades både en frontend-sida och en route för att visa sparade mixar.
+
+Jag beslutade därför att skapa en separat sida för att visa användarens sparade mixar.
+
+Arbetet omfattade bland annat:
+
+- Skapa `src/hooks/useSavedMixes.ts` för att hantera hämtning av sparade mixar.
+- Använda `useApiClient()` och `api.mixes.getMixes()` för kommunikationen med backend.
+- Hantera laddningsstatus, fel och möjligheten att försöka hämta mixarna igen.
+- Skapa sidkomponenten `src/pages/Mixes.tsx`.
+- Lägga till en route för `/mixes` i `mixerLabRoutes.tsx`.
+- Skapa komponenten `SavedMixesList.tsx` för att visa sparade mixar.
+- Skapa och anpassa CSS för listan och sidan.
+
+Jag testade därefter GET-anropet i webbläsarens Network-flik.
+
+Backend returnerade två sparade mixar med information om ID, namn, backtrack, EQ-inställningar och sparade spår. Båda mixarna visades korrekt på sidan och webbläsarens Console visade inga fel.
+
+Jag körde även `npm run build`. Bygget genomfördes utan kompileringsfel, även om Vite visade en varning om en JavaScript-fil som var större än 500 kB efter minifiering.
+
+Dagens ändringar delades upp i flera commits och pushades till GitHub:
+
+- `8d49761a5` – `Add useSavedMixes hook scaffold`
+- `b348b242a` – `Add saved mixes loading hook`
+- `c35b2a904` – `Add saved mixes page and route`
+- `537874427` – `Add saved mixes list component and styling`
+
+### Torsdag 10 december – Implementering av DELETE och PUT
+
+Torsdagen började med ett Daily Sprint/Scrum-möte tillsammans med Nisse Palm, Johan Hellberg och övriga deltagare. Under mötet tog jag upp frågan om var funktionen för att hämta sparade mixar ska placeras i MixerLab.
+
+Under förmiddagen undersökte jag den befintliga frontendstrukturen och möjligheten att hantera sparade mixar direkt från MixerLab.
+
+Efter en omstart av datorn behövde jag återställa utvecklingsmiljön. Jag upptäckte att Docker Compose inte fick tillgång till projektets miljövariabler från Infisical.
+
+Problemet löstes genom att starta Docker Compose via:
+
+`infisical run -- docker compose up -d`
+
+Därefter startade backend och databaser korrekt.
+
+Under eftermiddagen prioriterade jag att färdigställa DELETE och PUT på sidan `/mixes`.
+
+**DELETE – Ta bort sparade mixar**
+
+Jag kompletterade `useSavedMixes.ts` med funktionen `deleteMix` och kopplade den till backendens DELETE-endpoint.
+
+Jag lade även till en Delete-knapp för varje sparad mix och såg till att listan uppdateras efter en lyckad borttagning.
+
+Testerna visade att rätt mix togs bort från databasen och försvann från listan.
+
+**PUT – Uppdatera sparade mixar**
+
+Jag implementerade ett redigeringsflöde där användaren kan välja en sparad mix på `/mixes` och öppna den i MixerLab.
+
+Arbetet omfattade bland annat:
+
+- Lägga till en `onEdit`-callback i `SavedMixesList.tsx`.
+- Använda `useNavigate` och `useLocation` från React Router.
+- Skicka den valda mixen till MixerLab via navigation state.
+- Lägga till `editingMixId` för att identifiera vilken mix som redigeras.
+- Skapa `mapMixEqToEqValues()` för att konvertera backendens EQ-struktur till frontendens format.
+- Återställa mixens namn, backtrack, EQ-inställningar och sparade spår.
+- Anpassa sparfunktionen så att den använder POST för nya mixar och PUT för befintliga mixar.
+
+Under testningen upptäckte jag att mixens namn tömdes när sparfönstret öppnades vid redigering. Jag korrigerade detta så att namnet endast återställs när en ny mix skapas.
+
+Därefter testade jag att ändra namn, EQ-inställningar, backtrack och spår. Ändringarna sparades korrekt och kunde återställas när mixen öppnades igen.
+
+Dagens ändringar committades och pushades framgångsrikt till GitHub.
+
+**Commit:** `6d53ff8c6` – `Implement saved mixes update and delete functionality`
+
+### Fredag 11 december – CRUD-verifiering och navigering
+
+Fredagen ägnades åt att verifiera att MixerLabs databasintegration fungerar och att de olika CRUD-funktionerna kan användas tillsammans med Java-backenden.
+
+Jag startade utvecklingsmiljön med Infisical och Docker Compose och kontrollerade att backend, databaser och frontend var igång.
+
+Därefter genomförde jag tester av samtliga CRUD-funktioner:
+
+**POST – Skapa en mix**
+
+- API:t returnerade `201 Created`.
+- En ny mix med namnet `Test5_All_the_things_big_band` skapades.
+- Mixen fick ID 4.
+
+**GET – Hämta sparade mixar**
+
+- API:t returnerade tre sparade mixar.
+- Jag öppnade mix med ID 4 i MixerLab.
+- Mixens namn, backtrack, EQ-inställningar och valda spår återställdes korrekt.
+
+**PUT – Uppdatera en mix**
+
+- Jag ändrade `highFrequency` från 100 till 94.
+- API:t returnerade `200 OK`.
+- En efterföljande GET-förfrågan bekräftade att värdet 94 hade sparats.
+
+**DELETE – Ta bort en mix**
+
+- API:t returnerade `204 No Content`.
+- Jag kontrollerade att mixen hade försvunnit från frontendens lista.
+
+Jag verifierade även användarendpointen `/api/users/me`. GET och OPTIONS-anropen returnerade `200 OK`, vilket bekräftade att den testade kommunikationen och CORS fungerade.
+
+Ett direktanrop till `/mixes` utan JWT returnerade `401 Unauthorized`. Detta var förväntat eftersom Mixer-endpointsen kräver autentisering.
+
+Jag gick även igenom de fem acceptanskriterierna i Trello. Samtliga fem bedömdes vara uppfyllda utifrån den genomförda verifieringen. De första fyra markerades som klara, medan det femte ännu inte hade markerats som klart i Trello.
+
+Under dagen fortsatte jag också arbetet med navigeringen mellan MixerLab och sidan `/mixes`.
+
+Jag flyttade länken för att öppna sparade mixar till `MixerLab.tsx`-komponenten och lade till en separat navigeringslänk tillbaka till MixerLab från sidan `/mixes`.
+
+Navigeringen testades och fungerade.
+
+Ändringarna committades och pushades framgångsrikt till GitHub.
+
+**Commit:** `6909b131c` – `Fix navigation between MixerLab and Mixes`
+
+## 2. Tekniska kunskaper
+
+Under veckan har jag arbetat med och fördjupat mina kunskaper inom flera delar av projektets teknikstack.
+
+### Java och backend
+
+- Java och Spring Boot.
+- Spring Data JPA och Hibernate.
+- Spring Security och OAuth2 Resource Server.
+- JWT-autentisering.
+- REST API och CRUD-operationer.
+- DTO-klasser, entiteter, repositories, services och controllers.
+- Maven och Maven Wrapper.
+- JUnit 5 och Mockito.
+- Testcontainers och integrationstester.
+
+### Databas och utvecklingsmiljö
+
+- PostgreSQL 16.
+- Flyway och databasmigrationer.
+- SQL och databastabeller.
+- Foreign keys och databasrelationer.
+- Docker och Docker Compose.
+- Infisical CLI.
+- Databassäkerhetskopiering med `pg_dump`.
+- Verifiering av säkerhetskopior med `pg_restore`.
+
+### Frontend och API-integration
+
+- React och TypeScript.
+- React Hooks, bland annat `useState`, `useEffect` och `useCallback`.
+- React Router, `useNavigate` och `useLocation`.
+- Vite och npm.
+- REST API-kommunikation.
+- HTTP-metoderna GET, POST, PUT och DELETE.
+- Navigation state.
+- Hantering av laddningsstatus och fel i React.
+- Konvertering mellan frontendens och backendens datatyper.
+- CSS och responsiv layout.
+- Webbläsarens Developer Tools, Network och Console.
+
+### Versionshantering och planering
+
+- Git och GitHub.
+- Feature-branches.
+- Commits och push.
+- Git-hantering av filnamnsändringar.
+- Trello och acceptanskriterier.
+
+## 3. Utmaningar och problemlösning
+
+### Flyway-migrationer och databasens migrationshistorik
+
+En av veckans största utmaningar var att lösa problemen med Flyway.
+
+Den lokala databasen hade en äldre migrationshistorik som inte stämde överens med projektets aktuella migrationsfiler. Det uppstod först ett checksummefel och därefter en konflikt med två migrationsfiler som använde versionsnummer 26.
+
+**Lösning:**
+
+Jag säkerställde först att en databasbackup fanns och återställde därefter den lokala PostgreSQL-databasen.
+
+Jag upptäckte sedan att den gamla mixmigrationen fortfarande fanns kvar i arbetskatalogen och Git. Jag tog bort den gamla V26-filen och säkerställde att namnändringen till V29 registrerades korrekt.
+
+Efter en ren Maven-byggning kunde Flyway validera samtliga 29 migrationer och backend startade korrekt.
+
+### Problem med miljövariabler och Infisical
+
+Vid uppstart av backend saknades vissa miljövariabler. Vid ett senare tillfälle startade inte databaskontainern korrekt efter en omstart av datorn.
+
+**Lösning:**
+
+Jag undersökte hur projektet använder Infisical för att tillhandahålla miljövariabler och secrets.
+
+Genom att starta Docker Compose via `infisical run -- docker compose up -d` kunde containrarna starta med rätt konfiguration.
+
+### Säkerhet för Mixer-endpointsen
+
+Vid granskningen av `SecurityConfigDev.java` upptäckte jag att den generella GET-regeln tillät anrop utan autentisering.
+
+Det innebar att även användarspecifika Mixer-endpoints kunde nås utan JWT.
+
+**Lösning:**
+
+Jag lade till en mer specifik regel för `/mixes/**` som kräver autentisering. Regeln placerades före den generella GET-regeln.
+
+Ändringen committades och pushades till GitHub.
+
+### 404 på sidan för sparade mixar
+
+När jag försökte öppna `/mixes` visades en 404-sida.
+
+Undersökningen visade att frontend saknade både en sida och en route för att visa sparade mixar.
+
+**Lösning:**
+
+Jag skapade `Mixes.tsx`, lade till en route i `mixerLabRoutes.tsx` och byggde upp `useSavedMixes.ts` samt `SavedMixesList.tsx`.
+
+Efter ändringarna kunde sidan öppnas och hämta sparade mixar från backend.
+
+### Olika datatyper för EQ-inställningar
+
+Frontendens `EQValues` och backendens `MixEq` har olika strukturer.
+
+**Lösning:**
+
+Jag skapade `mapMixEqToEqValues()` för att konvertera backendens data till frontendens format vid inläsning av en sparad mix.
+
+Detta kompletterar den befintliga konverteringsfunktionen som används när mixar sparas.
+
+### Mixens namn tömdes vid redigering
+
+Vid testning av PUT upptäckte jag att mixens namn tömdes när sparfönstret öppnades för en befintlig mix.
+
+**Lösning:**
+
+Jag ändrade `handleSaveMix()` så att namnet endast återställs när användaren skapar en ny mix. Vid redigering behålls det befintliga namnet.
+
+Efter korrigeringen kunde jag ändra och spara mixens namn tillsammans med övriga inställningar.
+
+### Navigering mellan MixerLab och sparade mixar
+
+Under arbetet upptäckte jag att en navigeringslänk inte gick att klicka på som förväntat.
+
+**Lösning:**
+
+Jag flyttade länken till en annan del av MixerLab-komponenten och lade till en separat navigeringslänk på sidan `/mixes` för att komma tillbaka till MixerLab.
+
+Efter ändringarna testades navigeringen och fungerade.
+
+## 4. Personlig utveckling
+
+Den här veckan har jag fått arbeta mer självständigt med att integrera frontend och backend i ett befintligt projekt.
+
+Jag har fått större förståelse för hur olika delar av en fullstack-applikation samverkar, från React-komponenter och API-klienter till Java-backend, autentisering och PostgreSQL.
+
+Arbetet med Flyway har gett mig mer erfarenhet av databasmigrationer, migrationshistorik och hur viktigt det är att hantera versionsändringar korrekt.
+
+Jag har även fått arbeta mer med säkerhet genom att granska Spring Security och se till att användarspecifika API-endpoints kräver autentisering.
+
+Under frontendutvecklingen har jag fått mer praktisk erfarenhet av React Hooks, React Router och hur data kan skickas mellan sidor. Jag har även fått en bättre förståelse för hur man separerar datahämtning, tillståndshantering och presentation i olika komponenter.
+
+En annan viktig erfarenhet har varit att testa funktionalitet på flera nivåer. Jag har både kontrollerat API-svar, verifierat databasuppdateringar och testat att informationen återställs korrekt i frontend.
+
+Jag har också fortsatt utveckla mitt arbetssätt med Git genom att dela upp ändringar i separata commits och kontrollera vilka filer som ska inkluderas innan jag pushar till GitHub.
+
+## 5. Reflektion och nästa vecka
+
+Vecka 50 har varit en produktiv vecka med flera viktiga framsteg i arbetet med MixerLabs databaspersistens.
+
+En av de viktigaste milstolparna var att lösa problemen med Flyway och få Java-backenden att starta korrekt igen. Efter att migrationskonflikten hade åtgärdats kunde jag verifiera att samtliga 29 migrationer fungerade och att integrationstesterna passerade.
+
+Jag kunde därefter fortsätta med frontendintegrationen. Under veckan utvecklade jag en separat sida för sparade mixar och implementerade funktionalitet för att hämta, uppdatera och ta bort mixar.
+
+En viktig del var att få redigeringsflödet att fungera. Användaren kan välja en sparad mix, öppna den i MixerLab, ändra dess inställningar och spara ändringarna till databasen.
+
+Fredagens tester blev en viktig verifiering av arbetet. Jag kunde testa samtliga CRUD-operationer och kontrollera att informationen sparades och återställdes korrekt. Jag verifierade även autentisering och CORS för de testade endpointsen.
+
+Navigeringen mellan MixerLab och sidan med sparade mixar justerades också och fungerade efter ändringarna.
+
+Samtliga fem acceptanskriterier i Trello bedömdes vara uppfyllda, men det femte kriteriet hade ännu inte markerats som klart i Trello.
+
+### Fokus inför nästa vecka
+
+Under nästa vecka planerar jag att:
+
+- Fortsätta förbättra användargränssnittet för hantering av sparade mixar.
+- Undersöka möjligheten att visa och hantera sparade mixar direkt i MixerLab utan att behöva lämna sidan.
+- Gå igenom Johans designförslag för hur sparade mixar ska presenteras i MixerLab.
+- Undersöka hur en modal eller liknande komponent kan användas för att visa sparade mixar.
+- Implementera möjligheten att välja och ladda en sparad mix direkt från MixerLab.
+- Undersöka hur DELETE kan utföras direkt från MixerLab.
+- Säkerställa att befintlig redigeringsfunktion och PUT fortsätter fungera med det nya användarflödet.
+- Fortsätta testa och verifiera funktionerna i frontend och backend.
+- Uppdatera Trello när det femte acceptanskriteriet har markerats som klart.
+
+**Sammanfattningsvis** har vecka 50 inneburit stora framsteg i arbetet med MixerLabs databaspersistens. Jag har löst Flyway-problemen, förbättrat autentiseringen, utvecklat frontendens sida för sparade mixar och implementerat funktionalitet för att skapa, hämta, uppdatera och ta bort mixar. CRUD-funktionerna har verifierats mot Java-backenden och navigeringen mellan sidorna fungerar. Nästa steg blir att förbättra användarupplevelsen genom att flytta hanteringen av sparade mixar närmare själva MixerLab-gränssnittet.
+
+--

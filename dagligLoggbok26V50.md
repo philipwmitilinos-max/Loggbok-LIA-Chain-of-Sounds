@@ -1174,214 +1174,227 @@ Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionalitete
 
 --
 
-# Fredag 11 december 2026
+# Daglig loggbok – LIA
 
+**Datum:** 11 december 2026  
+**Veckodag:** Fredag  
 **Arbetsplats:** Chain Of Sounds
 
-## 1. Arbetstid
+### 1. Arbetsuppgifter
 
-| Tid         | Aktivitet                                                                                |
-| ----------- | ---------------------------------------------------------------------------------------- |
-| 10:30–11:00 | Dokumentation av pågående arbete och planering                                           |
-| 11:00–12:00 | CRUD-testning av sparade mixar i frontend                                                |
-| 12:00–12:30 | Lunch                                                                                    |
-| 12:30–16:15 | Undersökning och förbättring av navigeringen mellan MixerLab och Mixes samt Git-arbete   |
-| 16:15–17:00 | Dokumentation av dagens arbete, veckosammanställning och förberedelser inför nästa vecka |
+**10:30–11:00 – Dokumentation och planering**
 
-**Total arbetstid:** 6 timmar.  
-**Lunch:** 30 minuter.  
-**Arbetsdagens tidsomfattning:** 10:30–17:00.
+Arbetsdagen började senare än planerat eftersom jag försov mig och missade morgonens videomöte.
 
-## 2. Genomförda arbetsuppgifter
+Jag började arbetsdagen med att dokumentera och planera dagens arbete. Fokus låg på att starta utvecklingsmiljön och fortsätta verifiera MixerLabs databasintegration.
 
-### 10:30–11:00 – Dokumentation och planering
+**11:00–12:00 – Uppstart av utvecklingsmiljön och inledande tester**
 
-- Startade arbetsdagen kl. 10:30.
-- Missade morgonens videomöte eftersom jag försov mig.
-- Dokumenterade pågående arbete från föregående arbetsdag.
-- Gick igenom Trello-kortet om att ändra så att mixar i MixerLab sparas i en databas i stället för i webbläsaren.
-- Gick igenom acceptanskriterierna och planerade dagens arbete.
+Började med att starta och kontrollera projektets utvecklingsmiljö.
 
-### 11:00–12:00 – CRUD-testning i frontend
+Genomförda moment:
 
-Testade CRUD-funktionerna i MixerLab och Mixes via frontend på `http://localhost:5173`.
+- Loggade in på Infisical med `infisical login`.
+- Startade Docker Compose via Infisical med `infisical run -- docker compose up -d`.
+- Kontrollerade containrarnas status med `docker ps`.
+- Verifierade att `studio-bass-api` hade statusen `healthy`.
+- Kontrollerade att `mixer-api` var igång.
+- Verifierade att både Mixer- och Studio Bass-databaserna hade statusen `healthy`.
+- Startade frontend med `npm run dev`.
+- Öppnade MixerLab och kontrollerade att sidan laddades.
 
-**CREATE – POST**
+**12:00–13:00 – Lunch**
 
-- Skapade en ny mix med POST `/mixes`.
-- Fick status `201 Created`.
-- Kontrollerade att den nya mixen skapades.
+**13:00–16:30 – CRUD-testning av MixerLabs databasintegration**
 
-**READ – GET**
+Fortsatte verifieringen av att MixerLab kan kommunicera med Java-backenden och hantera sparade mixar.
 
-- Hämtade sparade mixar med GET `/mixes`.
-- Kontrollerade att flera sparade mixar returnerades korrekt.
-- Öppnade en sparad mix i MixerLab.
-- Verifierade att namn, backtrack, EQ-inställningar och spår återställdes.
+Testade de olika CRUD-funktionerna genom API-anrop.
 
-**UPDATE – PUT**
+**POST – Skapa en mix**
 
-- Uppdaterade en befintlig mix med PUT `/mixes/4`.
-- Fick status `200 OK`.
-- Testade att ändra `highFrequency` från 100 till 94.
-- Kontrollerade att det nya värdet sparades.
+Skickade en POST-förfrågan till `/mixes`.
 
-**DELETE – DELETE**
+Resultat:
 
-- Raderade mixen med DELETE `/mixes/4`.
-- Fick status `204 No Content`.
-- Verifierade att mixen försvann från frontendens lista.
+- API:t returnerade `201 Created`.
+- En ny mix med namnet `Test5_All_the_things_big_band` skapades.
+- Den nya mixen fick ID 4.
 
-### 12:00–12:30 – Lunch
+**GET – Hämta sparade mixar**
 
-### 12:30–16:15 – Undersökning och förbättring av navigeringen mellan MixerLab och Mixes
+Skickade en GET-förfrågan till `/mixes`.
 
-Undersökte ett problem där länken `My saved mixes` syntes i MixerLab men inte gick att klicka på när webbläsarfönstret var större.
+Resultat:
 
-**Navigering från MixerLab till Mixes**
+- API:t returnerade tre sparade mixar.
+- Mixarna hade ID 3, 1 och 4.
+- Svaret innehöll bland annat namn, backtrack-ID, EQ-inställningar och track-ID:n.
 
-- Granskade `App.tsx`, `layoutGroup.tsx`, `mixerLabRoutes.tsx` och `MixerLabLayout.tsx`.
-- Undersökte Header-komponenten och dess CSS.
-- Testade hur Headerns fasta positionering och Flexbox-layout påverkade länkens klickbarhet.
-- Flyttade navigeringslänken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx`.
-- Lade till `Link` från `react-router-dom`.
-- Skapade en separat CSS-klass, `.navigation`, i `MixerLab.module.css`.
-- Verifierade att länken fungerade även när webbläsarfönstret var stort.
+Öppnade därefter mix med ID 4 i MixerLab och verifierade att följande information återställdes:
 
-**Navigering från Mixes tillbaka till MixerLab**
+- Mixens namn.
+- Vald backtrack.
+- EQ-inställningar.
+- Valda spår.
 
-- Lade till en separat navigeringslänk i `src/pages/Mixes.tsx`.
-- Länken använder React Routers `Link` för att navigera tillbaka till `/mixer-lab`.
-- Lade till CSS-styling i `src/pages/Mixes.css` med klassen `.mixes-page-navigation`.
-- Behöll den befintliga `onEdit`-funktionen för att öppna en vald mix och skicka med dess information till MixerLab.
+**PUT – Uppdatera en mix**
 
-**Git och GitHub**
+Skickade en PUT-förfrågan till `/mixes/4`.
 
-- Kontrollerade ändrade filer med `git status` och `git diff`.
-- Valde ut fem filer som hörde till navigeringsförbättringarna.
-- Uteslöt `public/sitemap.xml` och två databasbackuper från commiten.
-- Genomförde commit:
+Ändrade värdet för `highFrequency` från 100 till 94.
 
-`6909b131c – Fix navigation between MixerLab and Mixes`
+Resultat:
 
-- Pushade ändringarna till GitHub på branchen `feature/mixerlab-database-persistence-java`.
-- Pushen genomfördes framgångsrikt.
+- API:t returnerade `200 OK`.
+- En efterföljande GET-förfrågan visade att det nya värdet 94 hade sparats.
 
-### 16:15–17:00 – Dokumentation och förberedelser
+**DELETE – Ta bort en mix**
 
-- Dokumenterade dagens arbetsuppgifter och testresultat.
-- Dokumenterade navigeringsförbättringarna och Git-commiten.
-- Sammanställde anteckningar om veckans arbete.
-- Förberedde kommande arbetsuppgifter inför nästa vecka.
+Skickade en DELETE-förfrågan till `/mixes/4`.
 
-## 3. Testning av autentisering och API
+Resultat:
 
-- Testade direkt åtkomst till `/mixes` via webbläsarens adressfält och fick `401 Unauthorized`. Detta var förväntat eftersom anropet saknade JWT-token.
-- Testade `/api/users/me` och fick `200 OK`.
-- Kontrollerade OPTIONS-preflight och fick `200 OK`, vilket visade att CORS fungerade för den testade endpointen.
+- API:t returnerade `204 No Content`.
+- Kontrollerade därefter frontendens lista över sparade mixar.
+- Mixen hade försvunnit från listan.
 
-## 4. Genomgång av acceptanskriterier
+**Verifiering av autentisering och CORS**
 
-Gick igenom de fem acceptanskriterierna för MixerLabs databasbaserade mixhantering.
+Testade även användarendpointen `/api/users/me`.
 
-1. Användaren kan spara flera mixar.
-2. Användaren kan spara mixar i MixerLab.
-3. Mixar sparas i databasen.
-4. Mixar finns kvar efter omladdning och när webbläsaren öppnas igen.
-5. MixerLabs funktioner fungerar tillsammans med den nya lösningen.
+Resultat:
 
-Kriterierna bedömdes som uppfyllda och kriterierna 1–4 markerades som klara i Trello.
+- GET-anropet returnerade `200 OK`.
+- OPTIONS-anropet för preflight returnerade `200 OK`.
+- CORS fungerade för den testade endpointen.
 
-## 5. Tekniker och verktyg
+Testade även att öppna `http://localhost:8080/mixes` direkt i webbläsarens adressfält.
 
-- Java och Spring Boot
-- React och TypeScript
-- Vite
-- React Router
-- CSS och CSS Modules
-- PostgreSQL
-- Docker och Docker Compose
-- Infisical
-- REST API
-- JWT-autentisering
-- CORS
-- Git och GitHub
-- Trello
-- Webbläsarens Developer Tools
+Resultatet blev `401 Unauthorized`. Detta berodde på att det direkta anropet inte skickade med någon JWT-token. Det är förväntat eftersom Mixer-endpointsen kräver autentisering.
 
-## 6. Problem och lösningar
+**Genomgång av acceptanskriterier i Trello**
 
-**Problem 1 – Direkt åtkomst till `/mixes` gav 401 Unauthorized**
+Gick igenom de fem acceptanskriterierna för arbetet med MixerLabs databasintegration.
 
-Lösning: Kontrollerade att endpointen krävde autentisering. Resultatet var förväntat när anropet saknade JWT-token.
+Kontrollerade bland annat att:
 
-**Problem 2 – Navigeringslänken My saved mixes gick inte att klicka på**
+- Användaren kan spara flera mixar.
+- Mixar kan sparas från MixerLab.
+- Mixarna hämtas från databasen.
+- Sparade mixar kan återställas efter att sidan laddats om.
+- Funktionerna för att hantera mixar fungerar tillsammans med den nya lösningen.
 
-Lösning: Undersökte Header-komponenten och dess CSS. Flyttade därefter länken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx` och skapade en separat CSS-klass för placeringen.
+Samtliga fem kriterier bedömdes vara uppfyllda utifrån den genomförda verifieringen. De första fyra markerades som klara i Trello. Det sista kriteriet bedömdes också som uppfyllt.
 
-Resultat: Länken blev klickbar och fungerade även med ett större webbläsarfönster.
+Trello-status:
 
-**Problem 3 – Navigering tillbaka från Mixes till MixerLab**
+Kriterium 1–4: Markerade som klara.
 
-Lösning: Lade till en separat navigeringslänk i `src/pages/Mixes.tsx` och kompletterade med CSS-styling i `Mixes.css`.
+Kriterium 5: Bedömdes som uppfyllt, men statusen hade ännu inte markerats som klar i Trello.
 
-Resultat: Användaren kan navigera mellan sidorna utan att behöva använda redigeringsfunktionen `onEdit`.
+**16:30–17:00 – Dokumentation och avslutning**
 
-## 7. Ny kunskap
+Dokumenterade dagens arbete, testresultat och verifierade funktioner.
 
-- Fick mer erfarenhet av att testa CRUD-funktioner genom REST API.
-- Fördjupade förståelsen för hur frontend och backend samverkar vid hantering av sparade mixar.
-- Fick bättre förståelse för hur fasta element och Flexbox-layout kan påverka klickytor.
-- Fick erfarenhet av att organisera navigering i React-komponenter och använda CSS Modules.
-- Fick ytterligare erfarenhet av att välja ut specifika filer för Git-commit och push.
+Förberedde anteckningar om det fortsatta arbetet med MixerLab.
 
-## 8. Reflektion
+### 2. Tekniker och verktyg
 
-Dagens arbete gav möjlighet att verifiera att hanteringen av sparade mixar fungerar genom hela CRUD-flödet, från att skapa och hämta mixar till att uppdatera och radera dem.
+- Java och Spring Boot.
+- PostgreSQL.
+- Flyway.
+- Docker och Docker Compose.
+- Infisical CLI.
+- Hibernate och Spring Data JPA.
+- Spring Security och JWT-autentisering.
+- REST API.
+- React och TypeScript.
+- Git och GitHub.
+- Trello.
+- PowerShell.
+- IntelliJ IDEA.
+- Visual Studio Code.
 
-Jag arbetade även med navigeringen mellan MixerLab och Mixes. Genom att flytta navigeringslänkarna till rätt komponenter blev placeringen enklare att hantera och navigeringsproblemet löstes.
+### 3. Problem och lösningar
 
-Ändringarna har dessutom committats och pushats till GitHub.
+**Problem 1 – Direktanrop till Mixer-endpoint utan autentisering**
 
-Under arbetet diskuterades även hur hanteringen av sparade mixar kan förbättras ytterligare. Målet är att användaren i framtiden ska kunna hantera sina mixar direkt i MixerLab genom en modal, utan att behöva lämna arbetsvyn.
+När jag öppnade `http://localhost:8080/mixes` direkt i webbläsarens adressfält returnerade API:t `401 Unauthorized`.
 
-## 9. Planerade uppgifter inför nästa vecka
+**Förklaring:**
 
-### Hantera sparade mixar direkt i MixerLab
+Det direkta anropet skickade inte med någon JWT-token. Eftersom Mixer-endpointsen kräver autentisering kunde API:t inte godkänna förfrågan.
 
-Utifrån en designbild som Johan har tagit fram ska vi undersöka och påbörja en lösning där användaren kan hantera sparade mixar direkt i `/mixer-lab`.
+**Resultat:**
 
-Den planerade lösningen innebär:
+Detta bedömdes vara förväntat beteende och inte ett fel i implementationen. Autentiseringen fungerade enligt den avsedda säkerhetskonfigurationen.
 
-- Visa sparade mixar i en modal eller ett kort inuti MixerLab.
-- Använda `GET /mixes` för att hämta användarens sparade mixar.
-- Låta användaren välja `LOAD MIX` för att hämta en sparad mix till MixerLab.
-- Låta användaren radera en sparad mix direkt från modalen med `DELETE /mixes/{id}`.
-- Göra det möjligt att ändra en hämtad mix och spara ändringarna med `PUT /mixes/{id}`.
+**Problem 2 – Verifiering av att uppdateringar sparas korrekt**
 
-**Målet:** Användaren ska kunna skapa, hämta, ändra och radera sparade mixar direkt i MixerLab utan att behöva navigera till den separata Mixes-sidan.
+Det var viktigt att kontrollera att en ändring som skickades via PUT verkligen sparades i databasen och inte bara visades tillfälligt i svaret.
 
-Arbetet är planerat inför nästa vecka och är ännu inte påbörjat.
+**Lösning:**
 
-## 10. Sammanfattning
+Efter PUT-anropet skickade jag en ny GET-förfrågan och kontrollerade att `highFrequency` hade ändrats från 100 till 94.
 
-Dagens arbete omfattade uppstart och planering, CRUD-testning av sparade mixar, kontroll av autentisering och CORS, genomgång av acceptanskriterier samt navigeringsförbättringar mellan MixerLab och Mixes.
+Resultatet bekräftade att uppdateringen hade sparats.
 
-Navigeringsändringarna genomfördes, testades och pushades till GitHub.
+### 4. Ny kunskap
 
-**Genomfört och verifierat:**
+- Fick ytterligare praktisk erfarenhet av att verifiera CRUD-funktioner genom REST API-anrop.
+- Fick erfarenhet av att kontrollera svarskoderna `201 Created`, `200 OK`, `204 No Content` och `401 Unauthorized`.
+- Fördjupade förståelsen för hur frontendens MixerLab hämtar och återställer sparade mixar från Java-backenden.
+- Fick ytterligare erfarenhet av att verifiera att uppdateringar verkligen sparas genom att läsa tillbaka informationen med GET.
+- Bekräftade hur JWT-autentisering påverkar direkta API-anrop från webbläsaren.
+- Fick ytterligare erfarenhet av att starta utvecklingsmiljön med Infisical och Docker Compose.
+- Fick erfarenhet av att gå igenom och verifiera acceptanskriterier i Trello.
 
-- CRUD-testning av sparade mixar.
-- Återställning av sparad mix i MixerLab.
-- Test av autentisering och CORS för berörda endpoints.
-- Navigering från MixerLab till Mixes.
-- Navigering från Mixes tillbaka till MixerLab.
-- Git commit och push till GitHub.
+### 5. Reflektion
 
-**Commit:** `6909b131c`
+Dagens arbete fokuserade framför allt på att verifiera att MixerLabs databasintegration fungerar från frontend till Java-backend.
 
-**Planerat inför nästa vecka:**
+Efter att ha startat utvecklingsmiljön kunde jag genomföra tester av samtliga grundläggande CRUD-funktioner. Jag kunde skapa en ny mix, hämta sparade mixar, uppdatera en befintlig mix och ta bort den igen.
 
-- Implementera hantering av sparade mixar direkt i MixerLab genom en modal enligt Johans designförslag.
+Det var särskilt viktigt att kontrollera att informationen återställdes korrekt när jag öppnade en sparad mix i MixerLab. Jag verifierade även att en uppdatering av EQ-inställningarna verkligen sparades genom att hämta mixen på nytt efter PUT-anropet.
+
+Jag testade också autentiseringen och CORS för användarendpointen. Att ett direktanrop till `/mixes` returnerade `401 Unauthorized` var förväntat eftersom anropet saknade JWT-token.
+
+Efter dagens tester kunde jag gå igenom acceptanskriterierna i Trello. Samtliga fem bedömdes vara uppfyllda, och de första fyra markerades som klara.
+
+Dagens arbete visar att de grundläggande funktionerna för att spara och hantera flera mixar fungerar i den nya lösningen.
+
+Nästa steg blir att fortsätta granska och testa användarflödet i MixerLab, bland annat navigeringen mellan MixerLab och listan över sparade mixar.
+
+### Arbetstid
+
+- 10:30–11:00 – Dokumentation och planering.
+- 11:00–12:00 – Uppstart av utvecklingsmiljön och inledande tester.
+- 12:00–13:00 – Lunch.
+- 13:00–16:30 – CRUD-testning, autentisering, CORS och genomgång av acceptanskriterier.
+- 16:30–17:00 – Dokumentation och avslutning.
+
+**Planerad arbetstid:** 10:30–17:00.  
+**Arbetstid exklusive lunch:** 5 timmar och 30 minuter.
+
+### Sammanfattning av dagen
+
+Arbetsdagen började klockan 10:30 eftersom jag försov mig och missade morgonens videomöte. Jag började med dokumentation och planering innan jag startade utvecklingsmiljön med Infisical och Docker Compose.
+
+Efter att ha kontrollerat att backend, databaser och frontend var igång fortsatte jag med att verifiera MixerLabs databasintegration.
+
+Jag genomförde tester av samtliga CRUD-funktioner. En ny mix skapades med POST och returnerade `201 Created`. Med GET kunde jag hämta de sparade mixarna och verifiera att informationen återställdes korrekt i MixerLab.
+
+Jag testade även uppdatering med PUT. EQ-värdet `highFrequency` ändrades från 100 till 94, och en efterföljande GET-förfrågan bekräftade att ändringen hade sparats.
+
+Därefter testade jag DELETE och fick `204 No Content`. Jag kontrollerade även att mixen hade försvunnit från frontendens lista.
+
+Jag verifierade dessutom användarendpointen `/api/users/me`, där både GET och OPTIONS fungerade med svarskoderna `200 OK`. Ett direktanrop till `/mixes` utan JWT returnerade `401 Unauthorized`, vilket var förväntat.
+
+Avslutningsvis gick jag igenom de fem acceptanskriterierna i Trello. Samtliga bedömdes vara uppfyllda och de första fyra markerades som klara.
+
+Dagens tester bekräftar att de grundläggande funktionerna för att skapa, hämta, uppdatera och ta bort sparade mixar fungerar.
+
+Nästa steg är att fortsätta verifiera användarflödet i MixerLab och undersöka navigeringen mellan MixerLab och sidan med sparade mixar.
 
 --

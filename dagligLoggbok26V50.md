@@ -1237,61 +1237,79 @@ Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsamman
 
 **Arbetsplats:** Chain Of Sounds
 
-## 1. Arbetsuppgifter
+## 1. Arbetstid
+
+| Tid         | Aktivitet                                                                                                            |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| 10:30–11:00 | Dokumentation och planering                                                                                          |
+| 11:00–12:00 | Uppstart av utvecklingsmiljön och inledande testning                                                                 |
+| 12:00–13:00 | Lunch                                                                                                                |
+| 13:00–16:30 | Fortsatt utvecklingsarbete, CRUD-testning, genomgång av acceptanskriterier och felsökning av navigeringen i MixerLab |
+| 16:30–17:00 | Dokumentation och sammanfattning av dagens arbete                                                                    |
+
+**Total arbetstid:** 6 timmar och 30 minuter.  
+**Lunch:** 1 timme.  
+**Arbetsdagens tidsomfattning:** 10:30–17:00.
+
+## 2. Arbetsuppgifter
 
 ### 10:30–11:00 – Dokumentation och planering
+
 - Startade arbetsdagen kl. 10:30.
+- Missade morgonens videomöte eftersom jag försov mig.
 - Gick igenom dagens planerade arbetsuppgifter och dokumenterade pågående arbete.
 
-### 11:00–12:00 – Uppstart och testning
+### 11:00–12:00 – Uppstart och inledande testning
+
 - Loggade in i Infisical.
 - Startade utvecklingsmiljön med Docker Compose.
 - Kontrollerade att relevanta containrar var igång och att databaserna var friska.
 - Startade frontend med `npm run dev`.
 - Kontrollerade att MixerLab laddades korrekt.
 
-### Fortsatt arbete – CRUD-testning av sparade mixar
+### 12:00–13:00 – Lunch
 
-Genomförde tester av MixerLabs funktioner för att hantera sparade mixar:
+### 13:00–16:30 – Utvecklingsarbete och testning
 
-- **POST `/mixes`:** Skapade en ny mix och fick status `201 Created`.
-- **GET `/mixes`:** Hämtade sparade mixar och kontrollerade att informationen returnerades korrekt.
-- **Öppna sparad mix:** Öppnade en sparad mix i MixerLab och verifierade att namn, backtrack, EQ-inställningar och spår återställdes.
-- **PUT `/mixes/4`:** Uppdaterade en mix och fick status `200 OK`. Kontrollerade att ändringen sparades.
-- **DELETE `/mixes/4`:** Raderade mixen och fick status `204 No Content`. Verifierade att den försvann från frontendens lista.
+**CRUD-testning av sparade mixar**
 
-### Testning av autentisering och API
+- POST `/mixes`: Skapade en ny mix och fick status `201 Created`.
+- GET `/mixes`: Hämtade sparade mixar och kontrollerade att informationen returnerades korrekt.
+- Öppnade en sparad mix i MixerLab och verifierade att namn, backtrack, EQ-inställningar och spår återställdes.
+- PUT `/mixes/4`: Uppdaterade en mix och fick status `200 OK`.
+- DELETE `/mixes/4`: Raderade mixen och fick status `204 No Content`.
+- Verifierade att den raderade mixen försvann från frontendens lista.
+
+**Testning av autentisering och API**
+
 - Testade direkt åtkomst till `/mixes` via webbläsarens adressfält och fick `401 Unauthorized`. Detta var förväntat eftersom anropet saknade JWT-token.
 - Testade `/api/users/me` och fick `200 OK`.
 - Kontrollerade OPTIONS-preflight och fick `200 OK`, vilket visade att CORS fungerade för den testade endpointen.
 
-### Genomgång av acceptanskriterier
-Gick igenom de fem acceptanskriterierna för MixerLabs databasbaserade mixhantering.
+**Genomgång av acceptanskriterier**
 
-1. Användaren kan spara flera mixar.
-2. Användaren kan spara mixar i MixerLab.
-3. Mixar sparas i databasen.
-4. Mixar finns kvar efter omladdning och när webbläsaren öppnas igen.
-5. MixerLabs funktioner fungerar tillsammans med den nya lösningen.
+- Gick igenom de fem acceptanskriterierna för MixerLabs databasbaserade mixhantering.
+- Bedömde kriterierna som uppfyllda.
+- Markerade kriterierna 1–4 som klara i Trello.
 
-Kriterierna bedömdes som uppfyllda och kriterierna 1–4 markerades som klara i Trello.
+**Felsökning av navigering mellan MixerLab och Mixes**
 
-### Fortsatt arbete – Navigering mellan MixerLab och Mixes
-
-Undersökte ett problem där länken **My saved mixes** syntes i MixerLab men inte gick att klicka på när webbläsarfönstret var större.
-
-- Granskade `App.tsx`, `layoutGroup.tsx`, `mixerLabRoutes.tsx` och `MixerLabLayout.tsx`.
-- Undersökte Header-komponenten och dess CSS.
-- Testade hur Headerns fasta positionering och Flexbox-layout påverkade länkens klickbarhet.
-- Konstaterade att problemet påverkades av webbläsarfönstrets storlek.
-- Beslutade att flytta länken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx`.
+- Undersökte varför länken `My saved mixes` inte gick att klicka på när webbläsarfönstret var stort.
+- Granskade Header-komponenten och dess CSS.
+- Flyttade länken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx`.
 - Lade till `Link` från `react-router-dom`.
-- Skapade en separat CSS-klass, `.navigation`, i `MixerLab.module.css` för länkens placering och utseende.
+- Skapade en separat CSS-klass, `.navigation`, i `MixerLab.module.css`.
 - Testade den nya placeringen och verifierade att länken fungerade även med ett större webbläsarfönster.
 
-**Resultat:** Navigeringen från MixerLab till Mixes fungerar efter flytten.
+**Resultat:** Navigeringsproblemet löstes.
 
-## 2. Tekniker och verktyg
+### 16:30–17:00 – Dokumentation
+
+- Dokumenterade dagens arbetsuppgifter.
+- Sammanfattade genomförda tester, problemlösning och resultat.
+- Uppdaterade den dagliga LIA-loggboken.
+
+## 3. Tekniker och verktyg
 
 - Java och Spring Boot
 - React och TypeScript
@@ -1300,12 +1318,12 @@ Undersökte ett problem där länken **My saved mixes** syntes i MixerLab men in
 - PostgreSQL
 - Docker och Docker Compose
 - Infisical
-- REST API och HTTP-metoderna GET, POST, PUT och DELETE
+- REST API
 - JWT-autentisering
 - CORS
 - Trello
 
-## 3. Problem och lösningar
+## 4. Problem och lösningar
 
 **Problem 1 – Direkt åtkomst till `/mixes` gav 401 Unauthorized**
 
@@ -1313,35 +1331,29 @@ Lösning: Kontrollerade att endpointen krävde autentisering. Resultatet var fö
 
 **Problem 2 – Navigeringslänken My saved mixes gick inte att klicka på**
 
-Lösning: Flyttade länken från sidkomponenten `src/pages/MixerLab.tsx` till själva MixerLab-komponenten `src/components/MixerLab/MixerLab.tsx`. Lade till en separat CSS-klass för placeringen.
+Lösning: Flyttade länken till MixerLab-komponenten och skapade en separat CSS-klass för placeringen.
 
 Resultat: Länken blev klickbar och navigeringen fungerade.
 
-## 4. Ny kunskap
+## 5. Ny kunskap
 
 - Fick mer erfarenhet av att testa CRUD-funktioner genom REST API.
 - Fördjupade förståelsen för hur frontend och backend samverkar vid hantering av sparade mixar.
-- Fick bättre förståelse för hur fasta element och Flexbox-layout kan påverka klickytor i en webbsida.
+- Fick bättre förståelse för hur fasta element och Flexbox-layout kan påverka klickytor.
 - Fick erfarenhet av att organisera navigering i React-komponenter och använda CSS Modules.
 
-## 5. Reflektion
+## 6. Reflektion
 
 Dagens arbete gav möjlighet att verifiera att hanteringen av sparade mixar fungerar genom hela flödet, från att skapa och hämta mixar till att uppdatera och radera dem.
 
 Jag fick även undersöka ett problem med navigeringen i MixerLab. Genom att flytta länken till den komponent där den hör hemma blev placeringen enklare att hantera och problemet löstes.
 
-## Sammanfattning av dagens arbete
+## 7. Sammanfattning
 
-- Utvecklingsmiljön startades och kontrollerades.
-- CRUD-funktionerna för sparade mixar testades.
-- Återställning av sparade mixar i MixerLab verifierades.
-- Autentisering och CORS kontrollerades.
-- Acceptanskriterierna för mixhanteringen gicks igenom.
-- Navigeringsproblemet mellan MixerLab och Mixes löstes genom att flytta länken till rätt komponent.
+Dagens arbete omfattade uppstart av utvecklingsmiljön, CRUD-testning av sparade mixar, kontroll av autentisering och CORS, genomgång av acceptanskriterier samt felsökning och korrigering av navigeringen mellan MixerLab och Mixes.
 
-## Status
+**Status – genomfört och verifierat:**
 
-**Genomfört och verifierat:**
 - Uppstart av utvecklingsmiljön.
 - CRUD-testning av sparade mixar.
 - Återställning av sparad mix i MixerLab.
@@ -1349,6 +1361,7 @@ Jag fick även undersöka ett problem med navigeringen i MixerLab. Genom att fly
 - Navigeringslänken My saved mixes fungerar efter flytten.
 
 **Inte verifierat i sin helhet:**
+
 - Att samtliga funktioner i MixerLab har testats separat efter förändringen.
 
 --

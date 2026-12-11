@@ -1174,7 +1174,7 @@ Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionalitete
 
 --
 
-# Fredag 11 december 2026
+# Fredag 11 december 2026 - Dagens planeringgen
 
 ## 1. Arbetsuppgifter
 
@@ -1230,5 +1230,104 @@ Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionalitete
 ## 3. Mål för dagen
 
 Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsammans med MixerLab och att acceptanskriterierna i Trello-kortet kan uppfyllas.
+
+--
+
+# Fredag 11 december 2026
+
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**10:30–11:00 – Dokumentation och planering**
+
+- Arbetsdagen påbörjades kl. 10:30 eftersom jag försov mig och missade morgonens videomöte.
+- Dokumenterade pågående arbete från föregående arbetsdag.
+- Gick igenom Trello-kortet om att ändra MixerLab så att mixar sparas i en databas i stället för i webbläsaren.
+- Planerade dagens arbete utifrån kortets acceptanskriterier.
+
+**11:00–12:00 – Uppstart och testning av MixerLab**
+
+- Loggade in i Infisical.
+- Startade Docker Compose via Infisical för att säkerställa att projektets miljövariabler och secrets laddades korrekt.
+- Kontrollerade att Java-backenden, Mixer API och båda PostgreSQL-databaserna startade.
+- Startade frontend med `npm run dev`.
+- Testade att skapa en ny mix via POST. API:et returnerade `201 Created`.
+- Hämtade sparade mixar via GET och kontrollerade att mixarnas namn, backtrack, EQ-inställningar och spår fanns med.
+- Öppnade en sparad mix i MixerLab och verifierade att inställningarna återställdes korrekt.
+
+**Fortsatt testning – UPDATE och DELETE**
+
+- Testade att uppdatera en befintlig mix via PUT `/mixes/4`. API:et returnerade `200 OK`.
+- Kontrollerade att ändrat EQ-värde sparades och fanns kvar när mixen hämtades igen.
+- Testade att ta bort mixen via DELETE `/mixes/4`. API:et returnerade `204 No Content`.
+- Verifierade via frontend att mixen försvann från listan.
+
+**Testning av datalagring och beständighet**
+
+- Testade att sparade mixar fanns kvar efter att sidan uppdaterades med F5.
+- Stängde och öppnade webbläsaren igen och verifierade att mixarna fortfarande fanns kvar.
+
+**Felsökning**
+
+- Undersökte ett `401 Unauthorized`-svar som uppstod när `/mixes` öppnades direkt via webbläsarens adressfält.
+- Konstaterade att anropet saknade JWT-token eftersom det inte gjordes via frontendens API-klient.
+- Kontrollerade även `GET /api/users/me`, som returnerade `200 OK`.
+- Bedömningen blev att 401-felet var förväntat beteende för en skyddad endpoint utan autentisering.
+
+**Genomgång av Trello-kortets acceptanskriterier**
+Samtliga fem acceptanskriterier har gåtts igenom och verifierats:
+
+1. Användaren kan spara flera mixar.
+2. Användaren kan spara mixar i MixerLab.
+3. Mixarna sparas i en databas.
+4. Mixarna finns kvar efter refresh och när webbläsaren stängs och öppnas igen.
+5. Alla funktioner på MixerLab är anpassade till förändringen.
+
+### 2. Tekniker och verktyg
+
+- React
+- TypeScript
+- Vite
+- Java och Spring Boot
+- REST API
+- PostgreSQL
+- Docker och Docker Compose
+- Infisical CLI
+- JWT-autentisering
+- HTTP-metoderna GET, POST, PUT och DELETE
+- CORS
+- Chrome Developer Tools – Network
+- Git och GitHub
+
+### 3. Problem och lösningar
+
+**401 Unauthorized vid direkt anrop till `/mixes`**
+
+- Problem: Fick HTTP 401 när `/mixes` öppnades direkt i webbläsarens adressfält.
+- Orsak: Anropet saknade JWT-token.
+- Lösning: Kontrollerade autentiseringen via frontend och konstaterade att felet inte berodde på CRUD-implementationen.
+
+### 4. Ny kunskap
+
+- Fördjupad förståelse för hur JWT-token skickas med API-anrop från frontend.
+- Förståelse för varför skyddade endpoints returnerar 401 när autentisering saknas.
+- Fördjupad förståelse för hur GET, POST, PUT och DELETE används tillsammans i en CRUD-implementation.
+- Förståelse för hur man verifierar att data finns kvar efter siduppdatering och omstart av webbläsaren.
+
+### 5. Reflektion
+
+Dagens testning visar att funktionaliteten för att spara och hantera MixerLab-mixar via databasen fungerar enligt de fem acceptanskriterierna i Trello-kortet.
+
+Hela CRUD-flödet har testats och verifierats. Även att mixarnas inställningar återställs korrekt och att sparade mixar finns kvar efter att webbläsaren stängts och öppnats igen har kontrollerats.
+
+### Sammanfattning av dagens arbete
+
+- Samtliga fem acceptanskriterier har verifierats.
+- CREATE, READ, UPDATE och DELETE har testats.
+- Databaspersisteringen har verifierats genom att mixarna finns kvar efter refresh och omstart av webbläsaren.
+- Ett förväntat 401-fel vid direkt anrop utan JWT har undersökts och förklarats.
+
+**Status:** Funktionaliteten för databaslagrade MixerLab-mixar är verifierad utifrån dagens tester.
 
 --

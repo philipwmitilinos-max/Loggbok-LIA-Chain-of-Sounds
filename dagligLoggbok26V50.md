@@ -1174,135 +1174,90 @@ Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionalitete
 
 --
 
-# Fredag 11 december 2026 - Dagens planeringgen
-
-## 1. Arbetsuppgifter
-
-### 10:30–11:00 – Dokumentation och planering
-
-- Dokumentera pågående arbete från föregående arbetsdag.
-- Gå igenom Trello-kortet: Ändra så att mixes i MixerLab sparas i en databas i stället för i webbläsaren.
-- Gå igenom acceptanskriterierna och planera dagens arbete.
-- Morgonens videomöte missades eftersom jag försov mig. Arbetsdagen påbörjades kl. 10:30.
-
-### 11:00–12:00 – Genomgång av implementationen
-
-- Gå igenom den befintliga implementationen för sparade mixar.
-- Kontrollera hur MixerLab hämtar och laddar in sparade mixar.
-- Kontrollera att mixens inställningar överförs korrekt mellan databasen och MixerLab.
-- Identifiera eventuella funktioner som fortfarande behöver anpassas.
-
-### 12:00–13:00 – Lunch
-
-### 13:00–16:30 – Testning och verifiering
-
-- Testa att användaren kan spara flera mixar med olika namn.
-- Kontrollera att mixarnas inställningar sparas i databasen.
-- Testa att sparade mixar finns kvar efter att sidan uppdateras.
-- Testa att öppna en sparad mix och kontrollera att backtrack, spår, equalizer och volymer återställs korrekt.
-- Testa att redigera och uppdatera en befintlig mix.
-- Kontrollera att borttagning av en mix fungerar.
-- Kontrollera att övriga funktioner i MixerLab fungerar efter förändringen.
-- Dokumentera eventuella problem och lösningar.
-
-### 16:30–17:00 – Dokumentation och veckosammanställning
-
-- Dokumentera dagens arbete och testresultat.
-- Sammanställa veckans arbete i den veckovisa loggboken.
-- Sammanfatta vad som har genomförts och vad som återstår.
-- Förbereda arbetsuppgifter inför nästa vecka.
-
-## 2. Tekniker och verktyg
-
-- React
-- TypeScript
-- Vite
-- Java och Spring Boot
-- REST API
-- PostgreSQL
-- Docker
-- Infisical
-- Git och GitHub
-- IntelliJ IDEA
-- Visual Studio Code
-- Webbläsarens Developer Tools
-
-## 3. Mål för dagen
-
-Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsammans med MixerLab och att acceptanskriterierna i Trello-kortet kan uppfyllas.
-
---
-
 # Fredag 11 december 2026
 
 **Arbetsplats:** Chain Of Sounds
 
 ## 1. Arbetstid
 
-| Tid | Aktivitet |
-|---|---|
-| 10:30–11:00 | Dokumentation och planering |
-| 11:00–12:00 | Uppstart av utvecklingsmiljön och inledande testning |
-| 12:00–13:00 | Lunch |
-| 13:00–16:30 | CRUD-testning, genomgång av acceptanskriterier, felsökning och navigeringsförbättringar |
-| 16:30–17:00 | Dokumentation och sammanfattning |
+| Tid         | Aktivitet                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| 10:30–11:00 | Dokumentation av pågående arbete och planering                                           |
+| 11:00–12:00 | CRUD-testning av sparade mixar i frontend                                                |
+| 12:00–12:30 | Lunch                                                                                    |
+| 12:30–16:15 | Undersökning och förbättring av navigeringen mellan MixerLab och Mixes samt Git-arbete   |
+| 16:15–17:00 | Dokumentation av dagens arbete, veckosammanställning och förberedelser inför nästa vecka |
 
-**Total arbetstid:** 6 timmar och 30 minuter.  
-**Lunch:** 1 timme.  
+**Total arbetstid:** 6 timmar.  
+**Lunch:** 30 minuter.  
 **Arbetsdagens tidsomfattning:** 10:30–17:00.
 
 ## 2. Genomförda arbetsuppgifter
 
 ### 10:30–11:00 – Dokumentation och planering
+
 - Startade arbetsdagen kl. 10:30.
 - Missade morgonens videomöte eftersom jag försov mig.
-- Gick igenom dagens planerade arbetsuppgifter.
+- Dokumenterade pågående arbete från föregående arbetsdag.
+- Gick igenom Trello-kortet om att ändra så att mixar i MixerLab sparas i en databas i stället för i webbläsaren.
+- Gick igenom acceptanskriterierna och planerade dagens arbete.
 
-### 11:00–12:00 – Uppstart och testning
-- Loggade in i Infisical.
-- Startade utvecklingsmiljön med Docker Compose.
-- Kontrollerade att relevanta containrar och databaser var igång.
-- Startade frontend med `npm run dev`.
-- Kontrollerade att MixerLab laddades korrekt.
+### 11:00–12:00 – CRUD-testning i frontend
 
-### 12:00–13:00 – Lunch
+Testade CRUD-funktionerna i MixerLab och Mixes via frontend på `http://localhost:5173`.
 
-### 13:00–16:30 – CRUD-testning och utvecklingsarbete
+**CREATE – POST**
 
-**CRUD-testning av sparade mixar**
-- POST `/mixes`: Skapade en ny mix och fick status `201 Created`.
-- GET `/mixes`: Hämtade sparade mixar och kontrollerade att informationen returnerades korrekt.
-- Öppnade en sparad mix i MixerLab och verifierade att namn, backtrack, EQ-inställningar och spår återställdes.
-- PUT `/mixes/4`: Uppdaterade en mix och fick status `200 OK`.
-- DELETE `/mixes/4`: Raderade mixen och fick status `204 No Content`.
-- Verifierade att den raderade mixen försvann från frontendens lista.
+- Skapade en ny mix med POST `/mixes`.
+- Fick status `201 Created`.
+- Kontrollerade att den nya mixen skapades.
 
-**Testning av autentisering och API**
-- Testade direkt åtkomst till `/mixes` via webbläsarens adressfält och fick `401 Unauthorized`. Detta var förväntat eftersom anropet saknade JWT-token.
-- Testade `/api/users/me` och fick `200 OK`.
-- Kontrollerade OPTIONS-preflight och fick `200 OK`.
+**READ – GET**
 
-**Genomgång av acceptanskriterier**
-- Gick igenom de fem acceptanskriterierna för MixerLabs databasbaserade mixhantering.
-- Bedömde kriterierna som uppfyllda.
-- Markerade kriterierna 1–4 som klara i Trello.
+- Hämtade sparade mixar med GET `/mixes`.
+- Kontrollerade att flera sparade mixar returnerades korrekt.
+- Öppnade en sparad mix i MixerLab.
+- Verifierade att namn, backtrack, EQ-inställningar och spår återställdes.
 
-**Felsökning av navigering mellan MixerLab och Mixes**
-- Undersökte varför länken `My saved mixes` inte gick att klicka på när webbläsarfönstret var stort.
-- Granskade Header-komponenten och dess CSS.
-- Flyttade länken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx`.
+**UPDATE – PUT**
+
+- Uppdaterade en befintlig mix med PUT `/mixes/4`.
+- Fick status `200 OK`.
+- Testade att ändra `highFrequency` från 100 till 94.
+- Kontrollerade att det nya värdet sparades.
+
+**DELETE – DELETE**
+
+- Raderade mixen med DELETE `/mixes/4`.
+- Fick status `204 No Content`.
+- Verifierade att mixen försvann från frontendens lista.
+
+### 12:00–12:30 – Lunch
+
+### 12:30–16:15 – Undersökning och förbättring av navigeringen mellan MixerLab och Mixes
+
+Undersökte ett problem där länken `My saved mixes` syntes i MixerLab men inte gick att klicka på när webbläsarfönstret var större.
+
+**Navigering från MixerLab till Mixes**
+
+- Granskade `App.tsx`, `layoutGroup.tsx`, `mixerLabRoutes.tsx` och `MixerLabLayout.tsx`.
+- Undersökte Header-komponenten och dess CSS.
+- Testade hur Headerns fasta positionering och Flexbox-layout påverkade länkens klickbarhet.
+- Flyttade navigeringslänken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx`.
 - Lade till `Link` från `react-router-dom`.
 - Skapade en separat CSS-klass, `.navigation`, i `MixerLab.module.css`.
-- Verifierade att länken fungerade även med ett större webbläsarfönster.
+- Verifierade att länken fungerade även när webbläsarfönstret var stort.
 
 **Navigering från Mixes tillbaka till MixerLab**
+
 - Lade till en separat navigeringslänk i `src/pages/Mixes.tsx`.
 - Länken använder React Routers `Link` för att navigera tillbaka till `/mixer-lab`.
 - Lade till CSS-styling i `src/pages/Mixes.css` med klassen `.mixes-page-navigation`.
-- Behöll den befintliga `onEdit`-funktionen för att öppna en vald mix med dess information.
+- Behöll den befintliga `onEdit`-funktionen för att öppna en vald mix och skicka med dess information till MixerLab.
 
 **Git och GitHub**
-- Kontrollerade ändrade filer med Git.
+
+- Kontrollerade ändrade filer med `git status` och `git diff`.
 - Valde ut fem filer som hörde till navigeringsförbättringarna.
 - Uteslöt `public/sitemap.xml` och två databasbackuper från commiten.
 - Genomförde commit:
@@ -1312,10 +1267,36 @@ Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsamman
 - Pushade ändringarna till GitHub på branchen `feature/mixerlab-database-persistence-java`.
 - Pushen genomfördes framgångsrikt.
 
-## 3. Tekniker och verktyg
+### 16:15–17:00 – Dokumentation och förberedelser
+
+- Dokumenterade dagens arbetsuppgifter och testresultat.
+- Dokumenterade navigeringsförbättringarna och Git-commiten.
+- Sammanställde anteckningar om veckans arbete.
+- Förberedde kommande arbetsuppgifter inför nästa vecka.
+
+## 3. Testning av autentisering och API
+
+- Testade direkt åtkomst till `/mixes` via webbläsarens adressfält och fick `401 Unauthorized`. Detta var förväntat eftersom anropet saknade JWT-token.
+- Testade `/api/users/me` och fick `200 OK`.
+- Kontrollerade OPTIONS-preflight och fick `200 OK`, vilket visade att CORS fungerade för den testade endpointen.
+
+## 4. Genomgång av acceptanskriterier
+
+Gick igenom de fem acceptanskriterierna för MixerLabs databasbaserade mixhantering.
+
+1. Användaren kan spara flera mixar.
+2. Användaren kan spara mixar i MixerLab.
+3. Mixar sparas i databasen.
+4. Mixar finns kvar efter omladdning och när webbläsaren öppnas igen.
+5. MixerLabs funktioner fungerar tillsammans med den nya lösningen.
+
+Kriterierna bedömdes som uppfyllda och kriterierna 1–4 markerades som klara i Trello.
+
+## 5. Tekniker och verktyg
 
 - Java och Spring Boot
 - React och TypeScript
+- Vite
 - React Router
 - CSS och CSS Modules
 - PostgreSQL
@@ -1326,8 +1307,9 @@ Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsamman
 - CORS
 - Git och GitHub
 - Trello
+- Webbläsarens Developer Tools
 
-## 4. Problem och lösningar
+## 6. Problem och lösningar
 
 **Problem 1 – Direkt åtkomst till `/mixes` gav 401 Unauthorized**
 
@@ -1335,31 +1317,39 @@ Lösning: Kontrollerade att endpointen krävde autentisering. Resultatet var fö
 
 **Problem 2 – Navigeringslänken My saved mixes gick inte att klicka på**
 
-Lösning: Flyttade länken till MixerLab-komponenten och skapade en separat CSS-klass för placeringen.
+Lösning: Undersökte Header-komponenten och dess CSS. Flyttade därefter länken från `src/pages/MixerLab.tsx` till `src/components/MixerLab/MixerLab.tsx` och skapade en separat CSS-klass för placeringen.
 
-Resultat: Länken blev klickbar och navigeringen fungerade.
+Resultat: Länken blev klickbar och fungerade även med ett större webbläsarfönster.
 
-## 5. Ny kunskap
+**Problem 3 – Navigering tillbaka från Mixes till MixerLab**
+
+Lösning: Lade till en separat navigeringslänk i `src/pages/Mixes.tsx` och kompletterade med CSS-styling i `Mixes.css`.
+
+Resultat: Användaren kan navigera mellan sidorna utan att behöva använda redigeringsfunktionen `onEdit`.
+
+## 7. Ny kunskap
 
 - Fick mer erfarenhet av att testa CRUD-funktioner genom REST API.
 - Fördjupade förståelsen för hur frontend och backend samverkar vid hantering av sparade mixar.
 - Fick bättre förståelse för hur fasta element och Flexbox-layout kan påverka klickytor.
 - Fick erfarenhet av att organisera navigering i React-komponenter och använda CSS Modules.
-- Fick ytterligare erfarenhet av att välja ut och committa specifika filer med Git.
+- Fick ytterligare erfarenhet av att välja ut specifika filer för Git-commit och push.
 
-## 6. Reflektion
+## 8. Reflektion
 
-Dagens arbete gav möjlighet att verifiera att hanteringen av sparade mixar fungerar genom hela flödet, från att skapa och hämta mixar till att uppdatera och radera dem.
+Dagens arbete gav möjlighet att verifiera att hanteringen av sparade mixar fungerar genom hela CRUD-flödet, från att skapa och hämta mixar till att uppdatera och radera dem.
 
-Jag arbetade även med navigeringen mellan MixerLab och Mixes. Genom att flytta navigeringslänkarna till rätt komponenter blev det enklare att hantera placering och navigering.
+Jag arbetade även med navigeringen mellan MixerLab och Mixes. Genom att flytta navigeringslänkarna till rätt komponenter blev placeringen enklare att hantera och navigeringsproblemet löstes.
 
 Ändringarna har dessutom committats och pushats till GitHub.
 
-## 7. Planerade uppgifter inför nästa vecka
+Under arbetet diskuterades även hur hanteringen av sparade mixar kan förbättras ytterligare. Målet är att användaren i framtiden ska kunna hantera sina mixar direkt i MixerLab genom en modal, utan att behöva lämna arbetsvyn.
 
-**Förbättra hanteringen av sparade mixar direkt i MixerLab.**
+## 9. Planerade uppgifter inför nästa vecka
 
-Utifrån en designbild som Johan tagit fram ska vi undersöka och påbörja en lösning där användaren kan hantera sparade mixar utan att lämna `/mixer-lab`.
+### Hantera sparade mixar direkt i MixerLab
+
+Utifrån en designbild som Johan har tagit fram ska vi undersöka och påbörja en lösning där användaren kan hantera sparade mixar direkt i `/mixer-lab`.
 
 Den planerade lösningen innebär:
 
@@ -1373,20 +1363,25 @@ Den planerade lösningen innebär:
 
 Arbetet är planerat inför nästa vecka och är ännu inte påbörjat.
 
-## 8. Sammanfattning
+## 10. Sammanfattning
 
-Dagens arbete omfattade uppstart av utvecklingsmiljön, CRUD-testning av sparade mixar, kontroll av autentisering och CORS, genomgång av acceptanskriterier samt navigeringsförbättringar mellan MixerLab och Mixes.
+Dagens arbete omfattade uppstart och planering, CRUD-testning av sparade mixar, kontroll av autentisering och CORS, genomgång av acceptanskriterier samt navigeringsförbättringar mellan MixerLab och Mixes.
 
 Navigeringsändringarna genomfördes, testades och pushades till GitHub.
 
-**Status – genomfört och verifierat:**
+**Genomfört och verifierat:**
+
 - CRUD-testning av sparade mixar.
 - Återställning av sparad mix i MixerLab.
 - Test av autentisering och CORS för berörda endpoints.
-- Navigering mellan MixerLab och Mixes.
+- Navigering från MixerLab till Mixes.
+- Navigering från Mixes tillbaka till MixerLab.
 - Git commit och push till GitHub.
 
+**Commit:** `6909b131c`
+
 **Planerat inför nästa vecka:**
+
 - Implementera hantering av sparade mixar direkt i MixerLab genom en modal enligt Johans designförslag.
 
 --

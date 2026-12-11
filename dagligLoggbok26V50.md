@@ -1173,3 +1173,62 @@ Dagens kodändringar registrerades i commit `6d53ff8c6` och pushades framgångsr
 Dagens huvudsakliga utvecklingsmål är därmed genomfört. CRUD-funktionaliteten för sparade MixerLab-mixar är implementerad och verifierad. Arbetet med att förbättra placeringen och användningen av funktionen för att hämta sparade mixar direkt i MixerLab återstår.
 
 --
+
+# Fredag 11 december 2026
+
+## 1. Arbetsuppgifter
+
+### 10:30–11:00 – Dokumentation och planering
+
+- Dokumentera pågående arbete från föregående arbetsdag.
+- Gå igenom Trello-kortet: Ändra så att mixes i MixerLab sparas i en databas i stället för i webbläsaren.
+- Gå igenom acceptanskriterierna och planera dagens arbete.
+- Morgonens videomöte missades eftersom jag försov mig. Arbetsdagen påbörjades kl. 10:30.
+
+### 11:00–12:00 – Genomgång av implementationen
+
+- Gå igenom den befintliga implementationen för sparade mixar.
+- Kontrollera hur MixerLab hämtar och laddar in sparade mixar.
+- Kontrollera att mixens inställningar överförs korrekt mellan databasen och MixerLab.
+- Identifiera eventuella funktioner som fortfarande behöver anpassas.
+
+### 12:00–13:00 – Lunch
+
+### 13:00–16:30 – Testning och verifiering
+
+- Testa att användaren kan spara flera mixar med olika namn.
+- Kontrollera att mixarnas inställningar sparas i databasen.
+- Testa att sparade mixar finns kvar efter att sidan uppdateras.
+- Testa att öppna en sparad mix och kontrollera att backtrack, spår, equalizer och volymer återställs korrekt.
+- Testa att redigera och uppdatera en befintlig mix.
+- Kontrollera att borttagning av en mix fungerar.
+- Kontrollera att övriga funktioner i MixerLab fungerar efter förändringen.
+- Dokumentera eventuella problem och lösningar.
+
+### 16:30–17:00 – Dokumentation och veckosammanställning
+
+- Dokumentera dagens arbete och testresultat.
+- Sammanställa veckans arbete i den veckovisa loggboken.
+- Sammanfatta vad som har genomförts och vad som återstår.
+- Förbereda arbetsuppgifter inför nästa vecka.
+
+## 2. Tekniker och verktyg
+
+- React
+- TypeScript
+- Vite
+- Java och Spring Boot
+- REST API
+- PostgreSQL
+- Docker
+- Infisical
+- Git och GitHub
+- IntelliJ IDEA
+- Visual Studio Code
+- Webbläsarens Developer Tools
+
+## 3. Mål för dagen
+
+Att verifiera att funktionaliteten för databaslagrade mixar fungerar tillsammans med MixerLab och att acceptanskriterierna i Trello-kortet kan uppfyllas.
+
+--

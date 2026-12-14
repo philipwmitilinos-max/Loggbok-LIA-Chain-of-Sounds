@@ -98,7 +98,7 @@ Fyra förslag på UI- och funktionsförbättringar i MixerLab har dokumenterats 
 
 ### 1. Arbetsuppgifter
 
-**09:30–10:20 – Videomöte**
+**09:30–10:20 – Videomöte**  
 Deltog i ett videomöte med Johan Hellberg (projektledare), Nikola Mirosavljevic och Sakarias Eriksson. Under mötet diskuterades det fortsatta arbetet med MixerLab och förbättringar som ska genomföras.
 
 Johan presenterade följande förslag:
@@ -108,20 +108,23 @@ Johan presenterade följande förslag:
 - Säkerställa att feature-branchen innehåller de senaste ändringarna från `dev`, utan att befintlig funktionalitet försvinner. Särskilt viktigt är att funktionen ”Record track” finns kvar.
 - Ändra bakgrunden bakom modalen ”Save Mix” så att den stämmer bättre överens med övriga modaler, exempelvis ”Add track”.
 
-**10:20–10:50 – Återställning av feature-branch**
+**10:20–10:50 – Återställning av feature-branch**  
 Arbetade med att återställa feature-branchen `feature/mixerlab-database-persistence-java` efter att tidigare ändringar hade återställts genom en merge och revert i `dev`.
 
 Undersökte Git-historiken och jämförde brancherna för att säkerställa att arbetet med databaslagring av MixerLab-mixar fanns kvar.
 
-Genomförde en återställning av ändringarna och skapade commit:
+Genomförde en återställning av ändringarna och skapade commit:  
 `54a4b2897 Restore MixerLab database persistence after revert`
 
 Ändringarna pushades till remote-branchen. Därefter återställdes lokala filer och databasbackuper från en Git-stash. Stashen behölls som extra säkerhetskopia.
 
-**10:50–12:00 – Dokumentation och planering**
+**10:50–12:00 – Dokumentation och planering**  
 Dokumenterade det pågående arbetet och gick igenom vad som behövde göras efter mötet.
 
-**Efter lunch – Fortsatt utveckling av MixerLab**
+**12:00–12:30 – Lunch**
+
+**12:30–16:50 – Vidareutveckling och testning av MixerLab**
+
 Arbetade vidare med Johans förslag om att flytta och byta namn på knappen för sparade mixar.
 
 - Flyttade funktionen till den nedre knappraden i MixerLab.
@@ -129,22 +132,26 @@ Arbetade vidare med Johans förslag om att flytta och byta namn på knappen för
 - Kopplade knappen till en modal som visar användarens sparade mixar.
 - Använde `useSavedMixes` för att hämta sparade mixar från backend.
 - Använde `SavedMixesList` för att visa mixarna och hantera bland annat borttagning och val av mix.
-- Lade till funktionalitet för att ladda om listan när modalen öppnas.
+- Lade till funktionalitet för att hämta listan på nytt när modalen öppnas.
 - Rensade bort en felaktig import från `SavedMixesList.tsx` och korrigerade ett stavfel i en CSS-klass.
 
 Körde därefter `npm run build` i frontend. Bygget genomfördes utan kompileringsfel. Vite visade en varning om att vissa byggda filer är större än 500 kB.
 
 Testade funktionen ”Load mixes” och bekräftade att den fungerar.
 
-Ändringarna committades och pushades:
+Ändringarna committades och pushades:  
 `b7ce3d327 Add Load Mixes modal to MixerLab`
 
 **Undersökning av Record track**
+
 Undersökte varför knappen ”Record track” saknades i feature-branchen.
 
 Genom att jämföra `MixerLab.tsx` mellan `dev` och feature-branchen upptäcktes att feature-versionen saknade kopplingen till inspelningsfunktionen. Det saknades även import, state och rendering för `RecordingModal`.
 
 Funktionen är därför ännu inte återställd. Arbetet med att återställa inspelningsfunktionen fortsätter nästa arbetsdag.
+
+**16:50–17:00 – Dokumentation och förberedelser**  
+Dokumenterade dagens arbete och förberedde inför nästa arbetsdag.
 
 ### 2. Tekniker och verktyg
 
@@ -157,15 +164,15 @@ Funktionen är därför ännu inte återställd. Arbetet med att återställa in
 
 ### 3. Problem och lösningar
 
-**Problem: Tidigare ändringar hade återställts i dev**
+**Problem: Tidigare ändringar hade återställts i dev**  
 Efter en revert i `dev` behövde jag säkerställa att mitt arbete med databaslagring inte gick förlorat.
 
 **Lösning:** Undersökte Git-historiken och återställde ändringarna i feature-branchen. Kontrollerade att de 34 berörda filerna fanns kvar och pushade återställningen.
 
-**Problem: Record track saknades i feature-branchen**
+**Problem: Record track saknades i feature-branchen**  
 Vid jämförelse med `dev` upptäcktes att kopplingen till inspelningsfunktionen saknades i `MixerLab.tsx`.
 
-**Lösning:** Identifierade vilka delar som behöver återställas: importen av `RecordingModal`, state för att öppna modalen, själva modalens rendering och kopplingen till `LowerButtonsBar` och `MobileLayout`. Detta arbete är påbörjat genom undersökning men ännu inte genomfört.
+**Lösning:** Identifierade vilka delar som behöver återställas: importen av `RecordingModal`, state för att öppna modalen, själva modalens rendering och kopplingen till `LowerButtonsBar` och `MobileLayout`. Detta arbete är ännu inte genomfört.
 
 ### 4. Ny kunskap
 
@@ -188,11 +195,14 @@ Undersökningen av ”Record track” visade att det inte räcker att knappen fi
 
 ### Arbetstid
 
-- 09:30–10:20 – Videomöte.
-- 10:20–10:50 – Återställning av feature-branch.
-- 10:50–12:00 – Dokumentation och planering.
-- 12:00–13:00 – Lunch.
-- Efter lunch – Vidareutveckling och testning av MixerLab.
+- 09:30–10:20 – Videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson.
+- 10:20–10:50 – Återställning av feature-branch efter merge av `dev`.
+- 10:50–12:00 – Dokumentation av pågående arbete och planering av dagen.
+- 12:00–12:30 – Lunch.
+- 12:30–16:50 – Vidareutveckling och testning av MixerLab.
+- 16:50–17:00 – Dokumentation av dagens arbete och förberedelser inför morgondagen.
+
+**Total arbetstid:** 7 timmar och 30 minuter (exklusive lunch).
 
 ### Sammanfattning av dagen
 

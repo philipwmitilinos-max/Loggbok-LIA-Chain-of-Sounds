@@ -13,6 +13,13 @@ Deltog i ett videomöte tillsammans med:
 - Nikola Mirosavljevic
 - Sakarias Eriksson
 
+Under mötet presenterade Johan förslag på förändringar i MixerLab:
+
+1. Flytta knappen **My saved mixes** från det övre högra hörnet till den nedre delen av MixerLab, tillsammans med övriga kontrollknappar.
+2. Byta namn på knappen från **My saved mixes** till **Load mixes**.
+3. Hämta de senaste ändringarna från `dev` och integrera dem i feature-branchen. Säkerställa att befintlig funktionalitet inte försvinner, särskilt funktionen **Record track**.
+4. Anpassa bakgrunden för modalen med sparade mixar så att den matchar bakgrunden för **Add Track**. Den nuvarande bakgrunden upplevs som för mörk.
+
 **10:20–10:50 – Återställning av Git-branch**
 
 Arbetade med att återställa min branch `feature/mixerlab-database-persistence-java` efter att ha mergat in `dev`.
@@ -32,12 +39,17 @@ Dokumenterade det pågående arbetet och gick igenom dagens situation efter Git-
 
 Ingen färdig planering för resten av arbetsdagen har ännu gjorts.
 
+**12:00–13:00 – Lunch**
+
+Planerad lunch.
+
 ### 2. Tekniker och verktyg
 
 - Git och GitHub
 - Git revert
 - Git stash
 - Git status och Git log
+- React och TypeScript (planerade UI-ändringar)
 - Dokumentation av pågående utvecklingsarbete
 
 ### 3. Problem och lösningar
@@ -56,7 +68,9 @@ Fick ytterligare erfarenhet av att hantera revert av merge-commits i Git, använ
 
 Förmiddagen blev mer stressig än planerat på grund av problemen med mergen. Arbetet krävde felsökning och försiktighet för att säkerställa att tidigare utveckling, lokala ändringar och databasbackuper inte gick förlorade.
 
-Återställningen är nu genomförd och pushad till GitHub. Jag behöver nu skapa en tydligare planering för resten av arbetsdagen.
+Återställningen är nu genomförd och pushad till GitHub.
+
+Mötet resulterade också i flera förslag på förbättringar av MixerLab. Dessa behöver tas med i planeringen av det fortsatta arbetet.
 
 ### Arbetstid
 
@@ -71,6 +85,8 @@ Förmiddagen ägnades åt ett videomöte, återställning av feature-branchen ef
 
 MixerLab-funktionaliteten från PR #265 har återställts och pushats till GitHub genom commit `54a4b2897`. Tidigare lokala ändringar och databasbackuper har bevarats.
 
-**Status:** Arbetet med Git-återställningen är genomfört. Planeringen för resterande arbetsdag återstår.
+Fyra förslag på UI- och funktionsförbättringar i MixerLab har dokumenterats inför fortsatt planering.
+
+**Status:** Git-återställningen är genomförd. Johans förslag är dokumenterade men ännu inte genomförda.
 
 --

@@ -48,36 +48,51 @@ Fortsatte med Johans förslag om att flytta och byta namn på knappen för spara
 
 Genomförde följande ändringar:
 
-- Flyttade knappen från det övre högra hörnet till den nedre knappraden i MixerLab.
-- Ändrade knapptexten från **My saved mixes** till **Load mixes**.
-- Kopplade knappen till en modal som visar användarens sparade mixar.
-- Använde `useSavedMixes` för att hämta sparade mixar från backend.
-- Använde `SavedMixesList` för att visa mixarna och hantera borttagning och val av mix.
-- Lade till funktionalitet för att hämta listan på nytt när modalen öppnas.
-- Tog bort en felaktig import från `SavedMixesList.tsx` och korrigerade ett stavfel i en CSS-klass.
+Flyttade knappen från det övre högra hörnet till den nedre knappraden i MixerLab.
 
-Körde därefter `npm run build` i frontend. Bygget genomfördes utan kompileringsfel. Vite visade en varning om att vissa byggda filer är större än 500 kB.
+Ändrade knapptexten från My saved mixes till Load mixes.
 
-Testade funktionen **Load mixes** och bekräftade att den fungerar.
+Kopplade knappen till en modal som visar användarens sparade mixar.
+
+Använde useSavedMixes för att hämta sparade mixar från backend.
+
+Använde SavedMixesList för att visa mixarna och hantera bland annat borttagning och val av mix.
+
+Lade till funktionalitet för att hämta listan på nytt när modalen öppnas.
+
+Tog bort en felaktig import från SavedMixesList.tsx och korrigerade ett stavfel i en CSS-klass.
+
+Genomförda kontroller och tester:
+
+Körningen av npm run build slutfördes utan kompileringsfel.
+
+Vite visade en varning om att vissa byggda filer är större än 500 kB. Det påverkade inte att bygget kunde slutföras.
+
+Öppnade och testade Load mixes i MixerLab. Funktionen fungerade och modalen kunde användas för att visa sparade mixar.
+
+Testade däremot inte hela flödet för att ladda in en vald mix i MixerLab, eftersom det inte gick att genomföra testet med den aktuella medlemsåtkomsten.
 
 Ändringarna committades och pushades till GitHub:
 
-`b7ce3d327 Add Load Mixes modal to MixerLab`
+b7ce3d327 Add Load Mixes modal to MixerLab
 
-**Undersökning av Record track**
+Undersökning av Record track
 
-Fortsatte undersöka varför funktionen **Record track** saknades i feature-branchen.
+Fortsatte undersöka varför funktionen Record track saknades i feature-branchen.
 
-Genom att jämföra `MixerLab.tsx` mellan `dev` och feature-branchen upptäcktes att feature-versionen saknade flera delar av inspelningsfunktionaliteten:
+Genom att jämföra MixerLab.tsx mellan dev och feature-branchen upptäcktes att feature-versionen saknade flera delar av inspelningsfunktionaliteten:
 
-- Importen av `RecordingModal`.
-- State för att öppna och stänga inspelningsmodalen.
-- Rendering av `RecordingModal`.
-- Kopplingen till `LowerButtonsBar` och `MobileLayout` genom `onRecord`.
+Importen av RecordingModal.
 
-Orsaken till att knappen inte visas är att `onRecord` inte skickas vidare till komponenterna i feature-versionen.
+State för att öppna och stänga inspelningsmodalen.
 
-Återställningen av inspelningsfunktionen är ännu inte genomförd. Arbetet fortsätter nästa arbetsdag.
+Rendering av RecordingModal.
+
+Kopplingen till LowerButtonsBar och MobileLayout genom onRecord.
+
+Orsaken till att knappen inte visas är att onRecord inte skickas vidare till komponenterna i feature-versionen.
+
+Detta var en kodjämförelse och undersökning. Inspelningsfunktionen återställdes eller testades inte under dagen. Arbetet fortsätter nästa arbetsdag.
 
 **16:50–17:00 – Dokumentation och förberedelser**
 

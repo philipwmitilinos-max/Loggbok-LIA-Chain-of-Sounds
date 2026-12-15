@@ -177,204 +177,158 @@ Vid undersökningen av **Record track** upptäcktes att flera delar av inspelnin
 
 # Daglig loggbok – LIA
 
-**Datum:** Tisdag 15 december 2026  
+**Datum:** 15 december 2026  
+**Veckodag:** Tisdag  
 **Arbetsplats:** Chain Of Sounds
 
 ### 1. Arbetsuppgifter
 
-**09:30–10:05 – Videomöte**
+**09:30–10:05 – Videomöte och avstämning**
 
-Deltagare:
+Deltog i ett videomöte tillsammans med Johan Hellberg (projektledare), Nikola Mirosavljevic och Sakarias Eriksson.
 
-- Johan Hellberg (projektledare)
-- Nikola Mirosavljevic
-- Sakarias Eriksson
+Under mötet tog jag upp frågan om behörighet för att kunna testa betalningsflödet från frontend.
 
-Under mötet tog jag upp problemet med behörighet vid testning av frontendens funktioner.
-
-Johan föreslog att jag skulle använda ett testkort för att genomföra betalningstester:
-
-- Kortnummer: `4242 4242 4242 4242`
-- Utgångsdatum: `12/34`
-- CVC: `111`
+- Johan föreslog att jag skulle använda Stripes testkort för att genomföra tester.
+- Testkortet som diskuterades var `4242 4242 4242 4242`.
+- Utgångsdatum: `12/34`.
+- CVC: `111`.
 
 **10:05–10:40 – Dokumentation och planering**
 
-Dokumenterade pågående arbete och planerade dagens arbetsuppgifter.
+- Dokumenterade informationen från mötet.
+- Gick igenom pågående arbetsuppgifter och planerade det fortsatta arbetet med MixerLab.
+- Förberedde arbetet med utvecklingsmiljön.
 
 **10:40–12:00 – Docker och Infisical**
 
-Fortsatte arbetet med att få utvecklingsmiljön att fungera lokalt.
+Fortsatte arbetet med att få igång den lokala utvecklingsmiljön med Docker och Infisical.
 
-- Arbetade med att starta Docker och säkerställa att Infisical kunde injicera projektets miljövariabler.
-- Återautentiserade Infisical efter att den tidigare sessionen hade blivit ogiltig.
-- Undersökte ett portkonfliktproblem på port 3000.
-- Identifierade att Grafana använde porten och stoppade Grafana-tjänsten tillfälligt.
+- Förnyade inloggningen till Infisical efter att den tidigare sessionen hade returnerat ett 401-fel.
+- Kontrollerade att rätt Infisical-profil var aktiv.
+- Verifierade att `IDENTITY_AUDIENCE` fanns bland projektets secrets utan att visa själva värdet.
+- Startade Docker Compose från projektroten `core-platform`.
+- Upptäckte att Windows-tjänsten Grafana använde port 3000.
+- Stoppade Grafana-tjänsten tillfälligt för att frigöra porten.
+- Startade tjänsterna i Docker Compose.
+- Upptäckte därefter att frontend saknade miljövariabeln `VITE_IDENTITY_AUDIENCE`.
+- Byggde om frontend-imagen med Infisical och startade om frontend-containern.
+- Kontrollerade frontend i webbläsaren och verifierade att felet hade försvunnit.
 
 **12:00–13:00 – Lunch**
 
-**13:00–pågående – Felsökning av frontend och Docker**
+**13:00–16:30 – Fortsatt arbete med MixerLab**
 
-Fortsatte felsökningen av frontendens miljövariabler.
+Fortsatte med de UI-ändringar som diskuterats och planerats för MixerLab.
 
-- Startade projektets Docker-containrar från projektroten.
-- Kontrollerade att Infisical injicerade 56 secrets.
-- Undersökte felet `Missing VITE_IDENTITY_AUDIENCE` i frontend.
-- Byggde om frontend-imagen med Docker.
-- Återskapade frontend-containern.
-- Testade frontend i webbläsaren och bekräftade att felet var löst.
+- Tog bort länken `My saved mixes` från den övre placeringen i MixerLab.
+- Upptäckte att knappen `Load mixes` saknades i mobilvyn.
+- Lade till `onLoadMixes` i `MobileLayoutProps` och en knapp i mobilens nedre knapprad.
+- Kopplade knappen till `handleOpenSavedMixes` i `MixerLab.tsx`.
+- Testade mobilvyn och verifierade att knappen visas och att modalen fungerar.
+- Upptäckte att knapparna `Save mix` och `Load mixes` hade olika bakgrundsfärger i desktopvyn.
+- Ändrade `Load mixes` så att den använder samma CSS-klass som `Save mix`.
+- Testade visuellt och verifierade att knapparna nu har samma färg.
+- Anpassade bakgrunden bakom `Save Mix`-modalen så att den motsvarar utseendet på `Add Track`.
+- Testade visuellt och verifierade att modalernas bakgrund ser likadan ut.
 
-**Fortsatt arbete – MixerLab och användargränssnitt**
+Körde även `npm run build` i frontend efter ändringen av den övre navigeringen. Bygget genomfördes utan kompileringsfel. Vite visade en varning om stora JavaScript-filer, men bygget slutfördes.
 
-Efter att utvecklingsmiljön fungerade fortsatte jag med de återstående UI-ändringarna i MixerLab.
+**Git-commit och push**
 
-- Tog bort länken **My saved mixes** från placeringen ovanför panelerna.
-- Kontrollerade att **Load mixes** fortfarande fanns i den nedre knappraden i desktopläget.
-- Upptäckte att **Load mixes** saknades i mobilvyn.
-- Lade till stöd för `onLoadMixes` i `MobileLayout` och kopplade den till den befintliga callbacken `handleOpenSavedMixes`.
-- Testade mobilvyn och verifierade att knappen visas och att modalens funktion fungerar.
-- Upptäckte att knapparna **Save mix** och **Load mixes** hade olika bakgrundsfärger i desktopläget.
-- Ändrade så att båda knapparna använder samma CSS-klass, `saveBtn`.
-- Testade i webbläsaren och verifierade att knapparna nu har samma färg.
-- Kontrollerade att **Save Mix**-modalens backdrop matchar **Add Track**-modalens utseende.
+Efter UI-ändringarna skapade jag en commit:
 
-**Byggtest och Git**
+- Commit: `baecf3dc7`
+- Meddelande: `Update MixerLab UI buttons and mobile layout`
+- Pushade ändringarna till `feature/mixerlab-database-persistence-java`.
+- De fyra berörda UI-filerna inkluderades i commiten. Den genererade filen `public/sitemap.xml` lämnades utanför.
 
-Efter UI-ändringarna körde jag `npm run build` i frontend.
+**16:30–17:00 – Dokumentation och förberedelser**
 
-- Vite transformerade 2 566 moduler.
-- Bygget avslutades med `✓ built`.
-- Inga kompileringsfel uppstod.
-- En varning visades om stora JavaScript-filer, men den påverkade inte resultatet.
-
-Därefter förberedde jag ändringarna för Git:
-
-- Kontrollerade vilka filer som var ändrade.
-- Lade till fyra UI-filer i staging.
-- Lät den automatiskt genererade filen `public/sitemap.xml` ligga utanför commiten.
-- Skapade en commit med meddelandet `Update MixerLab UI buttons and mobile layout`.
-- Pushade ändringarna till GitHub.
-
-**Commit:** `baecf3dc7`
-
-**Branch:** `feature/mixerlab-database-persistence-java`
-
-Pushen genomfördes utan fel.
+- Dokumenterade dagens arbete.
+- Sammanställde genomförda ändringar och resultat.
+- Förberedde arbetet inför nästa arbetsdag.
 
 ### 2. Tekniker och verktyg
 
-- Docker Desktop
-- Docker Compose
-- Infisical CLI
-- PowerShell
-- Grafana
-- React
-- TypeScript
-- Vite
-- CSS Modules och CSS
-- Miljövariabler och secrets
-- Webbläsarens utvecklarverktyg
-- Git och GitHub
-- Git branches och commits
+- Java och Spring Boot.
+- React och TypeScript.
+- Docker Desktop och Docker Compose.
+- Infisical CLI.
+- Vite.
+- CSS Modules och CSS.
+- Visual Studio Code.
+- PowerShell.
+- Git och GitHub.
+- MixerLab.
+- Stripe testmiljö.
 
 ### 3. Problem och lösningar
 
-**Problem 1 – Infisical-sessionen var ogiltig**
+**Problem – Port 3000 upptagen av Grafana**
 
-Infisical gav ett 401-fel eftersom sessionen inte längre var giltig.
+När Docker Compose skulle startas upptäckte jag att port 3000 redan användes av Windows-tjänsten Grafana.
 
-**Lösning:** Genomförde en ny inloggning med `infisical login`. Efter detta fungerade autentiseringen igen.
+**Lösning:** Identifierade Grafana-processen och stoppade tjänsten tillfälligt. Därefter kunde frontend startas på port 3000.
 
-**Problem 2 – Port 3000 var upptagen**
+**Problem – Saknad miljövariabel i frontend**
 
-Docker kunde inte starta frontend eftersom Grafana använde port 3000.
+Efter att Docker-miljön hade startats visades felet `Missing VITE_IDENTITY_AUDIENCE` i webbläsaren.
 
-**Lösning:** Identifierade Grafana-processen och stoppade Grafana-tjänsten. Därefter kunde frontend använda porten.
+**Lösning:** Kontrollerade att variabeln fanns i Infisical och byggde om frontend-imagen med hjälp av Infisical. Startade sedan om frontend-containern och verifierade att felet var borta.
 
-**Problem 3 – Frontend saknade VITE_IDENTITY_AUDIENCE**
+**Problem – Load mixes saknades i mobilvyn**
 
-Frontend visade felet `Missing VITE_IDENTITY_AUDIENCE`.
+Knappen `Load mixes` fanns i desktopvyn men saknades i mobilens nedre knapprad.
 
-**Lösning:** Kontrollerade att variabeln fanns i Infisical, byggde om frontend-imagen och återskapade frontend-containern. Efter en hård omladdning i webbläsaren fungerade frontend utan det tidigare felet.
+**Lösning:** Lade till en callback i `MobileLayoutProps`, skapade knappen i mobilvyn och kopplade den till den befintliga funktionen för att öppna modalen. Testade därefter att knappen och modalen fungerade.
 
-**Problem 4 – Load mixes saknades i mobilvyn**
+**Problem – Olika färger på Save mix och Load mixes**
 
-Efter att ha kontrollerat desktopvyn upptäckte jag att knappen Load mixes inte fanns i mobilvyn.
+Knapparna hade olika bakgrundsfärger i desktopvyn.
 
-**Lösning:** Lade till en ny prop, `onLoadMixes`, i `MobileLayoutProps`, lade till knappen i mobilens nedre knapprad och kopplade den till `handleOpenSavedMixes` i `MixerLab.tsx`.
-
-Testade därefter mobilvyn och verifierade att knappen och modalens funktion fungerade.
-
-**Problem 5 – Olika färger på Save mix och Load mixes**
-
-I desktopläget hade knapparna olika bakgrundsfärger eftersom de använde olika CSS-klasser.
-
-**Lösning:** Ändrade Load mixes-knappen så att den använder samma CSS-klass som Save mix, `saveBtn`. Verifierade visuellt att färgerna matchade.
+**Lösning:** Ändrade `Load mixes` så att den använder samma CSS-klass som `Save mix`. Resultatet kontrollerades visuellt.
 
 ### 4. Ny kunskap
 
-- Fick mer erfarenhet av hur Infisical injicerar miljövariabler i Docker-processer.
-- Fördjupade förståelsen för skillnaden mellan att starta en befintlig Docker-image och att bygga om den.
-- Lärde mig att Vite-miljövariabler som börjar med `VITE_` behöver finnas tillgängliga vid byggtillfället.
-- Fick mer erfarenhet av att identifiera processer och tjänster som blockerar portar i Windows.
-- Fick mer erfarenhet av att hålla funktionalitet konsekvent mellan desktop- och mobilvyer i React.
-- Arbetade vidare med props och callbacks för att återanvända befintlig funktionalitet mellan olika komponenter.
-- Fick mer erfarenhet av CSS Modules och hur återanvändning av CSS-klasser kan säkerställa ett enhetligt utseende.
-- Fördjupade förståelsen för Git staging, commits och push till en befintlig feature-branch.
+- Fick mer erfarenhet av att starta och felsöka en lokal utvecklingsmiljö med Docker Compose och Infisical.
+- Fick bättre förståelse för hur miljövariabler behöver finnas tillgängliga vid byggandet av frontend-imagen.
+- Arbetade vidare med hur samma funktionalitet kopplas till både desktop- och mobilvyn i React.
+- Fick mer erfarenhet av att återanvända CSS-klasser för att skapa ett enhetligt utseende mellan knappar och komponenter.
 
 ### 5. Reflektion
 
-Dagens arbete började med att få den lokala utvecklingsmiljön att fungera korrekt. Jag behövde felsöka flera delar som påverkade varandra: Infisical-autentisering, Docker, portkonflikter och frontendens miljövariabler.
+Dagen började med ett videomöte där jag tog upp frågan om hur jag kan testa betalningsflödet från frontend. Därefter fokuserade jag på att få igång den lokala utvecklingsmiljön med Docker och Infisical.
 
-När utvecklingsmiljön fungerade kunde jag fortsätta med MixerLab. Under arbetet upptäckte jag att vissa funktioner inte var konsekventa mellan desktop- och mobilvyn. Genom att undersöka komponenterna kunde jag återanvända befintlig funktionalitet och åtgärda problemen utan att skapa en separat modalhantering.
+När utvecklingsmiljön fungerade kunde jag fortsätta med UI-ändringarna i MixerLab. Under arbetet upptäckte jag att `Load mixes` saknades i mobilvyn och att knapparna hade olika färger. Jag kunde åtgärda båda problemen och verifiera resultatet.
 
-Jag verifierade ändringarna både genom ett lyckat frontendbygge och manuella tester i webbläsaren. Därefter skapade jag en Git-commit och pushade ändringarna till min feature-branch på GitHub.
+Jag kunde även färdigställa och pusha dagens UI-ändringar till min feature-branch.
 
-En viktig del som inte genomfördes idag var återställningen av **Record track**. Den frågan behöver först stämmas av med Johan innan jag går vidare med eventuella merge-ändringar. Jag har därför inte gjort någon merge till `dev`.
+Arbetet med att återställa funktionen `Record track` återstår. Jag har inte genomfört någon merge från `dev` eftersom jag behöver stämma av med Johan innan jag går vidare med det arbetet.
 
-### Arbetstid
+**Arbetstid:**
 
-| Tid            | Aktivitet                                                         |
-| -------------- | ----------------------------------------------------------------- |
-| 09:30–10:05    | Videomöte                                                         |
-| 10:05–10:40    | Dokumentation och planering                                       |
-| 10:40–12:00    | Arbete med Docker och Infisical                                   |
-| 12:00–13:00    | Lunch                                                             |
-| 13:00–pågående | Felsökning av Docker/frontend, MixerLab UI, tester och Git-arbete |
-| 16:30–17:00    | Planerad dokumentation och förberedelser                          |
+- 09:30–10:05 – Videomöte och avstämning.
+- 10:05–10:40 – Dokumentation och planering.
+- 10:40–12:00 – Docker och Infisical.
+- 12:00–13:00 – Lunch.
+- 13:00–16:30 – Fortsatt arbete med MixerLab, mobilvyn, CSS, testning samt Git-commit och push.
+- 16:30–17:00 – Dokumentation av dagens arbete och förberedelser inför nästa arbetsdag.
 
-**Planerad arbetstid:** 7 timmar exklusive lunch.
+**Effektiv arbetstid:**
+
+- 6 timmar och 30 minuter (exklusive lunch).
 
 ### Sammanfattning av dagen
 
-Dagens arbete har omfattat både utvecklingsmiljön och vidareutveckling av MixerLab.
+Dagen inleddes med ett videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson. Under mötet diskuterade vi hur jag kan testa betalningsflödet från frontend med Stripes testkort.
 
-Jag lyckades få Infisical och Docker att fungera tillsammans med projektets lokala utvecklingsmiljö. Portkonflikten med Grafana löstes och frontendens problem med `VITE_IDENTITY_AUDIENCE` åtgärdades genom att bygga om frontend-imagen.
+Därefter arbetade jag med Docker och Infisical för att få igång den lokala utvecklingsmiljön. Jag löste problemet med att port 3000 användes av Grafana och åtgärdade även ett fel som uppstod eftersom frontend saknade miljövariabeln `VITE_IDENTITY_AUDIENCE`.
 
-Därefter slutförde jag flera UI-ändringar i MixerLab. **My saved mixes** togs bort från den övre placeringen, **Load mixes** gjordes tillgänglig i både desktop- och mobilvyn och knapparna fick samma färg. Ändringarna testades och frontendbygget lyckades.
+Under det fortsatta arbetet med MixerLab tog jag bort länken `My saved mixes` från den övre navigeringen, lade till `Load mixes` i mobilvyn och justerade knapparnas färger så att de överensstämmer. Jag anpassade även bakgrunden bakom `Save Mix`-modalen så att den matchar `Add Track`.
 
-Jag skapade commit `baecf3dc7` och pushade den till GitHub på min befintliga feature-branch.
+Ändringarna testades visuellt och dagens UI-arbete registrerades i commit `baecf3dc7`, som pushades framgångsrikt till min feature-branch.
 
-**Status vid senaste uppdateringen:**
-
-**Genomfört:**
-
-- Infisical-inloggning och injicering av secrets.
-- Docker-containrar startade.
-- Portkonflikten med Grafana löst.
-- Frontendens `VITE_IDENTITY_AUDIENCE`-problem löst.
-- MixerLab UI-ändringarna genomförda.
-- Load mixes verifierad i desktop- och mobilvyn.
-- Modalernas utseende och knappfärger verifierade.
-- `npm run build` genomfört utan kompileringsfel.
-- Git-commit skapad och pushad till GitHub.
-
-**Återstår eller har inte genomförts:**
-
-- Återställa funktionen **Record track**.
-- Stämma av med Johan innan eventuella merge-ändringar.
-- PR #268 är fortfarande öppen och har inte mergats.
-- Ingen merge till `dev` har genomförts.
-- Slutlig dokumentation och avslutning av arbetsdagen återstår.
+Arbetsdagen avslutades med dokumentation och förberedelser inför nästa arbetsdag. Dagens UI-ändringar är genomförda och pushade. Återställningen av `Record track` och eventuell merge från `dev` återstår tills jag har stämt av med Johan.
 
 --

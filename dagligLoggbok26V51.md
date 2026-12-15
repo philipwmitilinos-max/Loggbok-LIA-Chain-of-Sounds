@@ -74,21 +74,18 @@ Testade däremot inte hela flödet för att ladda in en vald mix i MixerLab, eft
 
 Ändringarna committades och pushades till GitHub:
 
-b7ce3d327 Add Load Mixes modal to MixerLab
+`b7ce3d327 Add Load Mixes modal to MixerLab`
 
-Undersökning av Record track
+**Undersökning av Record track**
 
 Fortsatte undersöka varför funktionen Record track saknades i feature-branchen.
 
 Genom att jämföra MixerLab.tsx mellan dev och feature-branchen upptäcktes att feature-versionen saknade flera delar av inspelningsfunktionaliteten:
 
-Importen av RecordingModal.
-
-State för att öppna och stänga inspelningsmodalen.
-
-Rendering av RecordingModal.
-
-Kopplingen till LowerButtonsBar och MobileLayout genom onRecord.
+- Importen av RecordingModal.
+- State för att öppna och stänga inspelningsmodalen.
+- Rendering av RecordingModal.
+- Kopplingen till LowerButtonsBar och MobileLayout genom onRecord.
 
 Orsaken till att knappen inte visas är att onRecord inte skickas vidare till komponenterna i feature-versionen.
 

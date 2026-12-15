@@ -224,6 +224,43 @@ Fortsatte felsökningen av frontendens miljövariabler.
 - Återskapade frontend-containern.
 - Testade frontend i webbläsaren och bekräftade att felet var löst.
 
+**Fortsatt arbete – MixerLab och användargränssnitt**
+
+Efter att utvecklingsmiljön fungerade fortsatte jag med de återstående UI-ändringarna i MixerLab.
+
+- Tog bort länken **My saved mixes** från placeringen ovanför panelerna.
+- Kontrollerade att **Load mixes** fortfarande fanns i den nedre knappraden i desktopläget.
+- Upptäckte att **Load mixes** saknades i mobilvyn.
+- Lade till stöd för `onLoadMixes` i `MobileLayout` och kopplade den till den befintliga callbacken `handleOpenSavedMixes`.
+- Testade mobilvyn och verifierade att knappen visas och att modalens funktion fungerar.
+- Upptäckte att knapparna **Save mix** och **Load mixes** hade olika bakgrundsfärger i desktopläget.
+- Ändrade så att båda knapparna använder samma CSS-klass, `saveBtn`.
+- Testade i webbläsaren och verifierade att knapparna nu har samma färg.
+- Kontrollerade att **Save Mix**-modalens backdrop matchar **Add Track**-modalens utseende.
+
+**Byggtest och Git**
+
+Efter UI-ändringarna körde jag `npm run build` i frontend.
+
+- Vite transformerade 2 566 moduler.
+- Bygget avslutades med `✓ built`.
+- Inga kompileringsfel uppstod.
+- En varning visades om stora JavaScript-filer, men den påverkade inte resultatet.
+
+Därefter förberedde jag ändringarna för Git:
+
+- Kontrollerade vilka filer som var ändrade.
+- Lade till fyra UI-filer i staging.
+- Lät den automatiskt genererade filen `public/sitemap.xml` ligga utanför commiten.
+- Skapade en commit med meddelandet `Update MixerLab UI buttons and mobile layout`.
+- Pushade ändringarna till GitHub.
+
+**Commit:** `baecf3dc7`
+
+**Branch:** `feature/mixerlab-database-persistence-java`
+
+Pushen genomfördes utan fel.
+
 ### 2. Tekniker och verktyg
 
 - Docker Desktop
@@ -231,9 +268,14 @@ Fortsatte felsökningen av frontendens miljövariabler.
 - Infisical CLI
 - PowerShell
 - Grafana
-- React/Vite
+- React
+- TypeScript
+- Vite
+- CSS Modules och CSS
 - Miljövariabler och secrets
 - Webbläsarens utvecklarverktyg
+- Git och GitHub
+- Git branches och commits
 
 ### 3. Problem och lösningar
 
@@ -255,46 +297,84 @@ Frontend visade felet `Missing VITE_IDENTITY_AUDIENCE`.
 
 **Lösning:** Kontrollerade att variabeln fanns i Infisical, byggde om frontend-imagen och återskapade frontend-containern. Efter en hård omladdning i webbläsaren fungerade frontend utan det tidigare felet.
 
+**Problem 4 – Load mixes saknades i mobilvyn**
+
+Efter att ha kontrollerat desktopvyn upptäckte jag att knappen Load mixes inte fanns i mobilvyn.
+
+**Lösning:** Lade till en ny prop, `onLoadMixes`, i `MobileLayoutProps`, lade till knappen i mobilens nedre knapprad och kopplade den till `handleOpenSavedMixes` i `MixerLab.tsx`.
+
+Testade därefter mobilvyn och verifierade att knappen och modalens funktion fungerade.
+
+**Problem 5 – Olika färger på Save mix och Load mixes**
+
+I desktopläget hade knapparna olika bakgrundsfärger eftersom de använde olika CSS-klasser.
+
+**Lösning:** Ändrade Load mixes-knappen så att den använder samma CSS-klass som Save mix, `saveBtn`. Verifierade visuellt att färgerna matchade.
+
 ### 4. Ny kunskap
 
 - Fick mer erfarenhet av hur Infisical injicerar miljövariabler i Docker-processer.
 - Fördjupade förståelsen för skillnaden mellan att starta en befintlig Docker-image och att bygga om den.
 - Lärde mig att Vite-miljövariabler som börjar med `VITE_` behöver finnas tillgängliga vid byggtillfället.
 - Fick mer erfarenhet av att identifiera processer och tjänster som blockerar portar i Windows.
+- Fick mer erfarenhet av att hålla funktionalitet konsekvent mellan desktop- och mobilvyer i React.
+- Arbetade vidare med props och callbacks för att återanvända befintlig funktionalitet mellan olika komponenter.
+- Fick mer erfarenhet av CSS Modules och hur återanvändning av CSS-klasser kan säkerställa ett enhetligt utseende.
+- Fördjupade förståelsen för Git staging, commits och push till en befintlig feature-branch.
 
 ### 5. Reflektion
 
-Dagens arbete handlade till stor del om att få den lokala utvecklingsmiljön att fungera korrekt.
+Dagens arbete började med att få den lokala utvecklingsmiljön att fungera korrekt. Jag behövde felsöka flera delar som påverkade varandra: Infisical-autentisering, Docker, portkonflikter och frontendens miljövariabler.
 
-Jag behövde felsöka flera delar som påverkade varandra: Infisical-autentisering, Docker, portkonflikter och frontendens miljövariabler.
+När utvecklingsmiljön fungerade kunde jag fortsätta med MixerLab. Under arbetet upptäckte jag att vissa funktioner inte var konsekventa mellan desktop- och mobilvyn. Genom att undersöka komponenterna kunde jag återanvända befintlig funktionalitet och åtgärda problemen utan att skapa en separat modalhantering.
 
-Genom att undersöka problemen steg för steg kunde jag identifiera orsakerna och lösa frontendproblemet. Det var särskilt viktigt att bygga om frontend-imagen så att rätt miljövariabler kom med i Vite-bygget.
+Jag verifierade ändringarna både genom ett lyckat frontendbygge och manuella tester i webbläsaren. Därefter skapade jag en Git-commit och pushade ändringarna till min feature-branch på GitHub.
+
+En viktig del som inte genomfördes idag var återställningen av **Record track**. Den frågan behöver först stämmas av med Johan innan jag går vidare med eventuella merge-ändringar. Jag har därför inte gjort någon merge till `dev`.
 
 ### Arbetstid
 
-| Tid         | Aktivitet                                |
-| ----------- | ---------------------------------------- |
-| 09:30–10:05 | Videomöte                                |
-| 10:05–10:40 | Dokumentation och planering              |
-| 10:40–12:00 | Arbete med Docker och Infisical          |
-| 12:00–13:00 | Lunch                                    |
-| 13:00–16:30 | Planerat fortsatt arbete                 |
-| 16:30–17:00 | Planerad dokumentation och förberedelser |
+| Tid            | Aktivitet                                                         |
+| -------------- | ----------------------------------------------------------------- |
+| 09:30–10:05    | Videomöte                                                         |
+| 10:05–10:40    | Dokumentation och planering                                       |
+| 10:40–12:00    | Arbete med Docker och Infisical                                   |
+| 12:00–13:00    | Lunch                                                             |
+| 13:00–pågående | Felsökning av Docker/frontend, MixerLab UI, tester och Git-arbete |
+| 16:30–17:00    | Planerad dokumentation och förberedelser                          |
 
 **Planerad arbetstid:** 7 timmar exklusive lunch.
 
 ### Sammanfattning av dagen
 
-Dagens huvudsakliga arbete har varit att få Docker och Infisical att fungera tillsammans med projektets lokala utvecklingsmiljö.
+Dagens arbete har omfattat både utvecklingsmiljön och vidareutveckling av MixerLab.
 
-Infisical-inloggningen fungerar, Docker-containrarna är igång och frontendens miljövariabelproblem är löst. Jag har även identifierat och löst portkonflikten med Grafana.
+Jag lyckades få Infisical och Docker att fungera tillsammans med projektets lokala utvecklingsmiljö. Portkonflikten med Grafana löstes och frontendens problem med `VITE_IDENTITY_AUDIENCE` åtgärdades genom att bygga om frontend-imagen.
 
-Arbetet med dagens övriga uppgifter och avslutande dokumentation återstår.
+Därefter slutförde jag flera UI-ändringar i MixerLab. **My saved mixes** togs bort från den övre placeringen, **Load mixes** gjordes tillgänglig i både desktop- och mobilvyn och knapparna fick samma färg. Ändringarna testades och frontendbygget lyckades.
+
+Jag skapade commit `baecf3dc7` och pushade den till GitHub på min befintliga feature-branch.
 
 **Status vid senaste uppdateringen:**
 
-- Genomfört: Infisical-inloggning, Docker-start, hantering av portkonflikt och ombyggnad av frontend.
-- Verifierat: Frontend fungerar utan felet `Missing VITE_IDENTITY_AUDIENCE`.
-- Återstår: Fortsatt arbete och slutlig dokumentation av dagen.
+**Genomfört:**
+
+- Infisical-inloggning och injicering av secrets.
+- Docker-containrar startade.
+- Portkonflikten med Grafana löst.
+- Frontendens `VITE_IDENTITY_AUDIENCE`-problem löst.
+- MixerLab UI-ändringarna genomförda.
+- Load mixes verifierad i desktop- och mobilvyn.
+- Modalernas utseende och knappfärger verifierade.
+- `npm run build` genomfört utan kompileringsfel.
+- Git-commit skapad och pushad till GitHub.
+
+**Återstår eller har inte genomförts:**
+
+- Återställa funktionen **Record track**.
+- Stämma av med Johan innan eventuella merge-ändringar.
+- PR #268 är fortfarande öppen och har inte mergats.
+- Ingen merge till `dev` har genomförts.
+- Slutlig dokumentation och avslutning av arbetsdagen återstår.
 
 --

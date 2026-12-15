@@ -174,3 +174,95 @@ Vid undersökningen av **Record track** upptäcktes att flera delar av inspelnin
 - Anpassningen av modalens bakgrund återstår.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** Tisdag 15 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–10:05 – Videomöte**
+
+Deltog i ett videomöte tillsammans med:
+
+- Johan Hellberg, projektledare
+- Nikola Mirosavljevic
+- Sakarias Eriksson
+
+Under mötet tog jag upp min behörighet för att kunna testa frontend-funktionaliteten, särskilt möjligheten att testa betalningsflödet.
+
+Johan föreslog att jag skulle använda ett testkort för betalningstester, exempelvis:
+
+- Kortnummer: `4242 4242 4242 4242`
+- Utgångsdatum: `12/34`
+- CVC: `111`
+
+Detta ska användas för testning i stället för ett riktigt betalkort.
+
+**10:05–10:40 – Dokumentation och planering**
+
+Dokumentation av pågående arbete och planering av dagens arbetsuppgifter.
+
+**10:40–12:00 – Planerat utvecklingsarbete**
+
+Ej specificerat ännu.
+
+**12:00–13:00 – Lunch**
+
+Planerad lunch.
+
+**13:00–16:30 – Planerat utvecklingsarbete**
+
+Ej specificerat ännu.
+
+**16:30–17:00 – Dokumentation och förberedelser**
+
+Dokumentation av dagens arbete och förberedelser inför nästa arbetsdag.
+
+### 2. Tekniker och verktyg
+
+- React och TypeScript
+- MixerLab
+- Frontend-testning
+- Testkort för betalningstestning
+- Dokumentation av utvecklingsarbete
+
+### 3. Problem och lösningar
+
+**Problem: Behörighet för testning av frontend**
+
+Jag tog upp att jag saknade möjlighet att genomföra vissa tester av frontend-funktionaliteten.
+
+**Föreslagen lösning:** Johan föreslog att använda ett testkort för att kunna genomföra betalningstester utan att använda ett riktigt betalkort.
+
+### 4. Ny kunskap
+
+Fick information om hur testkort kan användas för att testa betalningsflöden utan att genomföra riktiga betalningar.
+
+### 5. Reflektion
+
+Dagen inleddes med ett videomöte där jag tog upp behörighetsfrågan kring frontend-testning. Jag fick ett förslag på hur jag kan komma vidare med betalningstester genom att använda ett testkort.
+
+Dagens fortsatta arbete kommer att dokumenteras löpande under dagen.
+
+### Arbetstid
+
+- 09:30–10:05 – Videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson.
+- 10:05–10:40 – Dokumentation av pågående arbete och planering av dagen.
+- 10:40–12:00 – Planerat utvecklingsarbete.
+- 12:00–13:00 – Planerad lunch.
+- 13:00–16:30 – Planerat utvecklingsarbete.
+- 16:30–17:00 – Dokumentation av dagens arbete och förberedelser inför morgondagen.
+
+**Planerad arbetstid:** 7 timmar (exklusive lunch).
+
+### Sammanfattning av dagen
+
+Dagen inleddes med ett videomöte där jag tog upp behörigheten för frontend-testning. Johan föreslog att använda ett testkort för att kunna testa betalningsflödet.
+
+Efter mötet ägnades tid åt dokumentation och planering. Övriga arbetsuppgifter för dagen kommer att fyllas på i takt med att arbetet genomförs.
+
+**Status:** Dagens planering är påbörjad. Arbetsuppgifterna för eftermiddagen och delar av förmiddagen återstår att specificera.
+
+--

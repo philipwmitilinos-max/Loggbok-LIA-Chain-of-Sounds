@@ -184,85 +184,117 @@ Vid undersökningen av **Record track** upptäcktes att flera delar av inspelnin
 
 **09:30–10:05 – Videomöte**
 
-Deltog i ett videomöte tillsammans med:
+Deltagare:
 
-- Johan Hellberg, projektledare
+- Johan Hellberg (projektledare)
 - Nikola Mirosavljevic
 - Sakarias Eriksson
 
-Under mötet tog jag upp min behörighet för att kunna testa frontend-funktionaliteten, särskilt möjligheten att testa betalningsflödet.
+Under mötet tog jag upp problemet med behörighet vid testning av frontendens funktioner.
 
-Johan föreslog att jag skulle använda ett testkort för betalningstester, exempelvis:
+Johan föreslog att jag skulle använda ett testkort för att genomföra betalningstester:
 
 - Kortnummer: `4242 4242 4242 4242`
 - Utgångsdatum: `12/34`
 - CVC: `111`
 
-Detta ska användas för testning i stället för ett riktigt betalkort.
-
 **10:05–10:40 – Dokumentation och planering**
 
-Dokumentation av pågående arbete och planering av dagens arbetsuppgifter.
+Dokumenterade pågående arbete och planerade dagens arbetsuppgifter.
 
-**10:40–12:00 – Planerat utvecklingsarbete**
+**10:40–12:00 – Docker och Infisical**
 
-Ej specificerat ännu.
+Fortsatte arbetet med att få utvecklingsmiljön att fungera lokalt.
+
+- Arbetade med att starta Docker och säkerställa att Infisical kunde injicera projektets miljövariabler.
+- Återautentiserade Infisical efter att den tidigare sessionen hade blivit ogiltig.
+- Undersökte ett portkonfliktproblem på port 3000.
+- Identifierade att Grafana använde porten och stoppade Grafana-tjänsten tillfälligt.
 
 **12:00–13:00 – Lunch**
 
-Planerad lunch.
+**13:00–pågående – Felsökning av frontend och Docker**
 
-**13:00–16:30 – Planerat utvecklingsarbete**
+Fortsatte felsökningen av frontendens miljövariabler.
 
-Ej specificerat ännu.
-
-**16:30–17:00 – Dokumentation och förberedelser**
-
-Dokumentation av dagens arbete och förberedelser inför nästa arbetsdag.
+- Startade projektets Docker-containrar från projektroten.
+- Kontrollerade att Infisical injicerade 56 secrets.
+- Undersökte felet `Missing VITE_IDENTITY_AUDIENCE` i frontend.
+- Byggde om frontend-imagen med Docker.
+- Återskapade frontend-containern.
+- Testade frontend i webbläsaren och bekräftade att felet var löst.
 
 ### 2. Tekniker och verktyg
 
-- React och TypeScript
-- MixerLab
-- Frontend-testning
-- Testkort för betalningstestning
-- Dokumentation av utvecklingsarbete
+- Docker Desktop
+- Docker Compose
+- Infisical CLI
+- PowerShell
+- Grafana
+- React/Vite
+- Miljövariabler och secrets
+- Webbläsarens utvecklarverktyg
 
 ### 3. Problem och lösningar
 
-**Problem: Behörighet för testning av frontend**
+**Problem 1 – Infisical-sessionen var ogiltig**
 
-Jag tog upp att jag saknade möjlighet att genomföra vissa tester av frontend-funktionaliteten.
+Infisical gav ett 401-fel eftersom sessionen inte längre var giltig.
 
-**Föreslagen lösning:** Johan föreslog att använda ett testkort för att kunna genomföra betalningstester utan att använda ett riktigt betalkort.
+**Lösning:** Genomförde en ny inloggning med `infisical login`. Efter detta fungerade autentiseringen igen.
+
+**Problem 2 – Port 3000 var upptagen**
+
+Docker kunde inte starta frontend eftersom Grafana använde port 3000.
+
+**Lösning:** Identifierade Grafana-processen och stoppade Grafana-tjänsten. Därefter kunde frontend använda porten.
+
+**Problem 3 – Frontend saknade VITE_IDENTITY_AUDIENCE**
+
+Frontend visade felet `Missing VITE_IDENTITY_AUDIENCE`.
+
+**Lösning:** Kontrollerade att variabeln fanns i Infisical, byggde om frontend-imagen och återskapade frontend-containern. Efter en hård omladdning i webbläsaren fungerade frontend utan det tidigare felet.
 
 ### 4. Ny kunskap
 
-Fick information om hur testkort kan användas för att testa betalningsflöden utan att genomföra riktiga betalningar.
+- Fick mer erfarenhet av hur Infisical injicerar miljövariabler i Docker-processer.
+- Fördjupade förståelsen för skillnaden mellan att starta en befintlig Docker-image och att bygga om den.
+- Lärde mig att Vite-miljövariabler som börjar med `VITE_` behöver finnas tillgängliga vid byggtillfället.
+- Fick mer erfarenhet av att identifiera processer och tjänster som blockerar portar i Windows.
 
 ### 5. Reflektion
 
-Dagen inleddes med ett videomöte där jag tog upp behörighetsfrågan kring frontend-testning. Jag fick ett förslag på hur jag kan komma vidare med betalningstester genom att använda ett testkort.
+Dagens arbete handlade till stor del om att få den lokala utvecklingsmiljön att fungera korrekt.
 
-Dagens fortsatta arbete kommer att dokumenteras löpande under dagen.
+Jag behövde felsöka flera delar som påverkade varandra: Infisical-autentisering, Docker, portkonflikter och frontendens miljövariabler.
+
+Genom att undersöka problemen steg för steg kunde jag identifiera orsakerna och lösa frontendproblemet. Det var särskilt viktigt att bygga om frontend-imagen så att rätt miljövariabler kom med i Vite-bygget.
 
 ### Arbetstid
 
-- 09:30–10:05 – Videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson.
-- 10:05–10:40 – Dokumentation av pågående arbete och planering av dagen.
-- 10:40–12:00 – Planerat utvecklingsarbete.
-- 12:00–13:00 – Planerad lunch.
-- 13:00–16:30 – Planerat utvecklingsarbete.
-- 16:30–17:00 – Dokumentation av dagens arbete och förberedelser inför morgondagen.
+| Tid         | Aktivitet                                |
+| ----------- | ---------------------------------------- |
+| 09:30–10:05 | Videomöte                                |
+| 10:05–10:40 | Dokumentation och planering              |
+| 10:40–12:00 | Arbete med Docker och Infisical          |
+| 12:00–13:00 | Lunch                                    |
+| 13:00–16:30 | Planerat fortsatt arbete                 |
+| 16:30–17:00 | Planerad dokumentation och förberedelser |
 
-**Planerad arbetstid:** 7 timmar (exklusive lunch).
+**Planerad arbetstid:** 7 timmar exklusive lunch.
 
 ### Sammanfattning av dagen
 
-Dagen inleddes med ett videomöte där jag tog upp behörigheten för frontend-testning. Johan föreslog att använda ett testkort för att kunna testa betalningsflödet.
+Dagens huvudsakliga arbete har varit att få Docker och Infisical att fungera tillsammans med projektets lokala utvecklingsmiljö.
 
-Efter mötet ägnades tid åt dokumentation och planering. Övriga arbetsuppgifter för dagen kommer att fyllas på i takt med att arbetet genomförs.
+Infisical-inloggningen fungerar, Docker-containrarna är igång och frontendens miljövariabelproblem är löst. Jag har även identifierat och löst portkonflikten med Grafana.
 
-**Status:** Dagens planering är påbörjad. Arbetsuppgifterna för eftermiddagen och delar av förmiddagen återstår att specificera.
+Arbetet med dagens övriga uppgifter och avslutande dokumentation återstår.
+
+**Status vid senaste uppdateringen:**
+
+- Genomfört: Infisical-inloggning, Docker-start, hantering av portkonflikt och ombyggnad av frontend.
+- Verifierat: Frontend fungerar utan felet `Missing VITE_IDENTITY_AUDIENCE`.
+- Återstår: Fortsatt arbete och slutlig dokumentation av dagen.
 
 --

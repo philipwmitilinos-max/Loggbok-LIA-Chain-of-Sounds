@@ -329,3 +329,116 @@ Under det fortsatta arbetet med MixerLab tog jag bort länken `My saved mixes` f
 Arbetsdagen avslutades med dokumentation och förberedelser inför nästa arbetsdag. Dagens UI-ändringar är genomförda och pushade. Återställningen av `Record track` och eventuell merge från `dev` återstår tills jag har stämt av med Johan.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** Onsdag 16 december 2026  
+**Veckodag:** Onsdag  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–09:40 – Dagligt videomöte**
+
+Deltog i ett videomöte tillsammans med Johan Hellberg (projektledare) och Sakarias Eriksson.
+
+**09:40–11:10 – Handledning och genomgång av pågående arbete**
+
+Fick handledning av Johan Hellberg kring mitt pågående utvecklingsarbete med MixerLab.
+
+Under mötet gick vi igenom vad jag har arbetat med och diskuterade de problem jag har stött på i projektet.
+
+Följande områden behandlades:
+
+- Fick hjälp med Stripes testkort för betalningar, så att jag kan testa CRUD-funktionerna i MixerLab.
+- Fick hjälp med att uppdatera min feature-branch med ändringarna från `dev`.
+- Genom att hämta in de senaste ändringarna från `dev` har jag nu fått tillbaka den funktionalitet och de delar som tidigare saknades i min feature-branch.
+- Johan gick igenom önskemål om att ändra och uppdatera UI för **Save mix** och **Load mixes**.
+
+**11:10–12:00 – Dokumentation**
+
+- Dokumenterade handledningen och informationen från mötet med Johan.
+- Sammanställde vad som behöver göras med UI för Save mix och Load mixes.
+- Planerade det fortsatta utvecklingsarbetet.
+
+**12:00–13:00 – Lunch**
+
+**13:00–16:30 – Planerat arbete med UI för Save mix och Load mixes**
+
+Planerar att fortsätta utvecklingen av MixerLab med fokus på att uppdatera användargränssnittet för funktionerna Save mix och Load mixes enligt Johans önskemål.
+
+Arbetet dokumenteras när dagens utvecklingspass är genomfört.
+
+**16:30–17:00 – Planerad dokumentation och förberedelser**
+
+Planerar att dokumentera dagens genomförda arbete och förbereda uppgifterna inför nästa arbetsdag.
+
+### 2. Tekniker och verktyg
+
+- React och TypeScript.
+- MixerLab.
+- Git och GitHub.
+- Git pull och feature-branch.
+- `dev`-branchen.
+- Stripe testmiljö.
+- CRUD-funktionalitet.
+- Save mix och Load mixes.
+
+### 3. Problem och lösningar
+
+**Problem – Saknad funktionalitet i feature-branchen**
+
+Feature-branchen saknade tidigare vissa ändringar och funktioner som fanns i `dev`. Detta påverkade möjligheten att fortsätta utvecklingsarbetet och testa MixerLab.
+
+**Lösning:** Fick handledning av Johan och hjälp med att uppdatera feature-branchen genom att hämta in ändringarna från `dev`. Efter uppdateringen finns de delar som tidigare saknades tillgängliga igen.
+
+**Problem – Testning av betalningsflödet**
+
+Jag behövde hjälp med testkortet för att kunna testa betalningsflödet och CRUD-funktionerna i MixerLab.
+
+**Lösning:** Fick hjälp av Johan med testkortet så att jag kan fortsätta testa funktionerna.
+
+### 4. Ny kunskap
+
+- Fick ytterligare förståelse för hur Stripe-testkort kan användas vid testning av betalningsflöden.
+- Fick handledning kring hur feature-branchen kan uppdateras med ändringar från `dev`.
+- Fick ytterligare förståelse för hur viktigt det är att hålla en feature-branch uppdaterad med projektets senaste utveckling.
+- Fick nya riktlinjer för hur UI för Save mix och Load mixes ska förbättras.
+
+### 5. Reflektion
+
+Dagen började med ett kort videomöte och fortsatte med handledning tillsammans med Johan Hellberg. Under handledningen gick vi igenom mitt tidigare arbete och de problem som hade uppstått i projektet.
+
+Jag fick hjälp med både betalningstestningen och att uppdatera min feature-branch med ändringarna från `dev`. Det innebär att jag nu har tillgång till den funktionalitet som tidigare saknades och kan fortsätta utvecklingsarbetet.
+
+Johan presenterade även nya önskemål kring användargränssnittet för Save mix och Load mixes. Eftermiddagens fokus blir därför att arbeta vidare med dessa delar av MixerLab.
+
+**Fokus för resten av dagen:**
+
+- Uppdatera UI för Save mix.
+- Uppdatera UI för Load mixes.
+- Fortsätta testa MixerLabs funktionalitet med hjälp av Stripes testkort.
+- Dokumentera dagens arbete och förbereda inför nästa arbetsdag.
+
+### Arbetstid
+
+- 09:30–09:40 – Videomöte med Johan Hellberg och Sakarias Eriksson.
+- 09:40–11:10 – Handledning och genomgång av pågående arbete med Johan Hellberg.
+- 11:10–12:00 – Dokumentation av pågående arbete.
+- 12:00–13:00 – Lunch.
+- 13:00–16:30 – Planerat arbete med UI för Save mix och Load mixes.
+- 16:30–17:00 – Planerad dokumentation och förberedelser inför nästa arbetsdag.
+
+**Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
+
+### Sammanfattning av dagen
+
+Dagen inleddes med ett kort videomöte med Johan Hellberg och Sakarias Eriksson. Därefter fick jag handledning av Johan där vi gick igenom mitt pågående arbete med MixerLab och de problem jag hade stött på.
+
+Jag fick hjälp med Stripes testkort för att kunna testa betalningsflödet och CRUD-funktionerna i MixerLab. Vi gick även igenom hur jag skulle uppdatera min feature-branch med ändringarna från `dev`. Efter uppdateringen har jag åter fått tillgång till de delar som tidigare saknades.
+
+Johan presenterade också önskemål om att uppdatera användargränssnittet för Save mix och Load mixes. Det fortsatta arbetet under eftermiddagen planeras därför att fokusera på dessa två funktioner.
+
+Arbetet med UI-uppdateringarna är ännu inte dokumenterat som genomfört och kompletteras efter eftermiddagens utvecklingsarbete.
+
+--

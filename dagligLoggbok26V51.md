@@ -352,8 +352,8 @@ Följande områden behandlades:
 
 - Fick hjälp med Stripes testkort för betalningar, så att jag kan testa CRUD-funktionerna i MixerLab.
 - Fick hjälp med att uppdatera min feature-branch med ändringarna från `dev`.
-- Genom att hämta in de senaste ändringarna från `dev` har jag nu fått tillbaka den funktionalitet och de delar som tidigare saknades i min feature-branch.
-- Johan gick igenom önskemål om att ändra och uppdatera UI för **Save mix** och **Load mixes**.
+- Genom att hämta in de senaste ändringarna från `dev` har jag nu fått tillbaka funktionaliteten och de delar som tidigare saknades i min feature-branch.
+- Johan gick igenom önskemålet om att ändra och uppdatera UI för **Save mix** och **Load mixes** enligt de designförslag han visade.
 
 **11:10–12:00 – Dokumentation**
 
@@ -363,24 +363,60 @@ Följande områden behandlades:
 
 **12:00–13:00 – Lunch**
 
-**13:00–16:30 – Planerat arbete med UI för Save mix och Load mixes**
+**13:00–16:30 – Utveckling av Load Mixes UI och databashantering**
 
-Planerar att fortsätta utvecklingen av MixerLab med fokus på att uppdatera användargränssnittet för funktionerna Save mix och Load mixes enligt Johans önskemål.
+Fortsatte utvecklingen av MixerLab med fokus på sparade mixes och hur dessa ska visas och hanteras i användargränssnittet.
 
-Arbetet dokumenteras när dagens utvecklingspass är genomfört.
+Följande arbete genomfördes:
 
-**16:30–17:00 – Planerad dokumentation och förberedelser**
+- Lade till stöd för tidsstämplarna `createdAt` och `updatedAt` för sparade mixes.
+- Skapade Flyway-migrationen `V30__add_mix_timestamps.sql` för att lägga till kolumnerna `created_at` och `updated_at` i databastabellen `mixes`.
+- Uppdaterade Java-entiteten `Mix` med tidsstämplar.
+- Uppdaterade `MixResponseDto` och `MixService` så att tidsstämplarna skickas med i API-svaren.
+- Uppdaterade frontendens `MixResponse`-typ så att den innehåller `createdAt` och `updatedAt`.
+- Uppdaterade `SavedMixesList` med stöd för att visa vilken sparad mix som för närvarande är öppen i MixerLab genom indikatorn **Already open**.
+- Lade till hantering av `activeMixId` i `MixerLab.tsx` för att hålla reda på vilken sparad mix som är aktiv.
+- Uppdaterade hanteringen när en aktiv mix tas bort. När den sparade mixen raderas återställs `activeMixId` och `editingMixId`, medan de redan laddade spåren ligger kvar i MixerLab.
+- Uppdaterade testerna i `MixControllerTest` för de nya tidsstämpelfälten.
 
-Planerar att dokumentera dagens genomförda arbete och förbereda uppgifterna inför nästa arbetsdag.
+**Testning och verifiering:**
+
+- Körningen av `.\mvnw.cmd clean compile` lyckades.
+- Samtliga 358 backendtester passerade utan fel.
+- Docker-containrarna byggdes om och startades med Infisical.
+- Verifierade att Flyway-migration V30 kördes framgångsrikt.
+- Kontrollerade PostgreSQL-tabellen `mixes` och verifierade att kolumnerna `created_at` och `updated_at` hade skapats korrekt.
+- Testade borttagning av en aktiv mix och bekräftade att funktionen fungerade.
+
+**Git och GitHub:**
+
+Avslutade arbetspasset med att kontrollera och committa dagens ändringar.
+
+- Skapade commit `dd5599f2c`.
+- Commit-meddelande: `Add mix timestamps and improve saved mixes UI`.
+- Committade totalt nio filer.
+- Pushade ändringarna till `feature/mixerlab-database-persistence-java` på GitHub.
+- `frontend/public/sitemap.xml` lämnades utanför commiten och finns fortfarande som en lokal ändring.
+
+**16:30–17:00 – Dokumentation och förberedelser**
+
+- Dokumenterade dagens genomförda utvecklingsarbete.
+- Sammanställde testresultat och verifieringar.
+- Dokumenterade vad som återstår att göra med Save mix och Load mixes inför nästa arbetsdag.
 
 ### 2. Tekniker och verktyg
 
+- Java och Spring Boot.
 - React och TypeScript.
-- MixerLab.
+- PostgreSQL.
+- Flyway Database Migration.
+- Hibernate och JPA.
+- JUnit och Maven.
+- Docker och Docker Compose.
+- Infisical CLI.
 - Git och GitHub.
-- Git pull och feature-branch.
-- `dev`-branchen.
 - Stripe testmiljö.
+- MixerLab.
 - CRUD-funktionalitet.
 - Save mix och Load mixes.
 
@@ -398,12 +434,21 @@ Jag behövde hjälp med testkortet för att kunna testa betalningsflödet och CR
 
 **Lösning:** Fick hjälp av Johan med testkortet så att jag kan fortsätta testa funktionerna.
 
+**Problem – Hålla reda på vilken sparad mix som är aktiv**
+
+När en sparad mix öppnas i MixerLab behöver användargränssnittet kunna visa vilken mix som för närvarande är laddad. Det behövs även korrekt hantering om den aktiva mixen tas bort.
+
+**Lösning:** Implementerade `activeMixId` i `MixerLab.tsx` och skickade värdet vidare till `SavedMixesList`. Lade även till hantering som återställer både `activeMixId` och `editingMixId` när den aktiva mixen raderas. Funktionen testades och fungerade.
+
 ### 4. Ny kunskap
 
 - Fick ytterligare förståelse för hur Stripe-testkort kan användas vid testning av betalningsflöden.
 - Fick handledning kring hur feature-branchen kan uppdateras med ändringar från `dev`.
 - Fick ytterligare förståelse för hur viktigt det är att hålla en feature-branch uppdaterad med projektets senaste utveckling.
-- Fick nya riktlinjer för hur UI för Save mix och Load mixes ska förbättras.
+- Arbetade vidare med tidsstämplar i Java-entiteter med Hibernate.
+- Fick praktisk erfarenhet av att lägga till databaskolumner genom Flyway-migrationer.
+- Arbetade med att föra tidsstämpeldata från databasen genom backendens DTO:er och vidare till frontendens TypeScript-typer.
+- Fick ytterligare förståelse för hur frontend kan hålla reda på vilken sparad resurs som för närvarande är aktiv.
 
 ### 5. Reflektion
 
@@ -411,14 +456,20 @@ Dagen började med ett kort videomöte och fortsatte med handledning tillsammans
 
 Jag fick hjälp med både betalningstestningen och att uppdatera min feature-branch med ändringarna från `dev`. Det innebär att jag nu har tillgång till den funktionalitet som tidigare saknades och kan fortsätta utvecklingsarbetet.
 
-Johan presenterade även nya önskemål kring användargränssnittet för Save mix och Load mixes. Eftermiddagens fokus blir därför att arbeta vidare med dessa delar av MixerLab.
+Under eftermiddagen arbetade jag vidare med sparade mixes i MixerLab. Jag implementerade tidsstämplar i databasen och backend samt uppdaterade frontendens hantering av den aktiva mixen. Jag testade även borttagning av en aktiv mix och kunde bekräfta att den fungerade som förväntat.
 
-**Fokus för resten av dagen:**
+Backendens tester passerade och databasmigrationen verifierades. Jag avslutade dagen med att committa och pusha nio ändrade filer till GitHub.
 
-- Uppdatera UI för Save mix.
-- Uppdatera UI för Load mixes.
-- Fortsätta testa MixerLabs funktionalitet med hjälp av Stripes testkort.
-- Dokumentera dagens arbete och förbereda inför nästa arbetsdag.
+Arbetet med Johans önskemål om UI för Save mix och Load mixes är däremot inte helt färdigt. Nästa arbetsdag behöver jag fortsätta med de återstående delarna av designen.
+
+**Kvar att arbeta med nästa arbetsdag:**
+
+- Implementera bekräftelse vid borttagning av en mix i Load mixes, med alternativen **Keep it** och **Delete mix**.
+- Fortsätta uppdatera Load mixes enligt designen, bland annat visning av spardatum och en förbättrad tom vy.
+- Uppdatera Save mix enligt designen.
+- Implementera hantering av mixnamn som redan finns, med alternativen **Replace it** och **Save as new**.
+- Implementera bekräftelsemeddelande efter lyckad sparning med alternativet **See all mixes**.
+- Fortsätta testa funktionerna och kontrollera att UI fungerar som avsett.
 
 ### Arbetstid
 
@@ -426,10 +477,11 @@ Johan presenterade även nya önskemål kring användargränssnittet för Save m
 - 09:40–11:10 – Handledning och genomgång av pågående arbete med Johan Hellberg.
 - 11:10–12:00 – Dokumentation av pågående arbete.
 - 12:00–13:00 – Lunch.
-- 13:00–16:30 – Planerat arbete med UI för Save mix och Load mixes.
-- 16:30–17:00 – Planerad dokumentation och förberedelser inför nästa arbetsdag.
+- 13:00–16:30 – Utveckling av Load Mixes UI och databashantering.
+- 16:30–17:00 – Dokumentation av dagens arbete och förberedelser inför nästa arbetsdag.
 
-**Effektiv arbetstid:** Kompletteras vid arbetsdagens slut.
+**Effektiv arbetstid:** 6 timmar och 30 minuter.  
+**Total tid på arbetsplatsen:** 7 timmar och 30 minuter, exklusive lunch.
 
 ### Sammanfattning av dagen
 
@@ -437,8 +489,10 @@ Dagen inleddes med ett kort videomöte med Johan Hellberg och Sakarias Eriksson.
 
 Jag fick hjälp med Stripes testkort för att kunna testa betalningsflödet och CRUD-funktionerna i MixerLab. Vi gick även igenom hur jag skulle uppdatera min feature-branch med ändringarna från `dev`. Efter uppdateringen har jag åter fått tillgång till de delar som tidigare saknades.
 
-Johan presenterade också önskemål om att uppdatera användargränssnittet för Save mix och Load mixes. Det fortsatta arbetet under eftermiddagen planeras därför att fokusera på dessa två funktioner.
+Under eftermiddagen arbetade jag med tidsstämplar för sparade mixes och förbättringar i Load Mixes UI. Jag implementerade databasmigrationen V30, uppdaterade backend och frontend samt lade till hantering av den aktiva mixen. Jag verifierade databasmigrationen, körde backendens tester med 358 godkända tester och testade borttagning av en aktiv mix.
 
-Arbetet med UI-uppdateringarna är ännu inte dokumenterat som genomfört och kompletteras efter eftermiddagens utvecklingsarbete.
+Dagens ändringar committades och pushades till GitHub i commit `dd5599f2c`.
+
+Arbetet med Johans designförslag är påbörjat men inte färdigt. Nästa arbetsdag fortsätter arbetet med bekräftelse vid borttagning, förbättringar i Load mixes och uppdateringen av Save mix med dubbletthantering och bekräftelsemeddelande efter sparning.
 
 --

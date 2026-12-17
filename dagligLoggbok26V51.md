@@ -541,39 +541,59 @@ Arbetet med Load mixes UI committades och pushades till GitHub.
 
 **12:00–13:00 – Lunch**
 
-**13:00–16:30 – Utveckling och testning av Save Mix UI**
+**13:00–17:00 – Utveckling, testning och förbättring av MixerLab UI**
 
-Fortsatte arbetet med Save mix enligt Johans designförslag.
+Fortsatte arbetet med Save mix och Load mixes enligt Johans designförslag.
 
-Implementerade hantering av mixnamn som redan finns i databasen.
+**Save Mix – förbättring av användargränssnittet**
 
-Följande funktioner utvecklades:
+Anpassade Save Mix-modalen för att bättre följa Johans designförslag.
 
-- Lade till kontroll som upptäcker om en mix med samma namn redan finns.
-- Implementerade en varning med alternativen **Replace it**, **Save as new** och **Cancel**.
-- Implementerade **Replace it**, vilket uppdaterar den befintliga mixen med aktuella inställningar från MixerLab.
-- Implementerade **Save as new**, vilket skapar en ny mix med ett automatiskt tillagt nummer, exempelvis `My Bass Mix +1`, `My Bass Mix +2` och så vidare.
-- Implementerade **Cancel**, vilket avbryter operationen utan att ändra eller skapa någon mix.
+Följande ändringar genomfördes:
 
-Förbättrade även återkopplingen efter lyckad sparning:
+- Ändrade rubriken till **Save this mix**.
+- Lade till en separat CSS-klass för Save Mix-modalen genom `panelClassName`, så att designen kan anpassas utan att påverka andra modaler.
+- Skapade en mörk modal med rundade hörn och diskreta kantlinjer.
+- Förbättrade inmatningsfältets utseende och lade till en lila fokusmarkering.
+- Lade till hjälptext under inmatningsfältet.
+- Anpassade knapparnas placering och utseende med Cancel till vänster och Save mix till höger.
 
-- Lade till ett bekräftelsemeddelande efter att en mix sparats.
-- Lade till knappen **See all mixes** i toast-meddelandet.
-- Implementerade funktionen så att användaren kan öppna Load mixes direkt från bekräftelsemeddelandet.
-- Återanvände samma toast-funktion för vanlig sparning, Replace it och Save as new.
+**Förbättrad hantering av dubbletter**
 
-**Testning av Save Mix**
+Ändrade dubblettvarningen så att den visas direkt i Save Mix-modalen i stället för i en separat modal.
 
-Testade funktionerna manuellt i webbläsaren och verifierade att:
+- Flyttade varningen till samma modal som inmatningsfältet.
+- Lade till en separat varningsruta med tydligare visuell utformning.
+- Behöll funktionerna **Replace it**, **Save as new** och **Cancel**.
+- Anpassade knapparna så att de följer den nya mörka designen.
 
-- En ny mix kan sparas.
-- Dubbletter upptäcks korrekt.
-- Replace it uppdaterar den befintliga mixen.
-- Save as new skapar en ny mix med automatiskt nummer.
-- Cancel avbryter utan att göra några ändringar.
-- See all mixes öppnar listan över sparade mixes.
+Testade sparningsflödet och verifierade att varningen visas korrekt samt att Replace it och Save as new fortfarande fungerar.
 
-Samtliga funktioner fungerade som förväntat.
+**Load Mixes – förbättring av användargränssnittet**
+
+Påbörjade en större visuell uppdatering av Load Mixes-modalen enligt Johans designförslag.
+
+Följande ändringar genomfördes:
+
+- Ändrade rubriken från **Load Mixes** till **Load a mix**.
+- Lade till en separat CSS-klass för Load Mixes-modalen.
+- Anpassade modalens bredd, mörka bakgrund, rundade hörn och rubrik.
+- Tog bort den tidigare hjälptexten och den generella Close-knappen längst ned.
+- Lade till en räknare som visar antalet sparade mixes, exempelvis **3 saved mixes**.
+- Förbättrade strukturen för varje mixkort genom att separera information, statusindikator och knappar.
+- Flyttade ihop mixnamnet och statusindikatorn.
+- Samlade antal spår och spardatum på en gemensam rad.
+- Ändrade statusindikatorn från **Already open** till **Open now**.
+- Anpassade Open- och Delete-knapparna.
+- Gav mixkorten en mörkare bakgrund, rundade hörn och diskreta kantlinjer.
+
+Testade utseendet i webbläsaren och kontrollerade att de nya mixkorten såg bra ut.
+
+**Kvarstående arbete med Load Mixes:**
+
+- Förbättra utseendet på raderingsbekräftelsen.
+- Anpassa tomläget enligt Johans designförslag.
+- Kontrollera responsiviteten och testa hela gränssnittet igen.
 
 **Produktionsbygge**
 
@@ -593,21 +613,27 @@ Save Mix-arbetet committades och pushades till GitHub.
 
 Ändringen i `public/sitemap.xml`, som genererades vid produktionsbygget, lämnades utanför committen.
 
-**16:30–17:00 – Dokumentation och förberedelser**
+De senare visuella förbättringarna av Save Mix och Load Mixes påbörjades efter dessa commits. Det är ännu inte verifierat om dessa senare ändringar har committats eller pushats.
+
+**17:00–17:30 – Dokumentation och förberedelser**
 
 - Dokumenterade dagens genomförda utvecklingsarbete.
 - Sammanställde testresultaten för Save mix och Load mixes.
 - Dokumenterade genomförda Git-commits och pushar till GitHub.
-- Sammanställde dagens färdigställda funktioner.
+- Dokumenterade de senare visuella förbättringarna enligt Johans designförslag.
+- Sammanställde återstående arbetsuppgifter inför nästa arbetspass.
 
 ### 2. Tekniker och verktyg
 
 - Java och Spring Boot.
 - React och TypeScript.
 - JSX och React Hooks (`useState`).
+- React-komponenter och återanvändbara funktioner.
+- CSS och responsiv design.
+- CSS-klasser och komponentanpassad styling.
+- React `ReactNode`.
 - MixerLab.
 - Save mix och Load mixes.
-- React-komponenter och återanvändbara funktioner.
 - API-anrop för att skapa, uppdatera, hämta och ta bort sparade mixes.
 - Git och GitHub.
 - Claude.ai som stöd för designidéer och alternativa UI-lösningar.
@@ -636,6 +662,22 @@ Användaren behövde ett tydligare sätt att gå från bekräftelsen efter sparn
 
 Utökade toast-meddelandet med knappen **See all mixes**, som öppnar Load mixes och hämtar den uppdaterade listan.
 
+**Anpassning av modaler utan att påverka andra komponenter**
+
+De befintliga modalerna använde en gemensam Modal-komponent och CSS. Det fanns därför en risk att generella designändringar skulle påverka andra modaler i applikationen.
+
+**Lösning:**
+
+Använde den befintliga egenskapen `panelClassName` för att ge Save Mix och Load Mixes egna CSS-klasser. På så sätt kunde respektive modal få en separat design utan att ändra den gemensamma modalens grundläggande funktionalitet.
+
+**Dubblettvarningens placering**
+
+Den tidigare dubblettvarningen visades i en separat modal. Detta skilde sig från Johans designförslag.
+
+**Lösning:**
+
+Flyttade varningen till Save Mix-modalen och skapade en separat varningsruta med tillhörande knappar. De befintliga funktionerna för att ersätta eller skapa en ny mix behölls.
+
 **Produktionsbygge**
 
 Vid körning av `npm run build` visade Vite en varning om stora JavaScript-filer efter minifiering.
@@ -651,7 +693,10 @@ Produktionsbygget slutfördes utan fel. Varningen bedömdes inte hindra det fort
 - Fördjupad förståelse för hur befintliga databasposter kan uppdateras genom API-anrop i stället för att skapa nya poster.
 - Arbetat med återanvändbara funktioner för att hantera toast-meddelanden.
 - Lärt mig hur React-komponenter kan ta emot och visa interaktivt innehåll genom `ReactNode`.
-- Förbättrat förståelsen för hur användarflöden kan utformas för att ge tydlig återkoppling vid sparning, uppdatering och borttagning.
+- Fördjupat kunskaperna om hur gemensamma React-komponenter kan anpassas med egna CSS-klasser utan att påverka andra delar av applikationen.
+- Arbetat mer med CSS för att skapa ett enhetligt visuellt uttryck mellan olika modaler.
+- Förbättrat förståelsen för hur HTML-strukturen i React-komponenter kan organiseras för att underlätta styling.
+- Arbetat med tydligare användarflöden för sparning, uppdatering, hämtning och borttagning av mixes.
 - Fått mer erfarenhet av att verifiera frontend-funktionalitet genom manuell testning och produktionsbyggen.
 - Arbetat vidare med Git genom att skapa commits och pusha färdiga ändringar till en feature branch.
 
@@ -659,17 +704,19 @@ Produktionsbygget slutfördes utan fel. Varningen bedömdes inte hindra det fort
 
 Dagen inleddes med ett videomöte tillsammans med Johan Hellberg och övriga deltagare. Under mötet visade Johan olika exempel från Claude.ai på hur MixerLabs användargränssnitt för att spara och hämta mixes kan utformas.
 
-Under dagen färdigställdes arbetet med både Load mixes och Save mix enligt designförslagen.
+Under dagen färdigställdes funktionaliteten för både Load mixes och Save mix. Därefter fortsatte arbetet med att förbättra det visuella utseendet så att det bättre överensstämmer med Johans designförslag.
 
-För Load mixes förbättrades presentationen av sparade mixes genom bland annat spardatum, tom vy, bekräftelse vid borttagning och tydligare knappar. Funktionerna testades och fungerade som förväntat.
+För Save Mix anpassades modalens utseende med mörk bakgrund, rundade hörn, förbättrat inmatningsfält och tydligare knappar. Dubblettvarningen flyttades dessutom in i samma modal, vilket ger ett mer sammanhängande användarflöde. Funktionerna testades och fungerade som förväntat.
 
-Därefter färdigställdes Save mix med stöd för dubbletthantering. Användaren kan nu välja att uppdatera en befintlig mix eller spara en ny mix med ett automatiskt tillagt nummer. Även bekräftelsemeddelandet efter sparning förbättrades med möjligheten att direkt öppna listan över sparade mixes.
+För Load Mixes påbörjades en motsvarande visuell uppdatering. Modalens utseende förbättrades och mixkorten fick en tydligare struktur med mixnamn, antal spår, spardatum och statusindikator. Open- och Delete-knapparna anpassades också till den nya designen. Resultatet kontrollerades i webbläsaren och utseendet bedömdes som bra.
 
-En viktig del av arbetet var att testa funktionerna i webbläsaren och kontrollera att de fungerade tillsammans med den befintliga CRUD-funktionaliteten.
+Arbetet med Load Mixes är dock inte helt färdigt visuellt. Raderingsbekräftelsen, tomläget och responsiviteten återstår att gå igenom.
 
-Produktionsbygget genomfördes utan fel och dagens båda utvecklingsarbeten committades och pushades till GitHub.
+En viktig del av dagens arbete var att använda separata CSS-klasser för respektive modal. Det gör det möjligt att anpassa utseendet utan att påverka andra delar av applikationen.
 
-Arbetet med Save mix och Load mixes UI är därmed färdigställt enligt de funktioner och designönskemål som behandlades under mötet.
+Produktionsbygget genomfördes utan fel och dagens tidigare färdigställda utvecklingsarbeten committades och pushades till GitHub.
+
+Nästa arbetspass kommer att fortsätta med de återstående visuella förbättringarna av Load Mixes.
 
 ### Arbetstid
 
@@ -677,27 +724,29 @@ Arbetet med Save mix och Load mixes UI är därmed färdigställt enligt de funk
 - 09:55–10:30 – Dokumentation av mötet och planering av dagens arbete.
 - 10:30–12:00 – Utveckling, testning och färdigställande av Load mixes UI.
 - 12:00–13:00 – Lunch.
-- 13:00–16:30 – Utveckling, testning och färdigställande av Save mix UI samt produktionsbygge och Git-arbete.
-- 16:30–17:00 – Dokumentation och sammanställning av dagens arbete.
+- 13:00–17:00 – Utveckling, testning och förbättring av Save mix och Load mixes UI samt produktionsbygge och Git-arbete.
+- 17:00–17:30 – Dokumentation och sammanställning av dagens arbete.
 
-**Effektiv arbetstid:** 6 timmar och 30 minuter.  
-**Total tid på arbetsplatsen:** 7 timmar och 30 minuter, exklusive lunch.
+**Effektiv arbetstid:** 7 timmar.  
+**Total tid på arbetsplatsen:** 8 timmar, exklusive lunch.
 
 ### Sammanfattning av dagen
 
-Under torsdagen färdigställdes arbetet med användargränssnittet för Save mix och Load mixes i MixerLab enligt Johans designförslag.
+Under torsdagen färdigställdes funktionaliteten för Save mix och Load mixes i MixerLab. Arbetet fortsatte därefter med att förbättra användargränssnittet enligt Johans designförslag.
 
-Load mixes förbättrades med bland annat spardatum, tom vy, bekräftelse vid borttagning och tydligare hantering av redan öppnade mixes.
+Save Mix fick en ny mörk design med förbättrat inmatningsfält, hjälptext och knappar. Dubbletthanteringen flyttades in i samma modal och testades med alternativen Replace it, Save as new och Cancel.
 
-Save mix kompletterades med dubbletthantering där användaren kan välja mellan Replace it, Save as new och Cancel. Nya mixes får automatiskt ett tillagt nummer om namnet redan används. Dessutom implementerades ett bekräftelsemeddelande med knappen See all mixes.
+Load Mixes fick en uppdaterad modal och förbättrade mixkort med mixnamn, antal spår, spardatum, Open now-indikator samt Open- och Delete-knappar.
 
-Samtliga nya funktioner testades manuellt i webbläsaren och fungerade som förväntat. Produktionsbygget genomfördes utan fel.
+De genomförda visuella ändringarna kontrollerades i webbläsaren. Save Mix-designen är färdig, medan vissa delar av Load Mixes fortfarande behöver anpassas och testas.
 
-Dagens arbete resulterade i två commits som båda pushades till GitHub:
+Produktionsbygget genomfördes utan fel.
+
+Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades till GitHub:
 
 - `0e812c1f8` – Improve Load Mixes UI.
 - `2677d87c7` – Improve Save Mix UI.
 
-**Save mix och Load mixes UI är färdigställda och publicerade på feature-branchen.**
+**Save mix och den grundläggande funktionaliteten för Load mixes är färdigställda. Det visuella arbetet med Load mixes fortsätter nästa arbetspass.**
 
 --

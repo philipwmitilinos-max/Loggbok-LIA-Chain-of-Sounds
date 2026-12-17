@@ -515,101 +515,189 @@ Mötet gav ytterligare vägledning kring hur funktionerna **Save mix** och **Loa
 
 **09:55–10:30 – Dokumentation och planering**
 
-- Dokumentera informationen från morgonens möte.
-- Gå igenom återstående arbetsuppgifter från föregående arbetsdag.
-- Planera dagens fortsatta utvecklingsarbete med MixerLab.
+- Dokumenterade informationen från morgonens möte.
+- Gick igenom återstående arbetsuppgifter från föregående arbetsdag.
+- Planerade dagens fortsatta utvecklingsarbete med MixerLab.
+- Gick igenom Johans designförslag för Save mix och Load mixes.
 
 **10:30–12:00 – Fortsatt utveckling av MixerLab UI**
 
-Planerar att fortsätta arbetet med användargränssnittet för Save mix och Load mixes.
+Fortsatte arbetet med användargränssnittet för Load mixes.
 
-Fokus ligger på att följa Johans designförslag och förbättra hanteringen av sparade mixes.
+Följande funktioner färdigställdes:
+
+- Lade till bekräftelse vid borttagning av en sparad mix med alternativen **Keep it** och **Delete mix**.
+- Lade till visning av spardatum under respektive mixnamn.
+- Förbättrade tomvyn så att meddelandet **No saved mixes yet** visas när det inte finns några sparade mixes.
+- Lade till knappen **Back to the mixer** i tomvyn.
+- Säkerställde att en indikator visas när en mix redan är öppen i MixerLab.
+- Ändrade knappen **Edit** till **Open** för att tydligare beskriva funktionen.
+
+Testade funktionerna i webbläsaren och verifierade att borttagning, öppning av mixes, datumvisning och tomvy fungerade som avsett.
+
+Arbetet med Load mixes UI committades och pushades till GitHub.
+
+**Commit:** `0e812c1f8` – `Improve Load Mixes UI`.
 
 **12:00–13:00 – Lunch**
 
-**13:00–16:30 – Fortsatt utveckling och testning av MixerLab**
+**13:00–16:30 – Utveckling och testning av Save Mix UI**
 
-Planerar att fortsätta utvecklingen av följande funktioner:
+Fortsatte arbetet med Save mix enligt Johans designförslag.
 
-- Implementera bekräftelse vid borttagning av en mix i Load mixes, med alternativen **Keep it** och **Delete mix**.
-- Fortsätta uppdatera Load mixes enligt designen, bland annat visning av spardatum och en förbättrad tom vy.
-- Uppdatera Save mix enligt designförslagen.
-- Implementera hantering av mixnamn som redan finns, med alternativen **Replace it** och **Save as new**.
-- Implementera ett bekräftelsemeddelande efter lyckad sparning med alternativet **See all mixes**.
-- Testa funktionerna och kontrollera att användargränssnittet fungerar som avsett.
+Implementerade hantering av mixnamn som redan finns i databasen.
+
+Följande funktioner utvecklades:
+
+- Lade till kontroll som upptäcker om en mix med samma namn redan finns.
+- Implementerade en varning med alternativen **Replace it**, **Save as new** och **Cancel**.
+- Implementerade **Replace it**, vilket uppdaterar den befintliga mixen med aktuella inställningar från MixerLab.
+- Implementerade **Save as new**, vilket skapar en ny mix med ett automatiskt tillagt nummer, exempelvis `My Bass Mix +1`, `My Bass Mix +2` och så vidare.
+- Implementerade **Cancel**, vilket avbryter operationen utan att ändra eller skapa någon mix.
+
+Förbättrade även återkopplingen efter lyckad sparning:
+
+- Lade till ett bekräftelsemeddelande efter att en mix sparats.
+- Lade till knappen **See all mixes** i toast-meddelandet.
+- Implementerade funktionen så att användaren kan öppna Load mixes direkt från bekräftelsemeddelandet.
+- Återanvände samma toast-funktion för vanlig sparning, Replace it och Save as new.
+
+**Testning av Save Mix**
+
+Testade funktionerna manuellt i webbläsaren och verifierade att:
+
+- En ny mix kan sparas.
+- Dubbletter upptäcks korrekt.
+- Replace it uppdaterar den befintliga mixen.
+- Save as new skapar en ny mix med automatiskt nummer.
+- Cancel avbryter utan att göra några ändringar.
+- See all mixes öppnar listan över sparade mixes.
+
+Samtliga funktioner fungerade som förväntat.
+
+**Produktionsbygge**
+
+Körde `npm run build` i frontend-projektet.
+
+Resultat: **BUILD SUCCESS**.
+
+Vite visade en varning om att vissa JavaScript-filer är större än 500 kB efter minifiering. Bygget slutfördes ändå utan fel.
+
+**Git och GitHub**
+
+Efter genomförd utveckling och testning kontrollerades ändrade filer med `git status`.
+
+Save Mix-arbetet committades och pushades till GitHub.
+
+**Commit:** `2677d87c7` – `Improve Save Mix UI`.
+
+Ändringen i `public/sitemap.xml`, som genererades vid produktionsbygget, lämnades utanför committen.
 
 **16:30–17:00 – Dokumentation och förberedelser**
 
-- Dokumentera dagens genomförda arbete.
-- Sammanställa eventuella problem och lösningar.
-- Dokumentera vad som återstår att göra.
-- Förbereda arbetsuppgifterna inför nästa arbetsdag.
+- Dokumenterade dagens genomförda utvecklingsarbete.
+- Sammanställde testresultaten för Save mix och Load mixes.
+- Dokumenterade genomförda Git-commits och pushar till GitHub.
+- Sammanställde dagens färdigställda funktioner.
 
 ### 2. Tekniker och verktyg
 
 - Java och Spring Boot.
 - React och TypeScript.
+- JSX och React Hooks (`useState`).
 - MixerLab.
 - Save mix och Load mixes.
+- React-komponenter och återanvändbara funktioner.
+- API-anrop för att skapa, uppdatera, hämta och ta bort sparade mixes.
 - Git och GitHub.
 - Claude.ai som stöd för designidéer och alternativa UI-lösningar.
 - PostgreSQL och Flyway.
 - Docker och Docker Compose.
 - Infisical.
+- Vite och npm.
 
 ### 3. Problem och lösningar
 
-**Pågående arbete – Förbättring av MixerLab UI**
+**Hantering av mixnamn som redan finns**
 
-Arbetet med att uppdatera användargränssnittet för Save mix och Load mixes enligt Johans designförslag är ännu inte färdigt.
+Vid sparning behövde systemet kunna upptäcka om användaren angav ett namn som redan används av en annan mix.
 
-**Planerad lösning:** Fortsätta implementeringen av de återstående funktionerna, bland annat bekräftelse vid borttagning, hantering av befintliga mixnamn och återkoppling efter lyckad sparning.
+**Lösning:**
 
-Eventuella nya problem och lösningar dokumenteras under arbetsdagen.
+Implementerade en kontroll som jämför befintliga mixnamn utan att ta hänsyn till stora och små bokstäver eller inledande och avslutande blanksteg.
+
+Om en dubblett upptäcks får användaren välja mellan att uppdatera den befintliga mixen, spara en ny mix med ett automatiskt nummer eller avbryta.
+
+**Återkoppling efter lyckad sparning**
+
+Användaren behövde ett tydligare sätt att gå från bekräftelsen efter sparning till listan över sparade mixes.
+
+**Lösning:**
+
+Utökade toast-meddelandet med knappen **See all mixes**, som öppnar Load mixes och hämtar den uppdaterade listan.
+
+**Produktionsbygge**
+
+Vid körning av `npm run build` visade Vite en varning om stora JavaScript-filer efter minifiering.
+
+**Resultat:**
+
+Produktionsbygget slutfördes utan fel. Varningen bedömdes inte hindra det fortsatta arbetet.
 
 ### 4. Ny kunskap
 
-- Ta del av alternativa designlösningar för hur sparade mixes kan hanteras i MixerLab.
-- Fortsätta utveckla förståelsen för hur användargränssnittet kan utformas för att göra sparning och hämtning av mixes tydligare för användaren.
-- Arbeta vidare med hantering av bekräftelser, dubbletter och återkoppling i React.
+- Fördjupad förståelse för hur React-state kan användas för att hantera flera tillstånd i ett användargränssnitt.
+- Arbetat med dubbletthantering och jämförelse av strängar i TypeScript.
+- Fördjupad förståelse för hur befintliga databasposter kan uppdateras genom API-anrop i stället för att skapa nya poster.
+- Arbetat med återanvändbara funktioner för att hantera toast-meddelanden.
+- Lärt mig hur React-komponenter kan ta emot och visa interaktivt innehåll genom `ReactNode`.
+- Förbättrat förståelsen för hur användarflöden kan utformas för att ge tydlig återkoppling vid sparning, uppdatering och borttagning.
+- Fått mer erfarenhet av att verifiera frontend-funktionalitet genom manuell testning och produktionsbyggen.
+- Arbetat vidare med Git genom att skapa commits och pusha färdiga ändringar till en feature branch.
 
 ### 5. Reflektion
 
 Dagen inleddes med ett videomöte tillsammans med Johan Hellberg och övriga deltagare. Under mötet visade Johan olika exempel från Claude.ai på hur MixerLabs användargränssnitt för att spara och hämta mixes kan utformas.
 
-Dagens huvudsakliga fokus är att fortsätta arbetet med Save mix och Load mixes. Det innebär att färdigställa de delar som inte hanns med under föregående arbetsdag och anpassa användargränssnittet efter Johans önskemål.
+Under dagen färdigställdes arbetet med både Load mixes och Save mix enligt designförslagen.
 
-Målet är att förbättra användarupplevelsen vid sparning, hämtning och borttagning av mixes samt säkerställa att funktionerna fungerar korrekt genom fortsatt testning.
+För Load mixes förbättrades presentationen av sparade mixes genom bland annat spardatum, tom vy, bekräftelse vid borttagning och tydligare knappar. Funktionerna testades och fungerade som förväntat.
 
-**Fokus för dagen:**
+Därefter färdigställdes Save mix med stöd för dubbletthantering. Användaren kan nu välja att uppdatera en befintlig mix eller spara en ny mix med ett automatiskt tillagt nummer. Även bekräftelsemeddelandet efter sparning förbättrades med möjligheten att direkt öppna listan över sparade mixes.
 
-- Färdigställa bekräftelse vid borttagning av sparade mixes.
-- Förbättra Load mixes med spardatum och tom vy.
-- Uppdatera Save mix enligt designförslaget.
-- Implementera hantering av befintliga mixnamn.
-- Lägga till bekräftelse efter lyckad sparning.
-- Testa och verifiera funktionerna.
+En viktig del av arbetet var att testa funktionerna i webbläsaren och kontrollera att de fungerade tillsammans med den befintliga CRUD-funktionaliteten.
+
+Produktionsbygget genomfördes utan fel och dagens båda utvecklingsarbeten committades och pushades till GitHub.
+
+Arbetet med Save mix och Load mixes UI är därmed färdigställt enligt de funktioner och designönskemål som behandlades under mötet.
 
 ### Arbetstid
 
 - 09:30–09:55 – Videomöte med Johan Hellberg, Ellinor Höijer, Nikola Mirosavljevic och Sakarias Eriksson.
-- 09:55–10:30 – Dokumentation av pågående arbete och planering av dagen.
-- 10:30–12:00 – Planerat arbete med MixerLab UI för Save mix och Load mixes.
-- 12:00–13:00 – Planerad lunch.
-- 13:00–16:30 – Planerat utvecklingsarbete och testning av MixerLab.
-- 16:30–17:00 – Planerad dokumentation och förberedelser inför nästa arbetsdag.
+- 09:55–10:30 – Dokumentation av mötet och planering av dagens arbete.
+- 10:30–12:00 – Utveckling, testning och färdigställande av Load mixes UI.
+- 12:00–13:00 – Lunch.
+- 13:00–16:30 – Utveckling, testning och färdigställande av Save mix UI samt produktionsbygge och Git-arbete.
+- 16:30–17:00 – Dokumentation och sammanställning av dagens arbete.
 
-**Planerad effektiv arbetstid:** 6 timmar och 30 minuter.  
-**Planerad total tid på arbetsplatsen:** 7 timmar och 30 minuter, exklusive lunch.
+**Effektiv arbetstid:** 6 timmar och 30 minuter.  
+**Total tid på arbetsplatsen:** 7 timmar och 30 minuter, exklusive lunch.
 
 ### Sammanfattning av dagen
 
-Dagen inleddes med ett videomöte där Johan Hellberg visade olika designalternativ för MixerLabs funktioner Save mix och Load mixes med hjälp av Claude.ai.
+Under torsdagen färdigställdes arbetet med användargränssnittet för Save mix och Load mixes i MixerLab enligt Johans designförslag.
 
-Dagens huvudsakliga arbetsområde är att fortsätta utvecklingen av dessa funktioner och färdigställa de delar som återstår från föregående arbetsdag.
+Load mixes förbättrades med bland annat spardatum, tom vy, bekräftelse vid borttagning och tydligare hantering av redan öppnade mixes.
 
-Fokus ligger på att förbättra hanteringen av sparade mixes, implementera bekräftelser vid borttagning och sparning samt hantera mixnamn som redan finns. Även visning av spardatum och en förbättrad tom vy i Load mixes ingår i dagens planering.
+Save mix kompletterades med dubbletthantering där användaren kan välja mellan Replace it, Save as new och Cancel. Nya mixes får automatiskt ett tillagt nummer om namnet redan används. Dessutom implementerades ett bekräftelsemeddelande med knappen See all mixes.
 
-Dagens utvecklingsarbete och testresultat dokumenteras löpande och sammanfattas vid arbetsdagens slut.
+Samtliga nya funktioner testades manuellt i webbläsaren och fungerade som förväntat. Produktionsbygget genomfördes utan fel.
+
+Dagens arbete resulterade i två commits som båda pushades till GitHub:
+
+- `0e812c1f8` – Improve Load Mixes UI.
+- `2677d87c7` – Improve Save Mix UI.
+
+**Save mix och Load mixes UI är färdigställda och publicerade på feature-branchen.**
 
 --

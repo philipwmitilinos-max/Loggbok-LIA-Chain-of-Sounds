@@ -496,3 +496,120 @@ Dagens ändringar committades och pushades till GitHub i commit `dd5599f2c`.
 Arbetet med Johans designförslag är påbörjat men inte färdigt. Nästa arbetsdag fortsätter arbetet med bekräftelse vid borttagning, förbättringar i Load mixes och uppdateringen av Save mix med dubbletthantering och bekräftelsemeddelande efter sparning.
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** Torsdag 17 december 2026  
+**Veckodag:** Torsdag  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–09:55 – Dagligt videomöte**
+
+Deltog i ett videomöte tillsammans med Johan Hellberg (projektledare), Ellinor Höijer, Nikola Mirosavljevic och Sakarias Eriksson.
+
+Under mötet visade Johan exempel från Claude.ai på olika alternativ för hur användargränssnittet i MixerLab kan utformas för att spara och hämta sparade mixes.
+
+Mötet gav ytterligare vägledning kring hur funktionerna **Save mix** och **Load mixes** ska utvecklas och förbättras.
+
+**09:55–10:30 – Dokumentation och planering**
+
+- Dokumentera informationen från morgonens möte.
+- Gå igenom återstående arbetsuppgifter från föregående arbetsdag.
+- Planera dagens fortsatta utvecklingsarbete med MixerLab.
+
+**10:30–12:00 – Fortsatt utveckling av MixerLab UI**
+
+Planerar att fortsätta arbetet med användargränssnittet för Save mix och Load mixes.
+
+Fokus ligger på att följa Johans designförslag och förbättra hanteringen av sparade mixes.
+
+**12:00–13:00 – Lunch**
+
+**13:00–16:30 – Fortsatt utveckling och testning av MixerLab**
+
+Planerar att fortsätta utvecklingen av följande funktioner:
+
+- Implementera bekräftelse vid borttagning av en mix i Load mixes, med alternativen **Keep it** och **Delete mix**.
+- Fortsätta uppdatera Load mixes enligt designen, bland annat visning av spardatum och en förbättrad tom vy.
+- Uppdatera Save mix enligt designförslagen.
+- Implementera hantering av mixnamn som redan finns, med alternativen **Replace it** och **Save as new**.
+- Implementera ett bekräftelsemeddelande efter lyckad sparning med alternativet **See all mixes**.
+- Testa funktionerna och kontrollera att användargränssnittet fungerar som avsett.
+
+**16:30–17:00 – Dokumentation och förberedelser**
+
+- Dokumentera dagens genomförda arbete.
+- Sammanställa eventuella problem och lösningar.
+- Dokumentera vad som återstår att göra.
+- Förbereda arbetsuppgifterna inför nästa arbetsdag.
+
+### 2. Tekniker och verktyg
+
+- Java och Spring Boot.
+- React och TypeScript.
+- MixerLab.
+- Save mix och Load mixes.
+- Git och GitHub.
+- Claude.ai som stöd för designidéer och alternativa UI-lösningar.
+- PostgreSQL och Flyway.
+- Docker och Docker Compose.
+- Infisical.
+
+### 3. Problem och lösningar
+
+**Pågående arbete – Förbättring av MixerLab UI**
+
+Arbetet med att uppdatera användargränssnittet för Save mix och Load mixes enligt Johans designförslag är ännu inte färdigt.
+
+**Planerad lösning:** Fortsätta implementeringen av de återstående funktionerna, bland annat bekräftelse vid borttagning, hantering av befintliga mixnamn och återkoppling efter lyckad sparning.
+
+Eventuella nya problem och lösningar dokumenteras under arbetsdagen.
+
+### 4. Ny kunskap
+
+- Ta del av alternativa designlösningar för hur sparade mixes kan hanteras i MixerLab.
+- Fortsätta utveckla förståelsen för hur användargränssnittet kan utformas för att göra sparning och hämtning av mixes tydligare för användaren.
+- Arbeta vidare med hantering av bekräftelser, dubbletter och återkoppling i React.
+
+### 5. Reflektion
+
+Dagen inleddes med ett videomöte tillsammans med Johan Hellberg och övriga deltagare. Under mötet visade Johan olika exempel från Claude.ai på hur MixerLabs användargränssnitt för att spara och hämta mixes kan utformas.
+
+Dagens huvudsakliga fokus är att fortsätta arbetet med Save mix och Load mixes. Det innebär att färdigställa de delar som inte hanns med under föregående arbetsdag och anpassa användargränssnittet efter Johans önskemål.
+
+Målet är att förbättra användarupplevelsen vid sparning, hämtning och borttagning av mixes samt säkerställa att funktionerna fungerar korrekt genom fortsatt testning.
+
+**Fokus för dagen:**
+
+- Färdigställa bekräftelse vid borttagning av sparade mixes.
+- Förbättra Load mixes med spardatum och tom vy.
+- Uppdatera Save mix enligt designförslaget.
+- Implementera hantering av befintliga mixnamn.
+- Lägga till bekräftelse efter lyckad sparning.
+- Testa och verifiera funktionerna.
+
+### Arbetstid
+
+- 09:30–09:55 – Videomöte med Johan Hellberg, Ellinor Höijer, Nikola Mirosavljevic och Sakarias Eriksson.
+- 09:55–10:30 – Dokumentation av pågående arbete och planering av dagen.
+- 10:30–12:00 – Planerat arbete med MixerLab UI för Save mix och Load mixes.
+- 12:00–13:00 – Planerad lunch.
+- 13:00–16:30 – Planerat utvecklingsarbete och testning av MixerLab.
+- 16:30–17:00 – Planerad dokumentation och förberedelser inför nästa arbetsdag.
+
+**Planerad effektiv arbetstid:** 6 timmar och 30 minuter.  
+**Planerad total tid på arbetsplatsen:** 7 timmar och 30 minuter, exklusive lunch.
+
+### Sammanfattning av dagen
+
+Dagen inleddes med ett videomöte där Johan Hellberg visade olika designalternativ för MixerLabs funktioner Save mix och Load mixes med hjälp av Claude.ai.
+
+Dagens huvudsakliga arbetsområde är att fortsätta utvecklingen av dessa funktioner och färdigställa de delar som återstår från föregående arbetsdag.
+
+Fokus ligger på att förbättra hanteringen av sparade mixes, implementera bekräftelser vid borttagning och sparning samt hantera mixnamn som redan finns. Även visning av spardatum och en förbättrad tom vy i Load mixes ingår i dagens planering.
+
+Dagens utvecklingsarbete och testresultat dokumenteras löpande och sammanfattas vid arbetsdagens slut.
+
+--

@@ -763,57 +763,81 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 - Videomöte med Johan Hellberg (projektledare), Ellinor Höijer och Sakarias Eriksson.
 - Ellinor visade sitt arbete med 3D-basfiolens ColorPickerUI.
 - Jag berättade att min feature branch nästan är redo för en code review.
-- Informerade om att jag ska färdigställa UI-arbetet i MixerLab.
+- Informerade om att jag skulle färdigställa UI-arbetet i MixerLab.
 
-**10:30–11:00 – Dokumentation och planering**
+**10:30–10:45 – Dokumentation och planering**
 
-- Dokumentera pågående arbete.
-- Planera dagens arbetsuppgifter och prioritera det återstående UI-arbetet i MixerLab.
+- Dokumenterade pågående arbete.
+- Planerade dagens arbetsuppgifter och prioriterade det återstående UI-arbetet i MixerLab.
 
-**11:30–12:00 – Planerat utvecklingsarbete**
+**10:45–12:00 – Fortsatt utvecklingsarbete**
 
-- Fortsätta arbetet med Load Mixes-modalens gränssnitt.
+- Fortsatte arbetet med att färdigställa MixerLab-gränssnittet.
 
-**12:00–13:00 – Lunch**
+**12:00–12:30 – Lunch**
 
-**13:00–16:30 – Planerat utvecklingsarbete**
+**12:30–16:30 – Utveckling, testning och Git-arbete**
 
-- Implementera en scrollbar i Load Mixes-modalen så att användaren kan bläddra bland alla sparade mixes.
-- Fortsätta färdigställa återstående UI-detaljer enligt Johans designförslag.
-- Testa gränssnittet och kontrollera att det fungerar som förväntat.
+- Implementerade och färdigställde en scrollbar i Load Mixes-modalen så att användaren kan bläddra bland sparade mixes.
+- Förbättrade modalens layout och responsivitet.
+- Färdigställde tomläget och felvyn i Load Mixes.
+- Implementerade och justerade bekräftelsevyn för borttagning av sparade mixes.
+- Gjorde CSS-förbättringar och städade upp modalernas styling.
+- Testade Save Mix och Load Mixes i webbläsaren. Kontrollerade bland annat sparande, hantering av dubbletter, toast-meddelanden, öppning och borttagning av mixes.
+- Byggde frontend med `npm run build`. Bygget genomfördes utan fel. Vite visade dock en varning om stora JavaScript-bundles.
+- Granskade ändringarna med Git och kontrollerade vilka filer som skulle ingå i committen.
+- Skapade commit `e562c9cf6` med meddelandet `Improve MixerLab save and load modals`.
+- Pushade committen till GitHub på branchen `feature/mixerlab-database-persistence-java`. Pushen genomfördes framgångsrikt.
 
 **16:30–17:00 – Dokumentation och veckosammanställning**
 
-- Dokumentera dagens arbete.
-- Sammanställa veckans arbete i den veckovisa loggboken.
+- Dokumenterade dagens arbete.
+- Sammanställde veckans arbete i den veckovisa loggboken.
 
 ### 2. Tekniker och verktyg
 
 - React och TypeScript
 - CSS
 - MixerLab
+- Vite och npm
 - Git och GitHub
+- Feature branch: `feature/mixerlab-database-persistence-java`
 
 ### 3. Problem och lösningar
 
-- Ännu inga nya problem dokumenterade.
+- Inga blockerande problem uppstod under dagens UI-arbete.
+- Frontendbygget genomfördes utan fel. Vite visade en varning om att vissa JavaScript-bundles är större än rekommenderat.
+- `frontend/public/sitemap.xml` hade en lokal ändring som inte skulle ingå i UI-committen. Jag såg till att endast de fyra avsedda UI-filerna inkluderades.
 
 ### 4. Ny kunskap
 
-- Följs upp under dagen.
+- Fick mer erfarenhet av att bygga responsiva modalgränssnitt med separat scrollning av innehåll.
+- Arbetade vidare med användarvänliga bekräftelsevyer och tom- och feltillstånd.
+- Fick ytterligare erfarenhet av att granska staged Git-ändringar och säkerställa att endast avsedda filer inkluderas i en commit.
 
 ### 5. Reflektion
 
-- Följs upp i slutet av arbetsdagen.
+Dagens arbete innebar att jag kunde färdigställa de återstående UI-förbättringarna i MixerLab enligt Johans designförslag. Jag testade funktionerna i webbläsaren och kunde bekräfta att de fungerade som förväntat.
+
+Jag kunde även slutföra Git-arbetet genom att skapa en commit och pusha ändringarna till GitHub. Min feature branch är därmed uppdaterad och redo för nästa steg i arbetet med code review.
 
 ### Arbetstid
 
-- Planerad arbetstid: 09:30–17:00.
-- Lunch: 12:00–13:00.
-- Planerad effektiv arbetstid: 6 timmar och 30 minuter.
+Kl. 09:30 till kl. 10:30 Video möte med Johan Hellberg arbete projekt ledare, Ellinor Höijer och Sakarias Eriksson. Ellinor visade vad hon har gjort i 3d basfiol ColorPickerUI. Jag berättade att är nästan klar för en kod review på min branch. Att jag ska göra klart ui i mixer lab.
+Kl. 10:30 till kl. 10:45 Dokumentation av pågående arbete och planering av dagen.
+Kl. 10:45 till kl. 12:00 Fortsatte arbetet med att färdigställa MixerLab-gränssnittet.
+Kl. 12:00 till kl. 12:30 Lunch.
+Kl. 12:30 till kl. 16:30
+Kl. 16:30 till kl. 17:00 Dokumentation av dagens arbete och samman ställning av veckan.
+
+**Effektiv arbetstid: 7 timmar.**
 
 ### Sammanfattning av dagen
 
-Dagens fokus är att fortsätta färdigställa MixerLabs UI enligt Johans designförslag. En viktig uppgift är att lägga till en scrollbar i Load Mixes-modalen så att användaren enkelt kan bläddra bland sina sparade mixes. Dagen avslutas med dokumentation och en sammanställning av veckans arbete.
+Dagens huvudsakliga fokus var att färdigställa UI-arbetet i MixerLab. Jag implementerade scrollbar och förbättrade Load Mixes-modalens responsivitet, tomläge, felvy och bekräftelse vid borttagning. Jag gjorde även CSS-förbättringar och testade funktionerna i webbläsaren.
+
+Frontendbygget genomfördes framgångsrikt. Efter att ha granskat Git-ändringarna skapade jag commit `e562c9cf6` och pushade den till GitHub. Endast de fyra avsedda UI-filerna inkluderades i committen.
+
+Dagen avslutades med dokumentation och veckosammanställning.
 
 --

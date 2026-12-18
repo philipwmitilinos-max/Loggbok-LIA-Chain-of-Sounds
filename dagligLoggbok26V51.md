@@ -753,7 +753,8 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 
 # Daglig loggbok – LIA
 
-**Datum:** Fredag 18 december 2026  
+**Datum:** 18 december 2026  
+**Veckodag:** Fredag  
 **Arbetsplats:** Chain Of Sounds
 
 ### 1. Arbetsuppgifter
@@ -762,7 +763,7 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 
 - Videomöte med Johan Hellberg (projektledare), Ellinor Höijer och Sakarias Eriksson.
 - Ellinor visade sitt arbete med 3D-basfiolens ColorPickerUI.
-- Jag berättade att min feature branch nästan är redo för en code review.
+- Jag berättade att min feature branch nästan var redo för code review.
 - Informerade om att jag skulle färdigställa UI-arbetet i MixerLab.
 
 **10:30–10:45 – Dokumentation och planering**
@@ -776,23 +777,32 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 
 **12:00–12:30 – Lunch**
 
-**12:30–16:30 – Utveckling, testning och Git-arbete**
+**12:30–13:40 – Utveckling av MixerLab**
+
+- Fortsatte arbetet med att färdigställa Save Mix och Load Mixes.
+- Arbetade med modalernas layout och användargränssnitt.
+
+**13:40–16:30 – Färdigställande, testning och Git-arbete**
 
 - Implementerade och färdigställde en scrollbar i Load Mixes-modalen så att användaren kan bläddra bland sparade mixes.
 - Förbättrade modalens layout och responsivitet.
 - Färdigställde tomläget och felvyn i Load Mixes.
-- Implementerade och justerade bekräftelsevyn för borttagning av sparade mixes.
+- Implementerade och justerade bekräftelsevyn vid borttagning av sparade mixes.
 - Gjorde CSS-förbättringar och städade upp modalernas styling.
 - Testade Save Mix och Load Mixes i webbläsaren. Kontrollerade bland annat sparande, hantering av dubbletter, toast-meddelanden, öppning och borttagning av mixes.
-- Byggde frontend med `npm run build`. Bygget genomfördes utan fel. Vite visade dock en varning om stora JavaScript-bundles.
-- Granskade ändringarna med Git och kontrollerade vilka filer som skulle ingå i committen.
+- Byggde frontend med `npm run build`. Bygget genomfördes utan fel, men Vite visade en varning om stora JavaScript-bundles.
+- Granskade Git-ändringarna och kontrollerade att endast de fyra avsedda UI-filerna skulle inkluderas i committen.
 - Skapade commit `e562c9cf6` med meddelandet `Improve MixerLab save and load modals`.
 - Pushade committen till GitHub på branchen `feature/mixerlab-database-persistence-java`. Pushen genomfördes framgångsrikt.
+- Kontrollerade att ändringarna fanns på GitHub och att `frontend/public/sitemap.xml` inte inkluderades i committen.
+- Gick igenom den ursprungliga uppgiften och dess acceptanskriterier för databaspersistens i MixerLab.
+- Reflekterade över projektets nuvarande status och nästa steg efter att ha begärt code review.
 
 **16:30–17:00 – Dokumentation och veckosammanställning**
 
 - Dokumenterade dagens arbete.
 - Sammanställde veckans arbete i den veckovisa loggboken.
+- Avslutade arbetsdagen inför julledigheten.
 
 ### 2. Tekniker och verktyg
 
@@ -806,39 +816,47 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 ### 3. Problem och lösningar
 
 - Inga blockerande problem uppstod under dagens UI-arbete.
-- Frontendbygget genomfördes utan fel. Vite visade en varning om att vissa JavaScript-bundles är större än rekommenderat.
+- Frontendbygget genomfördes utan fel. Vite visade dock en varning om att vissa JavaScript-bundles är större än rekommenderat.
 - `frontend/public/sitemap.xml` hade en lokal ändring som inte skulle ingå i UI-committen. Jag såg till att endast de fyra avsedda UI-filerna inkluderades.
+- Efter att utvecklingsarbetet färdigställts uppstod en viss osäkerhet kring vad nästa arbetsuppgift skulle vara. Jag gick därför tillbaka till den ursprungliga user storyn och acceptanskriterierna för att tydliggöra uppgiftens mål och vad som återstår.
 
 ### 4. Ny kunskap
 
 - Fick mer erfarenhet av att bygga responsiva modalgränssnitt med separat scrollning av innehåll.
-- Arbetade vidare med användarvänliga bekräftelsevyer och tom- och feltillstånd.
+- Arbetade vidare med användarvänliga bekräftelsevyer samt tom- och feltillstånd.
 - Fick ytterligare erfarenhet av att granska staged Git-ändringar och säkerställa att endast avsedda filer inkluderas i en commit.
+- Fick en tydligare överblick över hur det genomförda arbetet motsvarar den ursprungliga user storyn och dess acceptanskriterier.
 
 ### 5. Reflektion
 
 Dagens arbete innebar att jag kunde färdigställa de återstående UI-förbättringarna i MixerLab enligt Johans designförslag. Jag testade funktionerna i webbläsaren och kunde bekräfta att de fungerade som förväntat.
 
-Jag kunde även slutföra Git-arbetet genom att skapa en commit och pusha ändringarna till GitHub. Min feature branch är därmed uppdaterad och redo för nästa steg i arbetet med code review.
+Jag kunde även slutföra Git-arbetet genom att skapa en commit och pusha ändringarna till GitHub. Min feature branch är därmed uppdaterad och jag har bett om code review av arbetet med MixerLabs CRUD-funktioner.
+
+Efter att ha arbetat intensivt med uppgiften under en längre period märkte jag att motivationen och fokuset började avta när utvecklingsarbetet närmade sig en naturlig avslutning. Jag gick därför igenom den ursprungliga uppgiften igen för att påminna mig om målet och vad som faktiskt har genomförts.
+
+Eftersom jag ska vara julledig vecka 52 och 53 känns det naturligt att avsluta arbetsperioden här och invänta återkoppling från code review innan jag fortsätter med eventuella förbättringar.
 
 ### Arbetstid
 
-Kl. 09:30 till kl. 10:30 Video möte med Johan Hellberg arbete projekt ledare, Ellinor Höijer och Sakarias Eriksson. Ellinor visade vad hon har gjort i 3d basfiol ColorPickerUI. Jag berättade att är nästan klar för en kod review på min branch. Att jag ska göra klart ui i mixer lab.
-Kl. 10:30 till kl. 10:45 Dokumentation av pågående arbete och planering av dagen.
-Kl. 10:45 till kl. 12:00 Fortsatte arbetet med att färdigställa MixerLab-gränssnittet.
-Kl. 12:00 till kl. 12:30 Lunch.
-Kl. 12:30 till kl. 13:40 Färdigställa MixerLab-gränssnittet.
-Kl. 13:40 till kl. 16:30
-Kl. 16:30 till kl. 17:00 Dokumentation av dagens arbete och samman ställning av veckan.
+- Kl. 09:30–10:30 – Videomöte med Johan Hellberg, Ellinor Höijer och Sakarias Eriksson.
+- Kl. 10:30–10:45 – Dokumentation av pågående arbete och planering av dagen.
+- Kl. 10:45–12:00 – Fortsatt arbete med att färdigställa MixerLab-gränssnittet.
+- Kl. 12:00–12:30 – Lunch.
+- Kl. 12:30–13:40 – Utvecklingsarbete med MixerLab.
+- Kl. 13:40–14:30 – Färdigställande av UI, testning, Git-arbete och genomgång av uppgiftens mål.
+- Kl. 14:30–15:00 – Dokumentation av dagens arbete och veckosammanställning.
 
-**Effektiv arbetstid: 7 timmar.**
+**Effektiv arbetstid: 5 timmar.**
 
 ### Sammanfattning av dagen
 
-Dagens huvudsakliga fokus var att färdigställa UI-arbetet i MixerLab. Jag implementerade scrollbar och förbättrade Load Mixes-modalens responsivitet, tomläge, felvy och bekräftelse vid borttagning. Jag gjorde även CSS-förbättringar och testade funktionerna i webbläsaren.
+Dagens huvudsakliga fokus var att färdigställa UI-arbetet i MixerLab. Jag implementerade en scrollbar och förbättrade Load Mixes-modalens responsivitet, tomläge, felvy och bekräftelse vid borttagning. Jag gjorde även CSS-förbättringar och testade funktionerna i webbläsaren.
 
-Frontendbygget genomfördes framgångsrikt. Efter att ha granskat Git-ändringarna skapade jag commit `e562c9cf6` och pushade den till GitHub. Endast de fyra avsedda UI-filerna inkluderades i committen.
+Frontendbygget genomfördes utan fel. Efter att ha granskat Git-ändringarna skapade jag commit `e562c9cf6` och pushade den till GitHub. Endast de fyra avsedda UI-filerna inkluderades i committen.
 
-Dagen avslutades med dokumentation och veckosammanställning.
+Jag gick även igenom den ursprungliga uppgiften och dess acceptanskriterier för att få en tydligare bild av vad som har uppnåtts. Jag har nu bett om code review av mitt arbete med MixerLabs CRUD-funktioner och inväntar återkoppling.
+
+Dagen avslutades med dokumentation och veckosammanställning inför julledigheten vecka 52 och 53.
 
 --

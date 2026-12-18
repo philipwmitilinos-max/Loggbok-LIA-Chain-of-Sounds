@@ -827,7 +827,8 @@ Kl. 09:30 till kl. 10:30 Video möte med Johan Hellberg arbete projekt ledare, E
 Kl. 10:30 till kl. 10:45 Dokumentation av pågående arbete och planering av dagen.
 Kl. 10:45 till kl. 12:00 Fortsatte arbetet med att färdigställa MixerLab-gränssnittet.
 Kl. 12:00 till kl. 12:30 Lunch.
-Kl. 12:30 till kl. 16:30
+Kl. 12:30 till kl. 13:40 Färdigställa MixerLab-gränssnittet.
+Kl. 13:40 till kl. 16:30
 Kl. 16:30 till kl. 17:00 Dokumentation av dagens arbete och samman ställning av veckan.
 
 **Effektiv arbetstid: 7 timmar.**

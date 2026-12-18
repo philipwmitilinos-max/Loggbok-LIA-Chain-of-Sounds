@@ -1030,260 +1030,282 @@ Under nästa vecka planerar jag att:
 **Datum:** 14–18 december 2026  
 **Arbetsplats:** Chain Of Sounds
 
-### 1. Sammanfattning av veckan
+## 1. Sammanfattning av veckan
 
-Veckan har främst handlat om att vidareutveckla och färdigställa MixerLab, med fokus på att förbättra användargränssnittet för att spara och hämta mixes från databasen.
+Veckan har framför allt handlat om att fortsätta förbättra användargränssnittet för MixerLabs databaspersistens. Arbetet har fokuserat på att anpassa Save Mix- och Load Mixes-funktionerna efter Johans designförslag samt att färdigställa och testa de nya gränssnitten.
 
-Det övergripande målet med uppgiften är att ändra MixerLab så att användarnas mixes sparas i Java-backendens databas i stället för i webbläsarens `localStorage`. Användaren ska kunna spara flera namngivna mixes, hämta dem senare och uppdatera befintliga sparningar. Mixarnas inställningar, inklusive backtracks, tracks och equalizer-värden, ska finnas kvar även efter att sidan uppdateras eller webbläsaren stängs.
+Under veckan har jag även arbetat med databasens tidsstämplar för sparade mixar, hanterat Git-brancher och pull requests samt gått igenom den ursprungliga user storyn och dess acceptanskriterier.
 
-Under veckan arbetade jag både med frontend, backend, databas och utvecklingsmiljö. En viktig del var att återställa och uppdatera min feature branch efter problem med tidigare Git-mergar och revert-ändringar. Jag arbetade även vidare med funktionerna för att hämta, visa och hantera sparade mixes direkt i MixerLab.
+### Måndag 14 december – Återställning av feature-branch och MixerLab
 
-**Måndag 14 december**
+Veckan började med ett videomöte tillsammans med Johan Hellberg, Nikola och Sakarias. Under mötet visade Johan ett förslag på hur MixerLabs gränssnitt skulle kunna förbättras.
 
-Veckan började med ett videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson. Under mötet presenterade Johan förslag på förbättringar av MixerLab.
+Efter mötet fortsatte jag arbetet med att återställa min feature-branch efter att den tidigare Pull Requesten hade återställts genom en revert av PR #265.
 
-Bland annat skulle knappen **My saved mixes** flyttas från den övre delen av gränssnittet till den nedre knappraden och byta namn till **Load mixes**. Vi diskuterade även hur modalerna skulle anpassas visuellt.
+Jag genomförde en Git-revert och skapade commit:
 
-Efter mötet arbetade jag med att återställa min feature branch `feature/mixerlab-database-persistence-java` efter tidigare Git-problem i samband med merge och revert.
+**Commit:** `54a4b2897`
 
-- Identifierade att PR #267 hade återställt ändringar från PR #265.
-- Ångrade revert-mergen med `git revert -m 1`.
-- Skapade och pushade commit `54a4b2897`.
-- Återförde lokala ändringar och databasbackuper från Git Stash.
-- Kontrollerade att berörda filer och lokala ändringar fanns kvar.
+Därefter återställde jag tidigare sparade lokala ändringar och fortsatte arbetet med MixerLab.
 
-Under eftermiddagen flyttade jag knappen för sparade mixes till den nedre knappraden och ändrade namnet till **Load mixes**. Jag kopplade även knappen till en modal som hämtar och visar användarens sparade mixes från backend.
+Jag flyttade knappen för sparade mixar från den övre delen av gränssnittet till den nedre knappraden och ändrade benämningen till Load mixes. Jag kopplade även funktionen till hämtningen av sparade mixar från Java-backenden.
 
 Ändringarna testades och pushades till GitHub.
 
-**Tisdag 15 december**
+### Tisdag 15 december – Utvecklingsmiljö och gränssnittsjusteringar
 
-Dagen började med ett videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson. Vi diskuterade bland annat hur jag skulle kunna testa betalningsflödet från frontend med Stripes testkort.
+Tisdagen började med ett möte tillsammans med Johan Hellberg, Nikola och Sakarias. Under mötet diskuterade vi bland annat testning av Stripe och hur testkort kan användas.
 
-Därefter arbetade jag med den lokala utvecklingsmiljön och löste problem med Docker och Infisical.
+Därefter arbetade jag med att starta utvecklingsmiljön och lösa problem med Infisical och Docker.
 
-- Förnyade inloggningen till Infisical efter ett 401-fel.
-- Kontrollerade att rätt Infisical-profil var aktiv.
-- Startade Docker Compose från projektroten.
-- Löste en portkonflikt där Grafana använde port 3000.
-- Åtgärdade ett problem med att frontend saknade miljövariabeln `VITE_IDENTITY_AUDIENCE`.
-- Byggde om frontend-imagen och verifierade att applikationen fungerade i webbläsaren.
+Jag stötte bland annat på problem med Infisical-profilen och en portkonflikt där Grafana använde port 3000. Jag upptäckte även att miljövariabeln `VITE_IDENTITY_AUDIENCE` saknades.
 
-Under eftermiddagen fortsatte jag med MixerLab. Jag tog bort länken **My saved mixes** från den övre navigeringen, lade till **Load mixes** i mobilvyn och justerade knapparnas färger. Jag anpassade även bakgrunden bakom Save Mix-modalen så att den överensstämmer med Add Track.
+Efter felsökning kunde jag logga in i Infisical, kontrollera rätt profil och starta Docker Compose. Jag byggde även om frontend efter att miljövariablerna hade korrigerats.
 
-Ändringarna testades visuellt och pushades till GitHub genom commit `baecf3dc7`.
+Under dagen fortsatte jag med användargränssnittet för MixerLab. Jag tog bort länken för sparade mixar från den övre navigeringen, anpassade Load mixes för mobilvyn och justerade färgerna på knapparna och bakgrunden i Save Mix-modalens gränssnitt.
 
-**Onsdag 16 december**
+Ändringarna committades och pushades till GitHub.
 
-Dagen började med ett videomöte och handledning tillsammans med Johan Hellberg och Sakarias Eriksson.
+**Commit:** `baecf3dc7`
 
-Under handledningen gick vi igenom det pågående utvecklingsarbetet. Johan hjälpte mig bland annat med Stripes testkort för att kunna testa CRUD-funktionerna och med att uppdatera feature-branchen med de senaste ändringarna från `dev`.
+### Onsdag 16 december – Tidsstämplar och databasverifiering
 
-Vi gick även igenom Johans designförslag för Save mix och Load mixes.
+Onsdagen ägnades åt fortsatt utveckling av backendens databashantering för sparade mixar.
 
-Under eftermiddagen fortsatte jag med databashanteringen och UI-arbetet.
+Jag deltog i ett möte med Johan Hellberg och Sakarias där vi bland annat diskuterade Stripe-testning och den fortsatta utvecklingen av MixerLab.
 
-Jag implementerade stöd för tidsstämplarna `createdAt` och `updatedAt` för sparade mixes.
+Jag fortsatte därefter med att implementera tidsstämplar för sparade mixar. Syftet var att kunna registrera när en mix skapades och när den senast uppdaterades.
 
-- Skapade Flyway-migrationen `V30__add_mix_timestamps.sql`.
-- Lade till kolumnerna `created_at` och `updated_at` i databastabellen `mixes`.
-- Uppdaterade Java-entiteten `Mix`.
-- Uppdaterade `MixResponseDto` så att tidsstämplarna returneras från backend.
-- Uppdaterade frontendens TypeScript-typ `MixResponse`.
-- Anpassade berörda tester efter ändringarna.
+Arbetet omfattade:
 
-Jag körde backendens tester och fick följande resultat:
+- Skapa Flyway-migrationen `V30__add_mix_timestamps.sql`.
+- Lägga till kolumnerna `created_at` och `updated_at` i tabellen `mixes`.
+- Uppdatera Java-entiteten `Mix` med `@CreationTimestamp` och `@UpdateTimestamp`.
+- Använda `Instant` för tidsvärdena.
+- Uppdatera `MixResponseDto` med `createdAt` och `updatedAt`.
+- Anpassa `MixService` för att hantera de nya fälten.
+- Uppdatera frontendens TypeScript-typ `MixResponse`.
+- Anpassa berörda tester i `MixControllerTest`.
 
+Jag körde därefter Maven-kompilering och hela testsviten.
+
+**Testresultat:**
 - 358 tester kördes.
-- 0 failures.
-- 0 errors.
-- 0 skipped.
-- Maven BUILD SUCCESS.
+- 0 misslyckade tester.
+- 0 fel.
+- 0 överhoppade tester.
+- Resultat: `BUILD SUCCESS`.
 
-Jag verifierade även att databasmigrationen hade genomförts och att de nya kolumnerna fanns i PostgreSQL.
+Jag byggde även om Docker-imagen och kontrollerade att Flyway-migrationen hade applicerats korrekt. Med hjälp av PostgreSQL kontrollerade jag att tabellen `mixes` innehöll de nya kolumnerna med rätt datatyper och standardvärden.
 
-Utöver detta arbetade jag med Load Mixes UI och hantering av den aktiva mixen. Dagens ändringar committades och pushades till GitHub genom commit `dd5599f2c`.
+Ändringarna committades och pushades till GitHub.
 
-**Torsdag 17 december**
+**Commit:** `dd5599f2c`
 
-Dagen började med ett videomöte med Johan Hellberg, Ellinor Höijer, Nikola Mirosavljevic och Sakarias Eriksson.
+### Torsdag 17 december – Save Mix och Load Mixes
 
-Johan visade exempel från Claude.ai på hur Save mix och Load mixes skulle kunna utformas. Utifrån dessa förslag fortsatte jag att förbättra MixerLabs användargränssnitt.
+Torsdagen började med ett videomöte tillsammans med Johan Hellberg, Ellinor, Nikola och Sakarias.
+
+Under mötet visade Johan designförslag för Save Mix och Load Mixes. Vi gick igenom hur användaren ska kunna spara, öppna och ta bort mixar direkt från MixerLab.
+
+Efter mötet fortsatte jag med att implementera designförslagen.
 
 **Load Mixes**
 
-Jag färdigställde flera funktioner och visuella förbättringar:
+Jag arbetade med att förbättra listan över sparade mixar. Bland annat lade jag till:
 
-- Lade till bekräftelse vid borttagning med alternativen **Keep it** och **Delete mix**.
-- Lade till spardatum under respektive mixnamn.
-- Förbättrade tomläget med meddelandet **No saved mixes yet**.
-- Lade till knappen **Back to the mixer**.
-- Lade till en indikator som visar när en mix redan är öppen.
-- Ändrade knappen **Edit** till **Open**.
+- Bekräftelse vid borttagning med alternativen Keep it och Delete mix.
+- Visning av när en mix sparades.
+- Funktionen Open i stället för Edit.
+- Markering av vilken mix som är öppen.
+- Ett tomt läge när användaren inte har några sparade mixar.
 
-Arbetet med Load Mixes UI committades och pushades genom commit `0e812c1f8`.
+Ändringarna committades och pushades.
+
+**Commit:** `0e812c1f8` – `Improve Load Mixes UI`
 
 **Save Mix**
 
-Jag anpassade Save Mix-modalen enligt Johans designförslag.
+Jag fortsatte därefter med att förbättra Save Mix-modalens utseende och funktionalitet.
 
-- Ändrade rubriken till **Save this mix**.
-- Förbättrade inmatningsfältet och lade till hjälptext.
-- Anpassade modalens mörka design, rundade hörn och knappar.
-- Flyttade dubblettvarningen från en separat modal till Save Mix-modalen.
-- Behöll alternativen **Replace it**, **Save as new** och **Cancel**.
-- Förbättrade återkopplingen efter sparning med toast-meddelandet och knappen **See all mixes**.
+Arbetet omfattade bland annat:
 
-Save Mix-arbetet committades och pushades genom commit `2677d87c7`.
+- Ändra rubriken till Save this mix.
+- Lägga till en förklarande text om vad som sparas.
+- Förbättra hanteringen av dubbletter.
+- Visa en varning direkt i modalen när ett mixnamn redan används.
+- Lägga till alternativen Replace it och Save as new.
+- Anpassa knapparna för att spara eller avbryta.
+- Förbättra notifieringen efter en lyckad sparning med länken See all mixes.
 
-Jag påbörjade även den visuella uppdateringen av Load Mixes enligt designförslaget. Frontendbygget genomfördes utan fel, men vissa delar av Load Mixes återstod att färdigställa.
+Ändringarna committades och pushades.
 
-**Fredag 18 december**
+**Commit:** `2677d87c7` – `Improve Save Mix UI`
 
-Dagens fokus var att färdigställa de återstående UI-förbättringarna i MixerLab.
+### Fredag 18 december – Slutjusteringar, testning och code review
 
-Jag implementerade och färdigställde en scrollbar i Load Mixes-modalen så att användaren kan bläddra bland alla sparade mixes.
+Fredagen började med ett videomöte tillsammans med Johan Hellberg, Ellinor och Sakarias.
 
-Jag arbetade även med:
+Därefter fortsatte jag arbetet med att färdigställa Save Mix- och Load Mixes-gränssnitten.
 
-- Förbättrad layout och responsivitet.
-- Färdigställande av tomläget och felvyn.
-- Bekräftelsevyn vid borttagning av sparade mixes.
-- CSS-förbättringar och städning av modalernas styling.
-- Testning av Save Mix och Load Mixes i webbläsaren.
+Jag arbetade bland annat med:
 
-Jag kontrollerade bland annat sparande, dubbletthantering, toast-meddelanden, öppning och borttagning av mixes.
+- Anpassning av scrollbar för listan med sparade mixar.
+- Responsivitet för mindre skärmar.
+- Förbättringar av tomläget och felvyn.
+- Slutjusteringar av bekräftelsen vid borttagning.
+- Förbättringar av modalernas CSS och layout.
 
-Frontendbygget genomfördes utan fel med `npm run build`. Vite visade dock en varning om att vissa JavaScript-bundles är större än rekommenderat.
+Jag testade därefter funktionerna i webbläsaren. Save Mix, hantering av dubbletter, notifieringar, Load Mixes, öppning av sparade mixar och borttagning fungerade vid testningen.
 
-Efter testningen granskade jag Git-ändringarna och säkerställde att endast de fyra avsedda UI-filerna inkluderades i committen.
+Jag körde även `npm run build`. Bygget genomfördes utan kompileringsfel. Vite visade däremot en varning om att vissa JavaScript-filer är större än 500 kB efter minifiering.
 
-Jag skapade commit `e562c9cf6` med meddelandet `Improve MixerLab save and load modals` och pushade den framgångsrikt till GitHub på branchen `feature/mixerlab-database-persistence-java`.
+Innan commit granskade jag ändringarna med `git diff` och kontrollerade vilka filer som skulle inkluderas. Jag såg till att endast de fyra avsedda UI-filerna lades till och att den genererade filen `sitemap.xml` inte inkluderades.
 
-Innan arbetsdagen avslutades gick jag tillbaka till den ursprungliga user storyn och acceptanskriterierna för att kontrollera uppgiftens mål och vad som återstår.
+Ändringarna committades och pushades till GitHub.
 
-Jag har nu bett om code review av arbetet med MixerLabs CRUD-funktioner och inväntar återkoppling.
+**Commit:** `e562c9cf6` – `Improve MixerLab save and load modals`
 
-### 2. Möten och avstämningar
+Mot slutet av dagen gick jag återigen igenom den ursprungliga user storyn och acceptanskriterierna för MixerLab. Jag ville säkerställa att arbetet fortfarande följer uppgiftens ursprungliga mål och inte enbart fokuserar på CRUD-funktionerna.
 
-Under veckan hade jag flera möten och handledningstillfällen med Johan Hellberg och övriga deltagare i projektet.
+Jag hade även begärt en code review av arbetet med CRUD-funktionaliteten. Granskningen är ännu inte genomförd och jag väntar på återkoppling.
 
-- **Måndag:** Videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson. Vi gick igenom förslag på förbättringar av MixerLabs användargränssnitt och hur funktionen för sparade mixes ska placeras.
-- **Tisdag:** Videomöte med Johan Hellberg, Nikola Mirosavljevic och Sakarias Eriksson. Vi diskuterade testning av betalningsflödet med Stripe.
-- **Onsdag:** Dagligt videomöte och handledning med Johan Hellberg och Sakarias Eriksson. Vi gick igenom utvecklingsmiljön, feature-branchen och Johans designförslag.
-- **Torsdag:** Videomöte med Johan Hellberg, Ellinor Höijer, Nikola Mirosavljevic och Sakarias Eriksson. Johan visade designförslag för Save mix och Load mixes.
-- **Fredag:** Videomöte med Johan Hellberg, Ellinor Höijer och Sakarias Eriksson. Ellinor visade sitt arbete med 3D-basfiolens ColorPickerUI. Jag informerade om att min feature branch nästan var redo för code review.
+Dagen avslutades med att dokumentera veckans arbete inför julledigheten under vecka 52 och 53.
 
-### 3. Tekniker och verktyg
+## 2. Tekniska kunskaper
 
-Under veckan arbetade jag med följande tekniker och verktyg:
+Under veckan har jag arbetat med och fördjupat mina kunskaper inom flera delar av projektets teknikstack.
+
+### Java och backend
 
 - Java och Spring Boot.
-- React och TypeScript.
-- JSX och React Hooks.
-- CSS och responsiv design.
-- PostgreSQL.
-- Flyway för databasmigrationer.
-- Hibernate och JPA.
+- Spring Data JPA och Hibernate.
+- Java-entiteter och DTO-klasser.
+- `Instant` för tidsstämplar.
+- Hibernate-annoteringarna `@CreationTimestamp` och `@UpdateTimestamp`.
+- Maven Wrapper.
 - JUnit 5 och Mockito.
+- Backendtester och verifiering av API-funktionalitet.
+
+### Databas och utvecklingsmiljö
+
+- PostgreSQL.
+- Flyway och databasmigrationer.
+- SQL och ändringar av befintliga databastabeller.
+- `TIMESTAMP WITH TIME ZONE`.
 - Docker och Docker Compose.
-- Infisical CLI och miljövariabler.
-- Stripe för testning av betalningsflödet.
+- Infisical CLI.
+- Kontroll av databasschema med PostgreSQL.
+
+### Frontend och användargränssnitt
+
+- React och TypeScript.
+- React-komponenter och state-hantering.
+- CSS och responsiv design.
+- Modalhantering.
+- Hantering av sparade mixar.
+- Bekräftelseflöden vid borttagning.
+- Felhantering och tomlägen.
 - Vite och npm.
+- Webbläsartestning.
+
+### Versionshantering och samarbete
+
 - Git och GitHub.
-- Git Stash och Git-brancher.
-- MixerLab.
-- Save Mix och Load Mixes.
-- Claude.ai som stöd för designidéer och alternativa UI-lösningar.
+- Feature-branches.
+- Git revert och återställning av tidigare ändringar.
+- Commits och push.
+- Pull Requests.
+- Code review.
+- Granskning av ändringar med `git diff`.
 
-### 4. Problem och lösningar
+## 3. Utmaningar och problemlösning
 
-**Problem med Git-branch och tidigare revert**
+### Återställning av feature-branch
 
-Efter en tidigare merge av `dev` upptäcktes att PR #267 hade återställt ändringar från PR #265.
-
-**Lösning:**
-
-Jag undersökte Git-historiken, ångrade revert-mergen med `git revert -m 1` och återställde mina lokala ändringar från Git Stash. Jag verifierade därefter att de berörda filerna fanns kvar och pushade återställningen till GitHub.
-
-**Problem med Docker och Infisical**
-
-Den lokala utvecklingsmiljön hade problem med Infisical-inloggningen och en portkonflikt där Grafana använde port 3000. Frontend saknade även miljövariabeln `VITE_IDENTITY_AUDIENCE`.
+Efter att den tidigare Pull Requesten hade återställts behövde jag återställa min feature-branch och tidigare lokala ändringar.
 
 **Lösning:**
 
-Jag förnyade Infisical-inloggningen, kontrollerade rätt profil, stoppade Grafana tillfälligt och byggde om frontend-imagen med rätt miljövariabler. Därefter kunde jag starta och kontrollera applikationen i webbläsaren.
+Jag genomförde en Git-revert och återställde därefter tidigare sparade ändringar. Jag kontrollerade branchens status och fortsatte arbetet från den återställda versionen.
 
-**Databasmigration och tidsstämplar**
+### Problem med Infisical och Docker
 
-För att kunna visa när en mix skapades och senast uppdaterades behövde databasen och backendens response-modell kompletteras.
-
-**Lösning:**
-
-Jag skapade Flyway-migrationen V30 och uppdaterade Java-entiteten, DTO:n och frontendens TypeScript-typ. Jag körde backendens tester och verifierade att migrationen hade genomförts korrekt.
-
-**Anpassning av Save Mix och Load Mixes**
-
-De befintliga modalerna behövde anpassas enligt Johans designförslag. Det fanns även behov av att förbättra hanteringen av dubbletter, tomlägen, fel och borttagning.
+Vid uppstart av utvecklingsmiljön stötte jag på problem med Infisical-profilen, en portkonflikt med Grafana och en saknad frontendmiljövariabel.
 
 **Lösning:**
 
-Jag förbättrade modalernas struktur och styling, använde separata CSS-klasser och implementerade tydligare användarflöden. Jag testade funktionerna i webbläsaren och verifierade att de fungerade som förväntat.
+Jag loggade in i Infisical, kontrollerade rätt profil och löste portkonflikten. Jag kompletterade även frontendens miljökonfiguration med `VITE_IDENTITY_AUDIENCE` och byggde om frontend.
 
-**Varning vid frontendbygget**
+### Implementering av tidsstämplar
 
-Vite visade en varning om stora JavaScript-bundles efter minifiering.
+En del av arbetet var att lägga till information om när en mix skapades och senast uppdaterades.
 
-**Resultat:**
+**Lösning:**
 
-Produktionsbygget genomfördes utan fel. Varningen kvarstår men hindrade inte bygget.
+Jag skapade Flyway-migrationen V30 och uppdaterade Java-entiteten, DTO-klasserna, servicen och frontendens TypeScript-typer.
 
-### 5. Ny kunskap
+Jag verifierade ändringarna genom att köra hela testsviten och kontrollera databasschemat efter migrationen.
 
-Under veckan har jag fått mer erfarenhet av flera delar av utvecklingsarbetet.
+Det är ännu inte verifierat separat att `updated_at` ändras vid varje uppdatering av en mix.
 
-- Fördjupat kunskaperna i Git genom att återställa en branch efter revert-problem och hantera lokala ändringar med Git Stash.
-- Fått mer erfarenhet av Docker Compose och hur olika tjänster i en lokal utvecklingsmiljö samverkar.
-- Arbetat vidare med Infisical och förstått hur miljövariabler används när applikationens tjänster startas.
-- Fått bättre förståelse för Flyway-migrationer och hur databasstrukturen kan utvecklas utan att förlora tidigare funktionalitet.
-- Arbetat med tidsstämplar i Java med `@CreationTimestamp` och `@UpdateTimestamp`.
-- Fördjupat kunskaperna i hur backendens DTO:er och frontendens TypeScript-typer behöver hållas synkroniserade.
-- Fått mer erfarenhet av att skriva och köra tester med JUnit 5 och Mockito.
-- Arbetat vidare med React-state och hantering av olika UI-tillstånd.
-- Fördjupat kunskaperna i CSS och responsiv design.
-- Fått mer erfarenhet av att utforma användarvänliga flöden för sparning, uppdatering, hämtning och borttagning av data.
-- Arbetat med dubbletthantering och tydligare återkoppling till användaren.
-- Fått mer erfarenhet av att granska Git-ändringar, skapa commits och pusha dem till GitHub.
+### Anpassning av Save Mix och Load Mixes
 
-### 6. Reflektion
+En utmaning var att anpassa de befintliga funktionerna efter Johans designförslag utan att påverka den bakomliggande funktionaliteten.
 
-Den här veckan har varit intensiv och innehållit både tekniskt utvecklingsarbete och förbättringar av användargränssnittet.
+**Lösning:**
 
-En viktig del av veckan var att återställa min feature branch efter tidigare Git-problem. Det krävde att jag gick igenom Git-historiken, återställde ändringar och kontrollerade att mitt tidigare arbete inte hade gått förlorat. Det gav mig mer erfarenhet av att hantera Git när flera ändringar och brancher behöver samordnas.
+Jag arbetade stegvis med React-komponenterna och CSS-filerna. Jag behöll befintliga funktioner för att spara, öppna, uppdatera och ta bort mixar samtidigt som användargränssnittet byggdes om.
 
-Jag har även arbetat vidare med databaspersistensen i MixerLab. Genom att implementera tidsstämplar och verifiera Flyway-migrationen har jag fått en bättre förståelse för hur databas, backend och frontend behöver utvecklas tillsammans.
+Jag testade därefter funktionerna i webbläsaren och kontrollerade att bygget fungerade.
 
-Den största delen av veckans arbete har dock handlat om att färdigställa användargränssnittet för Save Mix och Load Mixes. Jag har följt Johans designförslag och gjort flera förbättringar för att skapa ett tydligare och mer användarvänligt gränssnitt. Jag har även testat funktionerna i webbläsaren och kontrollerat att de fungerar.
+### Hantering av dubbletter och borttagning
 
-Mot slutet av veckan kunde jag färdigställa de återstående UI-förbättringarna, genomföra ett lyckat frontendbygge och pusha den senaste committen till GitHub.
+Användaren behöver kunna hantera mixar med samma namn och kunna ångra ett borttagningsbeslut innan mixen tas bort.
 
-Jag har nu bett om code review av mitt arbete med MixerLabs CRUD-funktioner. Det innebär att arbetet har nått en naturlig kontrollpunkt där nästa steg är att invänta återkoppling och åtgärda eventuella synpunkter.
+**Lösning:**
 
-Efter en intensiv utvecklingsperiod märkte jag också att min energi och mitt fokus började minska när arbetet närmade sig en naturlig paus. Eftersom jag nu går på julledighet vecka 52 och 53 känns det lämpligt att avsluta arbetsperioden och få möjlighet att återhämta mig.
+Jag lade till en tydligare hantering av dubbletter med alternativen Replace it och Save as new. För borttagning implementerade jag en bekräftelse med Keep it och Delete mix.
 
-### 7. Nästa arbetsperiod
+## 4. Personlig utveckling
+
+Under veckan har jag fått arbeta mer med att förbättra användarupplevelsen i en befintlig applikation.
+
+Jag har fått större förståelse för hur viktigt det är att inte bara utveckla funktionalitet som fungerar tekniskt, utan även se till att användaren förstår hur funktionerna ska användas.
+
+Arbetet med Save Mix och Load Mixes har gett mig mer praktisk erfarenhet av att anpassa React-komponenter och CSS efter designförslag. Jag har även fått arbeta med responsivitet och olika tillstånd i användargränssnittet, exempelvis tomlägen, felmeddelanden och bekräftelseflöden.
+
+Genom arbetet med tidsstämplar har jag också fått mer erfarenhet av hur information kan hanteras genom hela applikationen, från databasmigration och Java-entitet till DTO och frontendens TypeScript-typer.
+
+Jag har även utvecklat mitt arbetssätt kring Git genom att återställa en feature-branch, granska ändringar innan commit och säkerställa att endast avsedda filer inkluderas.
+
+En annan viktig erfarenhet har varit att gå tillbaka till den ursprungliga user storyn och kontrollera att implementationen fortfarande uppfyller uppgiftens övergripande mål.
+
+## 5. Reflektion och nästa vecka
+
+Vecka 51 har varit en produktiv vecka där jag har kunnat färdigställa flera förbättringar av MixerLabs användargränssnitt.
+
+En viktig del av veckan var att anpassa Save Mix och Load Mixes efter Johans designförslag. Jag har arbetat med både funktionalitet och presentation och kunde testa de nya gränssnitten i webbläsaren.
+
+Jag har även genomfört backendändringar för att spara tidsstämplar på mixar. Maven-testsviten passerade med 358 godkända tester och Flyway-migrationen applicerades korrekt i databasen.
+
+Under fredagen kunde jag färdigställa och pusha de sista UI-ändringarna. Jag har även gått igenom den ursprungliga user storyn för att säkerställa att jag fortfarande arbetar mot rätt mål.
+
+En viktig sak som återstår är code review av CRUD-implementationen. Jag har begärt en granskning men har ännu inte fått någon återkoppling. Därför betraktar jag inte arbetet som formellt granskat eller godkänt.
+
+Jag har också identifierat att vissa delar behöver verifieras ytterligare, bland annat att `updated_at` uppdateras när en mix ändras.
+
+### Fokus inför nästa arbetsperiod
 
 Efter julledigheten planerar jag att:
 
-- Ta del av återkopplingen från code review.
-- Gå igenom eventuella förbättringsförslag och korrigera de delar som behöver ändras.
-- Kontrollera att den ursprungliga user storyn och samtliga acceptanskriterier är uppfyllda.
-- Verifiera att sparade mixes finns kvar efter refresh och när webbsidan stängs och öppnas igen.
-- Kontrollera att backtracks, tracks och equalizer-inställningar sparas och återställs korrekt.
-- Fortsätta arbetet med eventuella återstående förbättringar efter granskningen.
+- Följa upp den begärda code reviewn av CRUD-implementationen.
+- Gå igenom och åtgärda eventuella synpunkter från kodgranskningen.
+- Fortsätta kontrollera att implementationen uppfyller den ursprungliga user storyn och samtliga acceptanskriterier.
+- Verifiera att `updated_at` ändras när en mix uppdateras.
+- Kontrollera att sparade mixar finns kvar efter att webbläsaren stängts och öppnats igen.
+- Fortsätta testa Save Mix och Load Mixes tillsammans med backendens databasfunktioner.
+- Följa upp eventuella återstående förbättringar i användargränssnittet.
 
-**Planerad ledighet:** Vecka 52 och 53.
-
-**Nuvarande status:** CRUD-funktionerna och UI-förbättringarna är implementerade och pushade till feature-branchen. Code review är efterfrågad men ännu inte genomförd eller godkänd.
-
+**Sammanfattningsvis** har vecka 51 inneburit viktiga framsteg inom både frontend och backend för MixerLab. Jag har färdigställt och pushat förbättringarna av Save Mix och Load Mixes, implementerat tidsstämplar för sparade mixar och verifierat backendens testsvit med 358 godkända tester. Arbetet med CRUD-funktionaliteten är genomfört och code review är begärd, men granskningen återstår. Nästa steg blir att följa upp återkopplingen och fortsätta kvalitetssäkra att hela lösningen uppfyller den ursprungliga user storyn.
 --

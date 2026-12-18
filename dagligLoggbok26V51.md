@@ -750,3 +750,70 @@ Dagens tidigare utvecklingsarbeten resulterade i två commits som båda pushades
 **Save mix och den grundläggande funktionaliteten för Load mixes är färdigställda. Det visuella arbetet med Load mixes fortsätter nästa arbetspass.**
 
 --
+
+# Daglig loggbok – LIA
+
+**Datum:** Fredag 18 december 2026  
+**Arbetsplats:** Chain Of Sounds
+
+### 1. Arbetsuppgifter
+
+**09:30–10:30 – Videomöte**
+
+- Videomöte med Johan Hellberg (projektledare), Ellinor Höijer och Sakarias Eriksson.
+- Ellinor visade sitt arbete med 3D-basfiolens ColorPickerUI.
+- Jag berättade att min feature branch nästan är redo för en code review.
+- Informerade om att jag ska färdigställa UI-arbetet i MixerLab.
+
+**10:30–11:00 – Dokumentation och planering**
+
+- Dokumentera pågående arbete.
+- Planera dagens arbetsuppgifter och prioritera det återstående UI-arbetet i MixerLab.
+
+**11:30–12:00 – Planerat utvecklingsarbete**
+
+- Fortsätta arbetet med Load Mixes-modalens gränssnitt.
+
+**12:00–13:00 – Lunch**
+
+**13:00–16:30 – Planerat utvecklingsarbete**
+
+- Implementera en scrollbar i Load Mixes-modalen så att användaren kan bläddra bland alla sparade mixes.
+- Fortsätta färdigställa återstående UI-detaljer enligt Johans designförslag.
+- Testa gränssnittet och kontrollera att det fungerar som förväntat.
+
+**16:30–17:00 – Dokumentation och veckosammanställning**
+
+- Dokumentera dagens arbete.
+- Sammanställa veckans arbete i den veckovisa loggboken.
+
+### 2. Tekniker och verktyg
+
+- React och TypeScript
+- CSS
+- MixerLab
+- Git och GitHub
+
+### 3. Problem och lösningar
+
+- Ännu inga nya problem dokumenterade.
+
+### 4. Ny kunskap
+
+- Följs upp under dagen.
+
+### 5. Reflektion
+
+- Följs upp i slutet av arbetsdagen.
+
+### Arbetstid
+
+- Planerad arbetstid: 09:30–17:00.
+- Lunch: 12:00–13:00.
+- Planerad effektiv arbetstid: 6 timmar och 30 minuter.
+
+### Sammanfattning av dagen
+
+Dagens fokus är att fortsätta färdigställa MixerLabs UI enligt Johans designförslag. En viktig uppgift är att lägga till en scrollbar i Load Mixes-modalen så att användaren enkelt kan bläddra bland sina sparade mixes. Dagen avslutas med dokumentation och en sammanställning av veckans arbete.
+
+--
